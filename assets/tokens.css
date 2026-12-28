@@ -1,0 +1,63 @@
+/* TheraNow Design-Tokens – gemeinsame Farben und Grundregeln für Startseite, Patienten- und Praxisseiten.
+   Änderungen hier wirken auf alle Seiten. Die Admin-Seite hat eine eigene Palette. */
+/* Schriften: Zodiak (Überschriften) und General Sans (Text) von Fontshare / Indian Type Foundry.
+   Selbst gehostet, keine Verbindung zu externen Servern. Lizenz: fonts/LICENSE-FFL.txt */
+@font-face { font-family: "Zodiak"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/zodiak-700.woff2") format("woff2"); }
+@font-face { font-family: "General Sans"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/general-sans-400.woff2") format("woff2"); }
+@font-face { font-family: "General Sans"; font-weight: 500; font-style: normal; font-display: swap; src: url("fonts/general-sans-500.woff2") format("woff2"); }
+@font-face { font-family: "General Sans"; font-weight: 600; font-style: normal; font-display: swap; src: url("fonts/general-sans-600.woff2") format("woff2"); }
+@font-face { font-family: "General Sans"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/general-sans-700.woff2") format("woff2"); }
+
+:root {
+  /* Schrift */
+  --font-display: "Zodiak", Georgia, "Times New Roman", serif;
+  --font-body: "General Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Flächen */
+  --bg: #f5f8f7;
+  --surface: #fff;
+  --accent: #dff5ef;
+  --accent-border: #c3e6dc;
+  --disabled: #b6c9c4;
+  --header-bg: rgba(245, 248, 247, .9);
+
+  /* Text */
+  --text: #17302c;
+  --text-secondary: #47615b;
+  --muted: #5c6f6a;
+
+  /* Marke */
+  --primary: #0c7f6d;
+  --primary-dark: #08705f;
+
+  /* Linien */
+  --border: #dce8e5;
+  --border-strong: #b9d2cc;
+  --header-border: rgba(220, 232, 229, .9);
+
+  /* Status (Text auf Weiß und auf der jeweiligen -bg-Fläche ≥ 4,5:1) */
+  --warn: #9a5a0a;
+  --warn-bg: #fdf1e2;
+  --danger: #b03b31;
+  --danger-bg: #fbebe9;
+
+  /* Tiefe */
+  --shadow: 0 20px 60px rgba(23, 48, 44, .10);
+}
+
+/* Überschriften in der Serifenschrift; Seiten setzen nur Größe und Abstände. */
+h1, h2 { font-family: var(--font-display); font-weight: 700; }
+
+/* Icons: Strich-Icons als Inline-SVG, Größe folgt der Schriftgröße, Farbe dem Text. */
+.icon { width: 1.15em; height: 1.15em; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; vertical-align: -.22em; }
+
+/* Bewegung reduzieren: Elemente springen nicht mehr (Hover-Anheben, Hinweis-Einblendung).
+   Farb- und Deckkraft-Übergänge bleiben, damit Zustandswechsel sichtbar bleiben. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    transition-property: color, background-color, border-color, box-shadow, opacity !important;
+  }
+  *:hover { transform: none !important; }
+  .toast { transform: none !important; }
+}

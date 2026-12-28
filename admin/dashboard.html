@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin-Dashboard – TheraNow</title>
+  <meta name="description" content="Interne Übersicht über Praxen, Patienten, Termine und Buchungen auf TheraNow.">
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/site.css">
+  <style>
+    :root{
+      --bg:#f5f8f7;--surface:#fff;--text:#17302c;--muted:#5b6f6a;
+      --primary:#0b7a66;--primary-dark:#08604f;--accent:#dff5ef;--border:#dce8e5;--border-strong:#b9d2cc;
+      --danger:#a93228;--danger-bg:#fbebe9;--warn:#8a4f00;--warn-bg:#fbf0de;
+      --shadow:0 12px 32px rgba(23,48,44,.14);
+      --ease:cubic-bezier(.22,1,.36,1);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scrollbar-color:var(--border-strong) var(--bg)}
+    body{font-family: var(--font-body);background:var(--bg);color:var(--text);line-height:1.5;-webkit-font-smoothing:antialiased}
+    ::selection{background:var(--primary);color:#fff}
+    a{text-decoration:none;color:inherit} button,input,select{font:inherit}
+    :focus-visible{outline:2px solid var(--primary);outline-offset:3px;border-radius:6px}
+    .num{font-variant-numeric:tabular-nums}
+    .container{width:min(1080px,calc(100% - 40px));margin:auto}
+
+    header{height:68px;border-bottom:1px solid var(--border);background:rgba(245,248,247,.92);backdrop-filter:blur(12px);position:sticky;top:0;z-index:20}
+    .nav{height:100%;display:flex;align-items:center;justify-content:space-between}
+    .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;letter-spacing:-.6px}
+    .logo-mark{width:34px;height:34px;border-radius:10px;background:var(--text);color:#fff;display:grid;place-items:center;font-weight:900;font-size:18px}
+    .nav-links{display:flex;align-items:center;gap:22px}
+    .nav-links a{font-size:14px;font-weight:700;color:#47615b}
+    .nav-links a:hover{color:var(--primary-dark)}
+    .nav-links a.active{color:var(--primary-dark)}
+    .avatar{width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--primary-dark);display:grid;place-items:center;font-weight:800;font-size:13px}
+
+    main{padding:40px 0 88px}
+
+    .page-head{margin-bottom:28px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    h1{font-size:clamp(28px,4vw,38px);line-height:1.1;letter-spacing: -.02em;text-wrap:balance}
+    .page-head p{color:var(--muted);font-size:15px;margin-top:8px;max-width:60ch}
+    #todayLabel{font-size:13px;color:var(--muted);font-weight:700}
+
+    section.group{margin-bottom:44px}
+    .group-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}
+    .group-head h2{font-size:21px;letter-spacing: -.01em}
+    .group-count{font-size:13px;font-weight:700;color:var(--muted)}
+
+    /* Kennzahlen: eine zusammenhängende Leiste statt fünf Kacheln */
+    .stats{display:grid;grid-template-columns:repeat(5,1fr);background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+    .stat{padding:18px 20px;border-left:1px solid var(--border)}
+    .stat:first-child{border-left:0}
+    .stat .label{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px}
+    .stat .value{font-size:26px;font-weight:800;letter-spacing:-.8px;line-height:1.15}
+    .stat .delta{margin-top:6px;font-size:12px;font-weight:700;color:var(--primary-dark)}
+
+    /* Verwaltung: gruppierte Liste mit gezeichneten Icons */
+    .modules{display:grid;grid-template-columns:repeat(2,1fr);background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+    .module{display:flex;align-items:center;gap:14px;padding:16px 18px;border-top:1px solid var(--border);transition:background .2s var(--ease)}
+    .module:nth-child(-n+2){border-top:0}
+    .module:nth-child(even){border-left:1px solid var(--border)}
+    .module:last-child:nth-child(odd){grid-column:1/-1}
+    .module:hover{background:var(--bg)}
+    .module-icon{width:40px;height:40px;border-radius:10px;background:var(--accent);color:var(--primary-dark);display:grid;place-items:center;flex-shrink:0}
+    .module-icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+    .module-text{flex:1;min-width:0}
+    .module-text h3{font-size:15px;letter-spacing:-.2px}
+    .module-text p{font-size:13px;color:var(--muted);margin-top:2px}
+    .module-meta{display:flex;align-items:center;gap:10px;flex-shrink:0}
+    .module-badge{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--bg);color:var(--muted);white-space:nowrap}
+    .module-badge.warn{background:var(--warn-bg);color:var(--warn)}
+    .module-badge.danger{background:var(--danger-bg);color:var(--danger)}
+    .module-badge[hidden]{display:none}
+    .chevron{width:16px;height:16px;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s var(--ease),stroke .2s}
+    .module:hover .chevron{transform:translateX(3px);stroke:var(--primary-dark)}
+
+    /* Aufgabenlisten */
+    .task-list{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+    .task-item{display:flex;align-items:center;gap:18px;padding:14px 18px;border-top:1px solid var(--border)}
+    .task-item:first-child{border-top:0}
+    .task-info{flex:1;min-width:0}
+    .task-info h3{font-size:15px;letter-spacing:-.2px;margin-bottom:2px}
+    .task-info p{font-size:13px;color:var(--muted)}
+    .task-info p .sep{margin:0 6px;color:var(--border-strong)}
+    .status{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;flex-shrink:0}
+    .status .led{width:8px;height:8px;border-radius:50%}
+    .status.pending{color:var(--warn)}
+    .status.pending .led{background:#9a5a0a}
+    .status.open{color:var(--danger)}
+    .status.open .led{background:#b03b31}
+
+    .task-action{display:flex;align-items:center;gap:8px;flex-shrink:0}
+    .task-action button{border-radius:10px;padding:9px 16px;min-height:38px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .2s var(--ease),border-color .2s,color .2s;border:1px solid transparent}
+    .btn-approve{background:var(--primary);color:#fff}
+    .btn-approve:hover{background:var(--primary-dark)}
+    .btn-reject{background:transparent;color:var(--danger);border-color:var(--border) !important}
+    .btn-reject:hover{background:var(--danger-bg)}
+    .btn-reject.confirming{background:var(--danger);color:#fff;border-color:var(--danger) !important}
+    .btn-reject.confirming:hover{background:#8c271f}
+    .btn-view{background:var(--surface);color:var(--text);border-color:var(--border) !important}
+    .btn-view:hover{border-color:var(--border-strong) !important;background:var(--bg)}
+
+    .list-foot{padding:12px 18px;border-top:1px solid var(--border);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .list-foot a{font-weight:700;color:var(--primary-dark)}
+    .list-foot a:hover{text-decoration:underline;text-underline-offset:3px}
+
+    .empty-state{padding:30px 18px;text-align:center;color:var(--muted);font-size:14px}
+
+    .toast{position:fixed;right:20px;bottom:20px;background:var(--text);color:#fff;padding:13px 16px;border-radius:12px;box-shadow:var(--shadow);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s var(--ease),transform .25s var(--ease);z-index:50;font-size:13px;max-width:320px}
+    .toast.show{opacity:1;transform:none}
+
+    @media(max-width:900px){
+      .stats{grid-template-columns:repeat(3,1fr)}
+      .stat:nth-child(4){border-left:0}
+      .stat:nth-child(n+4){border-top:1px solid var(--border)}
+    }
+    @media(max-width:760px){
+      .modules{grid-template-columns:1fr}
+      .module:nth-child(2){border-top:1px solid var(--border)}
+      .module:nth-child(even){border-left:0}
+    }
+    @media(max-width:650px){
+      .container{width:min(100% - 24px,1080px)}
+      main{padding:28px 0 64px}
+      .nav-links{gap:14px}
+      .nav-links a.active{display:none}
+      .stats{grid-template-columns:repeat(2,1fr)}
+      .stat{border-left:0;border-top:1px solid var(--border)}
+      .stat:nth-child(-n+2){border-top:0}
+      .stat:nth-child(even){border-left:1px solid var(--border)}
+      .stat:last-child{grid-column:1/-1;border-left:0}
+      .module-text p{display:none}
+      .task-item{flex-wrap:wrap}
+      .task-action{width:100%;justify-content:flex-end}
+    }
+    @media(prefers-reduced-motion:reduce){*{transition:none !important}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="logo" href="../index.html"><span class="logo-mark">T</span>TheraNow</a>
+      <nav class="nav-links" aria-label="Hauptnavigation">
+        <a href="dashboard.html" class="active" aria-current="page">Admin-Dashboard</a>
+        <a href="admin-login.html">Abmelden</a>
+        <span class="avatar" aria-hidden="true">AD</span>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="page-head">
+        <div>
+          <h1>Admin-Dashboard</h1>
+          <p>Übersicht über Praxen, Patienten und Buchungsaktivität auf der Plattform.</p>
+        </div>
+        <span id="todayLabel"></span>
+      </div>
+
+      <section class="group" aria-label="Kennzahlen">
+        <div class="stats">
+          <div class="stat">
+            <div class="label">Praxen</div>
+            <div class="value num">47</div>
+            <div class="delta">+3 diese Woche</div>
+          </div>
+          <div class="stat">
+            <div class="label">Patienten</div>
+            <div class="value num">183</div>
+            <div class="delta">+12 diese Woche</div>
+          </div>
+          <div class="stat">
+            <div class="label">Aktive Termine</div>
+            <div class="value num">32</div>
+            <div class="delta">läuft</div>
+          </div>
+          <div class="stat">
+            <div class="label">Buchungen heute</div>
+            <div class="value num">18</div>
+            <div class="delta">seit 00:00 Uhr</div>
+          </div>
+          <div class="stat">
+            <div class="label">Umsatz</div>
+            <div class="value num">1.247 €</div>
+            <div class="delta">heute</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="group">
+        <div class="group-head">
+          <h2>Verwaltung</h2>
+        </div>
+        <div class="modules">
+          <a class="module" href="praxen.html">
+            <span class="module-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4M10 10h4M10 14h4M10 18h4"/></svg></span>
+            <span class="module-text"><h3>Praxen verwalten</h3><p>Praxisprofile, Öffnungszeiten und Leistungen einsehen und bearbeiten.</p></span>
+            <span class="module-meta"><span class="module-badge num">47 aktiv</span><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>
+          </a>
+
+          <a class="module" href="patienten.html">
+            <span class="module-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+            <span class="module-text"><h3>Patienten verwalten</h3><p>Patientenkonten, Kontaktdaten und Buchungshistorie durchsuchen.</p></span>
+            <span class="module-meta"><span class="module-badge num">183 aktiv</span><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>
+          </a>
+
+          <a class="module" href="termine.html">
+            <span class="module-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+            <span class="module-text"><h3>Termine verwalten</h3><p>Alle Termine plattformweit einsehen, ändern oder freigeben.</p></span>
+            <span class="module-meta"><span class="module-badge num">32 aktiv</span><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>
+          </a>
+
+          <a class="module" href="buchungen.html">
+            <span class="module-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>
+            <span class="module-text"><h3>Buchungen</h3><p>Buchungsverlauf, Zahlungsstatus und Bestätigungen im Überblick.</p></span>
+            <span class="module-meta"><span class="module-badge num">18 heute</span><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>
+          </a>
+
+          <a class="module" href="stornierungen.html">
+            <span class="module-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></span>
+            <span class="module-text"><h3>Stornierungen</h3><p>Stornierte Termine prüfen und Rückerstattungen bearbeiten.</p></span>
+            <span class="module-meta"><span class="module-badge warn num">2 offen</span><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>
+          </a>
+
+          <a class="module" href="verifizierung.html">
+            <span class="module-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <span class="module-text"><h3>Verifizierung</h3><p>Neu registrierte Praxen prüfen und freischalten.</p></span>
+            <span class="module-meta"><span class="module-badge warn num" id="verifyBadge">3 wartend</span><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>
+          </a>
+
+          <a class="module" href="support.html">
+            <span class="module-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="m4.93 4.93 4.24 4.24M14.83 14.83l4.24 4.24M14.83 9.17l4.24-4.24M4.93 19.07l4.24-4.24"/></svg></span>
+            <span class="module-text"><h3>Support</h3><p>Anfragen von Praxen und Patienten bearbeiten.</p></span>
+            <span class="module-meta"><span class="module-badge danger num">5 offen</span><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>
+          </a>
+        </div>
+      </section>
+
+      <section class="group">
+        <div class="group-head">
+          <h2>Ausstehende Verifizierungen</h2>
+          <span class="group-count num" id="verifyCount">3 Praxen</span>
+        </div>
+        <div class="task-list" id="verifyList">
+          <article class="task-item" data-id="ver-1">
+            <div class="task-info">
+              <h3>Physiotherapie am Stadtpark</h3>
+              <p>Registriert am 23.08.<span class="sep">·</span>Berlin</p>
+            </div>
+            <span class="status pending"><span class="led"></span>Wartend</span>
+            <div class="task-action">
+              <button class="btn-reject" onclick="rejectVerification(this)">Ablehnen</button>
+              <button class="btn-approve" onclick="approveVerification(this)">Freischalten</button>
+            </div>
+          </article>
+          <article class="task-item" data-id="ver-2">
+            <div class="task-info">
+              <h3>Praxis Bewegungsraum</h3>
+              <p>Registriert am 22.08.<span class="sep">·</span>Hamburg</p>
+            </div>
+            <span class="status pending"><span class="led"></span>Wartend</span>
+            <div class="task-action">
+              <button class="btn-reject" onclick="rejectVerification(this)">Ablehnen</button>
+              <button class="btn-approve" onclick="approveVerification(this)">Freischalten</button>
+            </div>
+          </article>
+          <article class="task-item" data-id="ver-3">
+            <div class="task-info">
+              <h3>Physio Vital</h3>
+              <p>Registriert am 21.08.<span class="sep">·</span>Köln</p>
+            </div>
+            <span class="status pending"><span class="led"></span>Wartend</span>
+            <div class="task-action">
+              <button class="btn-reject" onclick="rejectVerification(this)">Ablehnen</button>
+              <button class="btn-approve" onclick="approveVerification(this)">Freischalten</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="group">
+        <div class="group-head">
+          <h2>Offene Support-Anfragen</h2>
+          <span class="group-count num" id="supportCount">5 Anfragen</span>
+        </div>
+        <div class="task-list" id="supportList">
+          <article class="task-item">
+            <div class="task-info">
+              <h3>Zahlung wurde doppelt abgebucht</h3>
+              <p>Max M. (Patient)<span class="sep">·</span>vor 2 Std.</p>
+            </div>
+            <span class="status open"><span class="led"></span>Offen</span>
+            <div class="task-action">
+              <button class="btn-view" onclick="showToast('Demo: Support-Ticket würde geöffnet')">Ansehen</button>
+            </div>
+          </article>
+          <article class="task-item">
+            <div class="task-info">
+              <h3>Kalender synchronisiert nicht</h3>
+              <p>Physiotherapie Müller (Praxis)<span class="sep">·</span>vor 4 Std.</p>
+            </div>
+            <span class="status open"><span class="led"></span>Offen</span>
+            <div class="task-action">
+              <button class="btn-view" onclick="showToast('Demo: Support-Ticket würde geöffnet')">Ansehen</button>
+            </div>
+          </article>
+          <article class="task-item">
+            <div class="task-info">
+              <h3>Frage zur Rechnungsstellung</h3>
+              <p>Praxis am Park (Praxis)<span class="sep">·</span>vor 6 Std.</p>
+            </div>
+            <span class="status open"><span class="led"></span>Offen</span>
+            <div class="task-action">
+              <button class="btn-view" onclick="showToast('Demo: Support-Ticket würde geöffnet')">Ansehen</button>
+            </div>
+          </article>
+          <div class="list-foot">
+            <span class="num">3 von 5 Anfragen angezeigt</span>
+            <a href="support.html">Alle Anfragen ansehen →</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer-row">
+      <span>© TheraNow</span>
+      <nav aria-label="Rechtliches">
+        <a href="../rechtliches/impressum.html">Impressum</a>
+        <a href="../rechtliches/datenschutz.html">Datenschutz</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const todayLabel = document.getElementById('todayLabel');
+    todayLabel.textContent = new Date().toLocaleDateString('de-DE', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' });
+
+    function updateVerifyCount(){
+      const remaining = document.querySelectorAll('#verifyList .task-item').length;
+      document.getElementById('verifyCount').textContent = `${remaining} ${remaining === 1 ? 'Praxis' : 'Praxen'}`;
+      const badge = document.getElementById('verifyBadge');
+      badge.textContent = `${remaining} wartend`;
+      badge.hidden = remaining === 0;
+      if (remaining === 0) {
+        document.getElementById('verifyList').innerHTML = '<div class="empty-state">Keine offenen Verifizierungen.</div>';
+      }
+    }
+
+    function approveVerification(btn){
+      const item = btn.closest('.task-item');
+      const name = item.querySelector('h3').textContent;
+      item.remove();
+      updateVerifyCount();
+      showToast(`„${name}“ wurde freigeschaltet`);
+    }
+
+    // Ablehnen ist destruktiv: zweiter Klick bestätigt, ohne modalen Dialog.
+    function rejectVerification(btn){
+      const item = btn.closest('.task-item');
+      const name = item.querySelector('h3').textContent;
+      if (!btn.classList.contains('confirming')) {
+        btn.classList.add('confirming');
+        btn.textContent = 'Wirklich ablehnen?';
+        clearTimeout(btn.resetTimer);
+        btn.resetTimer = setTimeout(() => {
+          btn.classList.remove('confirming');
+          btn.textContent = 'Ablehnen';
+        }, 4000);
+        return;
+      }
+      clearTimeout(btn.resetTimer);
+      item.remove();
+      updateVerifyCount();
+      showToast(`„${name}“ wurde abgelehnt`);
+    }
+
+    function showToast(message){
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+  </script>
+</body>
+</html>

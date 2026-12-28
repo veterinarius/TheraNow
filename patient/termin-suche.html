@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Termine suchen – TheraNow</title>
+  <meta name="description" content="Finde kurzfristig freie Physiotherapie-Termine in deiner Nähe.">
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/patient-session.js"></script>
+  <style>
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1060px, calc(100% - 40px));
+      margin: auto;
+    }
+
+    /* Header */
+    header {
+      height: 76px;
+      border-bottom: 1px solid var(--header-border);
+      background: var(--header-bg);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 23px;
+      letter-spacing: -.7px;
+    }
+
+    .logo-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 20px;
+      box-shadow: 0 8px 20px color-mix(in srgb, var(--primary) 25%, transparent);
+    }
+
+    .back {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .back:hover {
+      color: var(--primary);
+    }
+
+    /* Layout */
+    main {
+      padding: 72px 0 92px;
+    }
+
+    .intro {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 39px;
+    }
+
+
+
+    h1 {
+      font-size: clamp(38px, 5vw, 58px);
+      line-height: 1.04;
+      letter-spacing: -.02em;
+      margin: 0 0 13px;
+    }
+
+    .intro p {
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    /* Search card */
+    .search-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 34px;
+      box-shadow: var(--shadow);
+    }
+
+    .search-card h2 {
+      font-size: 25px;
+      letter-spacing: -.01em;
+      margin-bottom: 27px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .field label,
+    .group-label {
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .control {
+      height: 52px;
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: #fff;
+      color: var(--text);
+      padding: 0 15px;
+      outline: 0;
+    }
+
+    .control:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 12%, transparent);
+    }
+
+    .time-row {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    .choice {
+      cursor: pointer;
+    }
+
+    .choice input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .choice span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 45px;
+      padding: 10px 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 700;
+      background: #fff;
+    }
+
+    .choice input:focus-visible + span {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .choice input:checked + span {
+      color: var(--primary-dark);
+      border-color: var(--primary);
+      background: var(--accent);
+    }
+
+    .actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 31px;
+    }
+
+    .button {
+      border: 0;
+      border-radius: 14px;
+      background: var(--primary);
+      color: #fff;
+      padding: 16px 22px;
+      font-weight: 850;
+      cursor: pointer;
+      box-shadow: 0 12px 26px color-mix(in srgb, var(--primary) 22%, transparent);
+      transition: .2s;
+    }
+
+    .button:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .hint {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 18px;
+      text-align: center;
+    }
+
+    /* Mobile */
+    @media (max-width: 620px) {
+      .container {
+        width: min(100% - 28px, 1060px);
+      }
+
+      main {
+        padding: 48px 0 64px;
+      }
+
+      .search-card {
+        padding: 23px 18px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .actions {
+        display: block;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .back {
+        font-size: 0;
+      }
+
+      .back::before {
+        content: '←';
+        font-size: 22px;
+      }
+    }
+    /* Schrittanzeige im Buchungsablauf */
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:var(--accent);color:var(--primary-dark);font-size:13px;font-weight:800;margin-bottom:16px}
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--primary)}
+    .steps{display:flex;gap:6px;margin-bottom:26px}
+    .steps span{flex:1;height:4px;border-radius:99px;background:var(--border)}
+    .steps span.done{background:var(--primary)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="logo" href="../index.html"><span class="logo-mark">T</span>TheraNow</a>
+      <div class="nav-actions">
+        <a class="back" href="../index.html">← Zur Startseite</a>
+        <a class="auth-link" data-auth-link href="patient-login.html">Anmelden</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="eyebrow"><span class="dot"></span> Schritt 1 von 3</div>
+      <div class="steps" aria-hidden="true"><span class="done"></span><span></span><span></span></div>
+      <div class="intro">
+        <h1>Finde deinen Termin.</h1>
+        <p>Wähle aus, was du brauchst – wir zeigen dir passende freie Behandlungstermine in deiner Nähe.</p>
+      </div>
+
+      <form class="search-card" id="appointment-search">
+        <h2>Wonach suchst du?</h2>
+
+        <div class="grid">
+          <div class="field">
+            <label for="behandlung">Behandlung</label>
+            <select class="control" id="behandlung" name="behandlung" required>
+              <option value="">Bitte auswählen</option>
+              <option>Physiotherapie</option>
+              <option>Krankengymnastik</option>
+              <option>Manuelle Therapie</option>
+              <option>Lymphdrainage</option>
+              <option>Massage</option>
+              <option>Sonstige</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="wann">Wann?</label>
+            <select class="control" id="wann" name="wann" required>
+              <option value="Heute">Heute</option>
+              <option value="Morgen">Morgen</option>
+              <option value="Datum">Datum auswählen</option>
+            </select>
+            <input class="control" id="datum" name="datum" type="date" hidden>
+          </div>
+
+          <div class="field">
+            <label for="wo">Wo?</label>
+            <input class="control" id="wo" name="wo" type="text" placeholder="PLZ oder Ort" autocomplete="postal-code" required>
+          </div>
+
+          <div class="field">
+            <label for="umkreis">Umkreis</label>
+            <select class="control" id="umkreis" name="umkreis">
+              <option value="5">5 km</option>
+              <option value="10" selected>10 km</option>
+              <option value="20">20 km</option>
+              <option value="50">50 km</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <span class="group-label">Zeit</span>
+            <div class="time-row">
+              <label class="choice"><input type="checkbox" name="zeit" value="Vormittag"><span>Vormittag</span></label>
+              <label class="choice"><input type="checkbox" name="zeit" value="Nachmittag"><span>Nachmittag</span></label>
+              <label class="choice"><input type="checkbox" name="zeit" value="Abend"><span>Abend</span></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="button" type="submit"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> Termine finden</button>
+        </div>
+
+        <p class="hint">Nur verifizierte Praxen · Kurzfristig online buchbar</p>
+      </form>
+    </div>
+  </main>
+
+  <footer class="site-footer site-footer--full">
+    <div class="container site-footer-grid">
+      <div class="site-footer-brand">
+        <a class="logo" href="../index.html"><span class="logo-mark">T</span>TheraNow</a>
+        <p>Freie Therapietermine finden und direkt online buchen.</p>
+      </div>
+      <nav class="site-footer-col" aria-labelledby="footer-patienten">
+        <h2 id="footer-patienten">Patienten</h2>
+        <ul>
+          <li><a href="termin-suche.html" aria-current="page">Termine finden</a></li>
+          <li><a href="patient-login.html">Login</a></li>
+        </ul>
+      </nav>
+      <nav class="site-footer-col" aria-labelledby="footer-praxen">
+        <h2 id="footer-praxen">Praxen</h2>
+        <ul>
+          <li><a href="../praxis/register.html">Praxis registrieren</a></li>
+          <li><a href="../praxis/praxis-login.html">Praxis-Login</a></li>
+        </ul>
+      </nav>
+      <nav class="site-footer-col" aria-labelledby="footer-rechtliches">
+        <h2 id="footer-rechtliches">Rechtliches</h2>
+        <ul>
+          <li><a href="../rechtliches/impressum.html">Impressum</a></li>
+          <li><a href="../rechtliches/datenschutz.html">Datenschutz</a></li>
+          <li><a href="../rechtliches/agb.html">AGB</a></li>
+          <li><a href="../rechtliches/agb-praxen.html">AGB für Praxen</a></li>
+          <li><a href="../rechtliches/stornierung.html">Stornierung</a></li>
+          <li><a href="../rechtliches/barrierefreiheit.html">Barrierefreiheit</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container site-footer-bottom">
+      © <span id="year">2026</span> TheraNow
+    </div>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+
+  <script>
+    const form = document.getElementById('appointment-search');
+    const when = document.getElementById('wann');
+    const date = document.getElementById('datum');
+
+    // Vorbelegung der Felder aus den URL-Parametern
+    const params = new URLSearchParams(location.search);
+    ['behandlung', 'wann', 'wo', 'umkreis'].forEach(key => {
+      if (params.has(key) && form.elements[key]) {
+        form.elements[key].value = params.get(key);
+      }
+    });
+
+    // Datumsfeld nur bei "Datum auswählen" anzeigen
+    function toggleDate() {
+      date.hidden = when.value !== 'Datum';
+      date.required = when.value === 'Datum';
+    }
+
+    when.addEventListener('change', toggleDate);
+    toggleDate();
+
+    // Suche absenden: weiter zu den freien Terminen, Suchkriterien als URL-Parameter
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+
+      const query = new URLSearchParams(new FormData(form));
+      if (query.get('wann') !== 'Datum') query.delete('datum');
+
+      location.href = `termin-buchen.html?${query}`;
+    });
+  </script>
+</body>
+</html>

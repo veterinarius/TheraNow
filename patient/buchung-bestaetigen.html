@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buchung bestätigen – TheraNow</title>
+  <meta name="description" content="Letzter Schritt: Termin und Patientendaten prüfen und zahlungspflichtig buchen.">
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/patient-session.js"></script>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family: var(--font-body);background:var(--bg);color:var(--text);line-height:1.5}
+    a{text-decoration:none;color:inherit} button,input,select{font:inherit}
+    .container{width:min(720px,calc(100% - 40px));margin:auto}
+
+    header{height:76px;border-bottom:1px solid var(--header-border);background:var(--header-bg);backdrop-filter:blur(14px);position:sticky;top:0;z-index:20}
+    .nav{height:100%;display:flex;align-items:center;justify-content:space-between}
+    .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:23px;letter-spacing:-.7px}
+    .logo-mark{width:38px;height:38px;border-radius:12px;background:var(--primary);color:#fff;display:grid;place-items:center;font-weight:900;font-size:20px;box-shadow:0 8px 20px color-mix(in srgb, var(--primary) 25%, transparent)}
+    .back{font-size:14px;font-weight:700;color:var(--text-secondary)}
+    .back:hover{color:var(--primary)}
+
+    main{padding:44px 0 92px}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:var(--accent);color:var(--primary-dark);font-size:13px;font-weight:800;margin-bottom:16px}
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--primary)}
+    h1{font-size:clamp(28px,4vw,38px);line-height:1.08;letter-spacing: -.02em;margin-bottom:26px}
+
+    .steps{display:flex;gap:6px;margin-bottom:26px}
+    .steps span{flex:1;height:4px;border-radius:99px;background:var(--border)}
+    .steps span.done{background:var(--primary)}
+
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:28px 30px;margin-bottom:20px}
+    .card h2{font-family:var(--font-body);font-size:16px;letter-spacing: -.01em;margin-bottom:18px;display:flex;align-items:center;gap:8px}
+
+    .summary-time{font-size:21px;font-weight:900;letter-spacing:-.5px;margin-bottom:4px}
+    .summary-treatment{font-size:15px;color:var(--muted);margin-bottom:14px}
+    .summary-practice{display:flex;align-items:center;gap:8px;font-weight:800;padding-top:14px;border-top:1px solid var(--border)}
+    .summary-practice .p-name{font-size:15px}
+    .summary-practice .p-icon{width:32px;height:32px;border-radius:9px;background:var(--accent);color:var(--primary-dark);display:grid;place-items:center;font-size:14px;font-weight:900}
+
+    .field{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+    .field:last-child{margin-bottom:0}
+    .field label{font-size:13px;font-weight:800;color:var(--muted)}
+    .control{height:50px;width:100%;border:1px solid var(--border);border-radius:12px;background:#fff;color:var(--text);padding:0 14px;outline:0}
+    .control:focus{border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in srgb, var(--primary) 12%, transparent)}
+    .control.invalid{border-color:var(--danger)}
+
+    .account-hint{font-size:14px;color:var(--muted);background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin:-4px 0 20px}
+    .account-hint a,.link-btn{color:var(--primary-dark);font-weight:800;text-decoration:underline}
+    .account-hint strong{color:var(--text)}
+    .account-hint.signed-in{background:var(--accent);border-color:transparent}
+    .link-btn{background:none;border:0;padding:0;cursor:pointer;font-size:inherit;margin-left:4px}
+
+    .agb{display:flex;align-items:flex-start;gap:11px;padding:16px 2px;cursor:pointer}
+    .agb input{width:19px;height:19px;margin-top:1px;accent-color:var(--primary);flex-shrink:0;cursor:pointer}
+    .agb span{font-size:14px;color:var(--muted)}
+    .agb a{color:var(--primary-dark);font-weight:700;text-decoration:underline}
+    .agb + .agb{border-top:1px solid var(--border)}
+
+    .actions{display:flex;flex-direction:column;gap:12px}
+    .button{border:0;border-radius:14px;background:var(--primary);color:#fff;padding:17px 22px;font-weight:850;font-size:15px;cursor:pointer;box-shadow:0 12px 26px color-mix(in srgb, var(--primary) 22%, transparent);transition:.2s}
+    .button:hover:not(:disabled){background:var(--primary-dark);transform:translateY(-1px)}
+    .button:disabled{background:var(--disabled);box-shadow:none;cursor:not-allowed}
+    .hint{font-size:13px;color:var(--muted);text-align:center}
+
+    .card.hidden{display:none}
+
+    .toast{position:fixed;right:20px;bottom:20px;background:var(--text);color:#fff;padding:14px 17px;border-radius:13px;box-shadow:var(--shadow);opacity:0;transform:translateY(15px);pointer-events:none;transition:.25s;z-index:50;font-size:13px}
+    .toast.show{opacity:1;transform:none}
+
+    @media(max-width:650px){
+      .container{width:min(100% - 24px,720px)}
+      main{padding:30px 0 64px}
+      .back{font-size:0}.back::before{content:'←';font-size:22px}
+      .card{padding:22px 18px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="logo" href="../index.html"><span class="logo-mark">T</span>TheraNow</a>
+      <div class="nav-actions">
+        <a class="back" id="backLink" href="termin-buchen.html">← Zurück</a>
+        <a class="auth-link" data-auth-link href="patient-login.html">Anmelden</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="eyebrow"><span class="dot"></span> Schritt 3 von 3</div>
+      <h1>Buchung bestätigen</h1>
+
+      <div class="steps" aria-hidden="true"><span class="done"></span><span class="done"></span><span class="done"></span></div>
+
+      <form id="bookingForm">
+        <div class="card" id="summaryCard">
+          <h2>Dein Termin</h2>
+          <p class="summary-time" id="summaryTime">Montag, 24.08. · 14:00 Uhr</p>
+          <p class="summary-treatment" id="summaryTreatment">Manuelle Therapie</p>
+          <div class="summary-practice">
+            <span class="p-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14"/><path d="M2 21h20"/><path d="M12 9v6M9 12h6"/></svg></span>
+            <span class="p-name" id="summaryPractice">Physiotherapie Müller</span>
+          </div>
+        </div>
+
+        <div class="card" id="patientCard">
+          <h2>Patientendaten</h2>
+          <!-- Optionaler Login: Gäste buchen ohne Konto, mit Konto werden die Daten übernommen. -->
+          <p class="account-hint" id="accountHint">
+            Schon ein Konto? <a id="loginLink" href="patient-login.html">Anmelden</a> und deine Daten werden übernommen.
+          </p>
+          <p class="account-hint signed-in" id="signedInHint" hidden>
+            Angemeldet als <strong id="signedInName"></strong>. Der Termin erscheint in deinem Konto.
+            <button type="button" class="link-btn" id="logoutBtn">Nicht du? Abmelden</button>
+          </p>
+          <div class="field">
+            <label for="name">Name</label>
+            <input class="control" id="name" name="name" type="text" placeholder="Vor- und Nachname" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="telefon">Telefon</label>
+            <input class="control" id="telefon" name="telefon" type="tel" placeholder="0170 1234567" autocomplete="tel" required>
+          </div>
+          <div class="field">
+            <label for="email">E-Mail</label>
+            <input class="control" id="email" name="email" type="email" placeholder="name@beispiel.de" autocomplete="email" required>
+          </div>
+        </div>
+
+        <div class="card" id="agbCard">
+          <label class="agb">
+            <input type="checkbox" id="agb" name="agb" required>
+            <span>Ich akzeptiere die <a href="../rechtliches/agb.html" target="_blank" rel="noopener" onclick="event.stopPropagation()">AGB</a> und <a href="../rechtliches/stornierung.html" target="_blank" rel="noopener" onclick="event.stopPropagation()">Stornierungsbedingungen</a>.</span>
+          </label>
+          <!-- Eigene Einwilligung für Gesundheitsdaten (Art. 9 Abs. 2 lit. a DSGVO), getrennt von den AGB. -->
+          <label class="agb">
+            <input type="checkbox" id="gesundheitsdaten" name="gesundheitsdaten" required>
+            <span>Ich willige ein, dass TheraNow die gebuchte Behandlung als Gesundheitsangabe verarbeitet und an die Praxis weitergibt, um den Termin zu vermitteln. Ich kann die Einwilligung jederzeit widerrufen. Mehr dazu in der <a href="../rechtliches/datenschutz.html#buchung" target="_blank" rel="noopener" onclick="event.stopPropagation()">Datenschutzerklärung</a>.</span>
+          </label>
+        </div>
+
+        <div class="actions">
+          <button class="button" type="submit" id="submitBtn" disabled>Termin zahlungspflichtig buchen</button>
+          <p class="hint">Kostenlose Stornierung bis 24 Stunden vor dem Termin</p>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer class="site-footer site-footer--full">
+    <div class="container site-footer-grid">
+      <div class="site-footer-brand">
+        <a class="logo" href="../index.html"><span class="logo-mark">T</span>TheraNow</a>
+        <p>Freie Therapietermine finden und direkt online buchen.</p>
+      </div>
+      <nav class="site-footer-col" aria-labelledby="footer-patienten">
+        <h2 id="footer-patienten">Patienten</h2>
+        <ul>
+          <li><a href="termin-suche.html">Termine finden</a></li>
+          <li><a href="patient-login.html">Login</a></li>
+        </ul>
+      </nav>
+      <nav class="site-footer-col" aria-labelledby="footer-praxen">
+        <h2 id="footer-praxen">Praxen</h2>
+        <ul>
+          <li><a href="../praxis/register.html">Praxis registrieren</a></li>
+          <li><a href="../praxis/praxis-login.html">Praxis-Login</a></li>
+        </ul>
+      </nav>
+      <nav class="site-footer-col" aria-labelledby="footer-rechtliches">
+        <h2 id="footer-rechtliches">Rechtliches</h2>
+        <ul>
+          <li><a href="../rechtliches/impressum.html">Impressum</a></li>
+          <li><a href="../rechtliches/datenschutz.html">Datenschutz</a></li>
+          <li><a href="../rechtliches/agb.html">AGB</a></li>
+          <li><a href="../rechtliches/agb-praxen.html">AGB für Praxen</a></li>
+          <li><a href="../rechtliches/stornierung.html">Stornierung</a></li>
+          <li><a href="../rechtliches/barrierefreiheit.html">Barrierefreiheit</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container site-footer-bottom">
+      © <span id="year">2026</span> TheraNow
+    </div>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // Termin kommt als URL-Parameter von termin-buchen.html oder termin-detail.html.
+    // Ohne Parameter wird der Demo-Termin angezeigt.
+    const params = new URLSearchParams(location.search);
+    if (!params.has('praxis')) {
+      ['praxis=Physiotherapie Müller', 'behandlung=Manuelle Therapie', 'datum=2026-08-24', 'zeit=14:00',
+       'dauer=60', 'preis=79', 'adresse=Musterstraße 12, 20095 Hamburg']
+        .forEach(pair => { const [k, v] = pair.split('='); params.set(k, v); });
+    }
+
+    const apt = {
+      practice: params.get('praxis'),
+      treatment: params.get('behandlung'),
+      time: `${params.get('zeit')} Uhr`,
+      day: new Intl.DateTimeFormat('de-DE', { weekday: 'long', day: '2-digit', month: '2-digit' })
+        .format(new Date(`${params.get('datum')}T12:00`))
+    };
+
+    // Zurück zur Ergebnisliste mit der ursprünglichen Suche
+    if (params.get('suche')) {
+      document.getElementById('backLink').href = `termin-buchen.html?${params.get('suche')}`;
+    }
+
+    document.getElementById('summaryTime').textContent = `${apt.day} · ${apt.time}`;
+    document.getElementById('summaryTreatment').textContent = apt.treatment;
+    document.getElementById('summaryPractice').textContent = apt.practice;
+    document.title = `Buchung bestätigen – ${apt.practice} – TheraNow`;
+
+    const form = document.getElementById('bookingForm');
+    const consents = [document.getElementById('agb'), document.getElementById('gesundheitsdaten')];
+    const submitBtn = document.getElementById('submitBtn');
+
+    // Buchen erst möglich, wenn AGB akzeptiert und Einwilligung für Gesundheitsdaten erteilt sind
+    const updateSubmit = () => { submitBtn.disabled = !consents.every(c => c.checked); };
+    consents.forEach(c => c.addEventListener('change', updateSubmit));
+
+    function showToast(message){
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+
+    // Angemeldet: Kontodaten eintragen. Sonst Login-Link mit Rücksprung auf diesen Termin.
+    const session = window.TheraNowSession;
+    function renderAccount(){
+      const user = session.get();
+      document.getElementById('accountHint').hidden = !!user;
+      document.getElementById('signedInHint').hidden = !user;
+      if (user) {
+        document.getElementById('signedInName').textContent = user.name;
+        document.getElementById('name').value = user.name;
+        document.getElementById('telefon').value = user.phone;
+        document.getElementById('email').value = user.email;
+      }
+    }
+    document.getElementById('loginLink').href = session.loginUrl();
+    renderAccount();
+    if (params.has('angemeldet')) {
+      if (session.get()) showToast('Angemeldet – deine Daten sind eingetragen');
+      params.delete('angemeldet');
+      const clean = new URLSearchParams(location.search);
+      clean.delete('angemeldet');
+      history.replaceState(null, '', `${location.pathname}${clean.size ? `?${clean}` : ''}`);
+    }
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      session.clear();
+      ['name', 'telefon', 'email'].forEach(id => document.getElementById(id).value = '');
+      renderAccount();
+      document.querySelectorAll('[data-auth-link]').forEach(a => { a.textContent = 'Anmelden'; a.href = session.loginUrl(); });
+      showToast('Du bist abgemeldet');
+    });
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+
+      // Demo: hier wird später die Buchung in Supabase angelegt,
+      // inkl. AGB-Version und Zeitpunkt beider Zustimmungen als Nachweis.
+      const booked = new URLSearchParams(params);
+      booked.delete('suche');
+      booked.set('email', document.getElementById('email').value);
+      location.href = `buchung-bestaetigt.html?${booked}`;
+    });
+  </script>
+</body>
+</html>
