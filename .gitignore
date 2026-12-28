@@ -1,0 +1,18 @@
+# Abhängigkeiten und Build
+node_modules/
+dist/
+
+# Umgebungsvariablen (Schlüssel gehören nie ins Repository)
+.env
+.env.*
+!.env.example
+
+# Supabase lokal
+supabase/.temp/
+supabase/.branches/
+
+# Werkzeuge und System
+.impeccable/
+.DS_Store
+.vscode/
+*.log

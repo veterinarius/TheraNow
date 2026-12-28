@@ -1,0 +1,24 @@
+{
+  "name": "theranow",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TheraNow – Terminbuchung für Therapiepraxen",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "supabase": "supabase"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/veterinarius/TheraNow.git"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.121.0"
+  },
+  "devDependencies": {
+    "supabase": "^3.8.0",
+    "vite": "^8.4.6"
+  }
+}
