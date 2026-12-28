@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-guard>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,7 +7,6 @@
   <meta name="description" content="Details zu deinem ausgewählten Physiotherapie-Termin – Praxis, Uhrzeit, Preis und Stornierungsbedingungen im Überblick.">
   <link rel="stylesheet" href="../assets/tokens.css">
   <link rel="stylesheet" href="../assets/site.css">
-  <script src="../assets/patient-session.js"></script>
   <style>
     *{box-sizing:border-box;margin:0;padding:0}
     body{font-family: var(--font-body);background:var(--bg);color:var(--text);line-height:1.5}
@@ -75,6 +74,10 @@
       .button{width:100%}
     }
   </style>
+  <script type="module">
+    import { requireRole } from '../assets/auth.js';
+    await requireRole('patient');
+  </script>
 </head>
 <body>
   <header>
@@ -106,7 +109,7 @@
         <div class="actions">
           <button class="button" onclick="bookSlot()">Jetzt verbindlich buchen</button>
         </div>
-        <p class="hint">Kostenlose Stornierung bis 24 Stunden vor dem Termin</p>
+        <p class="hint">Kostenlose Stornierung bis 6 Stunden vor dem Termin</p>
       </div>
 
       <div class="section-card">
@@ -141,7 +144,7 @@
       <div class="section-card">
         <h2>Stornierungsbedingungen</h2>
         <ul class="policy-list">
-          <li>Kostenlose Stornierung bis 24 Stunden vor dem Termin.</li>
+          <li>Kostenlose Online-Stornierung bis 6 Stunden vor dem Termin.</li>
           <li>Terminverschiebungen sind bis 2 Stunden vorher kostenfrei möglich.</li>
           <li>Bei späterer Absage oder Nichterscheinen wird eine Ausfallgebühr von 20&nbsp;€ berechnet.</li>
         </ul>

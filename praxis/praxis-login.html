@@ -86,7 +86,9 @@
           <button type="button" class="tab" role="tab" id="tab-register" data-tab="register">Registrieren</button>
         </div>
 
+        <p class="form-alert form-alert--info" id="pageNotice" role="status" hidden></p>
         <form id="loginForm" role="tabpanel" aria-labelledby="tab-login">
+          <p class="form-alert" id="loginAlert" role="alert" hidden></p>
           <div class="field">
             <label for="loginEmail">E-Mail</label>
             <input class="control" id="loginEmail" name="email" type="email" autocomplete="email" placeholder="du@beispiel.de" required>
@@ -196,26 +198,83 @@
       window.toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
     }
 
-    document.getElementById('forgotBtn').addEventListener('click', () => {
+  </script>
+
+  <script type="module">
+    import {
+      supabase, getAccount, signOut, completePracticeRegistration, pageUrl, safeReturn, errorMessage, showAlert, setBusy
+    } from '../assets/auth.js';
+
+    const returnTo = safeReturn(urlParams.get('weiter'));
+    const loginAlert = document.getElementById('loginAlert');
+    const pageNotice = document.getElementById('pageNotice');
+
+    if (urlParams.get('email')) document.getElementById('loginEmail').value = urlParams.get('email');
+    if (urlParams.has('registriert')) {
+      showAlert(pageNotice, 'Fast geschafft: Wir haben dir eine E-Mail geschickt. Bestätige darin deine Adresse und melde dich dann hier an. Nach unserer Prüfung schalten wir deine Praxis frei.', 'info');
+    } else if (urlParams.get('rolle') === 'falsch') {
+      showAlert(pageNotice, 'Für diesen Bereich brauchst du ein Praxis-Konto.', 'info');
+    }
+
+    // Nach der Anmeldung: Praxis ggf. aus den Registrierungsdaten anlegen, dann zum Dashboard.
+    async function enter(account) {
+      const outcome = await completePracticeRegistration(account);
+      if (outcome.error) {
+        showAlert(loginAlert, 'Deine Praxisdaten konnten nicht gespeichert werden. Bitte versuche es erneut oder wende dich an den Support.');
+        return false;
+      }
+      if (outcome.missing) {
+        showAlert(loginAlert, 'Zu diesem Konto ist keine Praxis hinterlegt. Bitte wende dich an den Support.');
+        return false;
+      }
+      const target = outcome.created ? 'dashboard.html?registriert=1' : (returnTo || 'dashboard.html');
+      location.href = target;
+      return true;
+    }
+
+    // Schon angemeldet, z. B. nach Klick auf den Bestätigungslink: direkt weiter.
+    const existing = await getAccount();
+    if (existing?.profile.role === 'practice') {
+      if (urlParams.has('bestaetigt')) showAlert(pageNotice, 'Deine E-Mail-Adresse ist bestätigt. Einen Moment …', 'info');
+      await enter(existing);
+    }
+
+    document.getElementById('forgotBtn').addEventListener('click', async e => {
       const emailField = document.getElementById('loginEmail');
       if (!emailField.value || !emailField.checkValidity()) {
         emailField.focus();
         showToast('Gib zuerst deine E-Mail-Adresse ein');
         return;
       }
-      showToast(`Demo: Link zum Zurücksetzen würde an ${emailField.value} gesendet`);
+      setBusy(e.currentTarget, true);
+      const { error } = await supabase.auth.resetPasswordForEmail(emailField.value.trim(), { redirectTo: pageUrl('passwort-neu.html') });
+      setBusy(e.currentTarget, false);
+      if (error) { showAlert(loginAlert, errorMessage(error)); return; }
+      showAlert(loginAlert, `Wenn es ein Konto für ${emailField.value.trim()} gibt, haben wir dir einen Link zum Zurücksetzen geschickt.`, 'info');
     });
 
-    // Nach der Registrierung: E-Mail vorbelegen und Hinweis zur Freischaltung
-    if (urlParams.get('email')) document.getElementById('loginEmail').value = urlParams.get('email');
-    if (urlParams.has('registriert')) {
-      showToast('Deine Praxis ist registriert. Nach der Prüfung schalten wir sie frei.');
-    }
-
-    // Demo: hier kommt später Supabase Auth, danach geht es zum Dashboard
-    loginForm.addEventListener('submit', e => {
+    loginForm.addEventListener('submit', async e => {
       e.preventDefault();
-      location.href = 'dashboard.html';
+      showAlert(loginAlert, '');
+      const button = loginForm.querySelector('button[type="submit"]');
+      setBusy(button, true, 'Anmelden …');
+      const { error } = await supabase.auth.signInWithPassword({
+        email: document.getElementById('loginEmail').value.trim(),
+        password: document.getElementById('loginPassword').value
+      });
+      if (error) { setBusy(button, false); showAlert(loginAlert, errorMessage(error)); return; }
+
+      const account = await getAccount({ fresh: true });
+      if (account?.profile.role !== 'practice') {
+        const role = account?.profile.role;
+        await signOut();
+        setBusy(button, false);
+        showAlert(loginAlert, role === 'patient'
+          ? 'Das ist ein Patient:innen-Konto. Bitte melde dich über den Patient:innen-Login an.'
+          : 'Mit diesem Konto ist hier keine Anmeldung möglich.');
+        return;
+      }
+      if (!(await enter(account))) setBusy(button, false);
     });
   </script>
 </body>

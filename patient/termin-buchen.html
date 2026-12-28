@@ -7,7 +7,6 @@
   <meta name="description" content="Alle kurzfristig freien Physiotherapie-Termine in deiner Nähe – sortiert nach Verfügbarkeit, Entfernung oder Preis.">
   <link rel="stylesheet" href="../assets/tokens.css">
   <link rel="stylesheet" href="../assets/site.css">
-  <script src="../assets/patient-session.js"></script>
   <style>
     *{box-sizing:border-box;margin:0;padding:0}
     body{font-family: var(--font-body);background:var(--bg);color:var(--text);line-height:1.5}
@@ -85,6 +84,10 @@
     .steps span{flex:1;height:4px;border-radius:99px;background:var(--border)}
     .steps span.done{background:var(--primary)}
   </style>
+  <script type="module">
+    import { renderAuthUi } from '../assets/auth.js';
+    renderAuthUi();
+  </script>
 </head>
 <body>
   <header>

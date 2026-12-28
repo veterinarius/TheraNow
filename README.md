@@ -31,8 +31,9 @@ Die Supabase-CLI läuft bewusst lokal aus `node_modules`, nicht global.
 |---|---|
 | `index.html`, `patient/`, `praxis/`, `admin/`, `rechtliches/` | Seiten. Jede HTML-Datei wird automatisch Einstiegspunkt (siehe `vite.config.js`). |
 | `assets/` | Gemeinsame Styles (`tokens.css`, `site.css`), Schriften, `supabase.js` (Client). Wird von Vite gebündelt. |
-| `public/assets/` | Klassische Skripte, die unverändert ausgeliefert werden (Demo-Anmeldung, Passwort-Button). |
-| `supabase/` | CLI-Konfiguration und Datenbank-Migrationen (`supabase/migrations/`). |
+| `public/assets/` | Klassische Skripte, die unverändert ausgeliefert werden (Passwort-Button und Feldvergleich). |
+| `assets/auth.js` | Anmeldung, Rollen, Seitenschutz, deutsche Fehlermeldungen. |
+| `supabase/` | CLI-Konfiguration (`config.jsonc`, gleicht die Auth-Einstellungen des Projekts ab) und Migrationen (`supabase/migrations/`). |
 | `SITEMAP.md` | Seitenübersicht, Datenfluss, offene Punkte. |
 
 ## Supabase verwenden
@@ -44,6 +45,15 @@ In einer Seite mit Modul-Skript:
   import { supabase } from '../assets/supabase.js';
 </script>
 ```
+
+## Anmeldung und Demo-Konten
+
+Geschützte Seiten tragen `<html data-guard>` und rufen `requireRole('patient' | 'practice' | 'admin')` aus `assets/auth.js` auf.
+
+Zum Testen gibt es drei bestätigte Demo-Konten (Patient:in, Praxis „Physiotherapie Müller“, Admin). Adressen und Passwörter stehen in der lokalen Datei `.env.demo`, die nicht eingecheckt wird.
+
+Ein eigenes Admin-Konto: normal als Patient:in registrieren, dann in der Datenbank
+`update public.profiles set role = 'admin' where id = (select id from auth.users where email = '…');`
 
 ## Sicherheit
 

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Neues Passwort – TheraNow</title>
+  <meta name="description" content="Neues Passwort für dein TheraNow-Konto festlegen.">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/password-toggle.js" defer></script>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family: var(--font-body);background:var(--bg);color:var(--text);line-height:1.5}
+    a{text-decoration:none;color:inherit} button,input,select{font:inherit}
+    .container{width:min(440px,calc(100% - 40px));margin:auto}
+
+    header{height:76px;border-bottom:1px solid var(--header-border);background:var(--header-bg);backdrop-filter:blur(14px);position:sticky;top:0;z-index:20}
+    .nav{height:100%;display:flex;align-items:center;justify-content:space-between}
+    .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:23px;letter-spacing:-.7px}
+    .logo-mark{width:38px;height:38px;border-radius:12px;background:var(--primary);color:#fff;display:grid;place-items:center;font-weight:900;font-size:20px;box-shadow:0 8px 20px color-mix(in srgb, var(--primary) 25%, transparent)}
+    .back{font-size:14px;font-weight:700;color:var(--text-secondary)}
+    .back:hover{color:var(--primary)}
+
+    main{padding:56px 0 92px}
+    .intro{text-align:center;margin:0 auto 30px}
+    h1{font-size:clamp(28px,4.2vw,36px);line-height:1.08;letter-spacing: -.02em;margin:0 0 10px}
+    .intro p{color:var(--muted);font-size:15px}
+
+    .auth-card{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:30px;box-shadow:var(--shadow)}
+
+
+    form{display:flex;flex-direction:column;gap:18px}
+    [hidden]{display:none !important}
+    .field{display:flex;flex-direction:column;gap:9px}
+    .field label{font-size:14px;font-weight:800}
+    .control{height:52px;width:100%;border:1px solid var(--border);border-radius:13px;background:#fff;color:var(--text);padding:0 15px;outline:0}
+    .control:focus{border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in srgb, var(--primary) 12%, transparent)}
+    .forgot{align-self:flex-end;background:none;border:0;padding:4px 0;cursor:pointer;font-size:13px;font-weight:700;color:var(--primary-dark);margin-top:-8px}
+    .forgot:hover{text-decoration:underline}
+
+    .button{border:0;border-radius:14px;background:var(--primary);color:#fff;height:52px;width:100%;font-weight:850;cursor:pointer;box-shadow:0 12px 26px color-mix(in srgb, var(--primary) 22%, transparent);transition:.2s}
+    .button:hover{background:var(--primary-dark);transform:translateY(-1px)}
+
+
+
+    @media(max-width:650px){
+      .container{width:min(100% - 28px,440px)}
+      main{padding:40px 0 64px}
+      .auth-card{padding:22px 18px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="logo" href="index.html"><span class="logo-mark">T</span>TheraNow</a>
+      <a class="back" href="index.html">← Zur Startseite</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="intro">
+        <h1>Neues Passwort</h1>
+        <p>Lege ein neues Passwort für dein TheraNow-Konto fest.</p>
+      </div>
+
+      <div class="auth-card">
+        <p class="form-alert" id="pageAlert" role="alert" hidden></p>
+        <form id="resetForm" hidden>
+          <div class="field">
+            <label for="newPassword">Neues Passwort</label>
+            <input class="control" id="newPassword" name="password" type="password" autocomplete="new-password" placeholder="Mindestens 8 Zeichen" minlength="8" required>
+          </div>
+          <div class="field">
+            <label for="newPasswordRepeat">Passwort wiederholen</label>
+            <input class="control" id="newPasswordRepeat" name="passwordRepeat" type="password" autocomplete="new-password" data-match="newPassword" aria-describedby="newPasswordRepeatError" required>
+            <span class="field-error" id="newPasswordRepeatError" hidden>Die Passwörter stimmen nicht überein.</span>
+          </div>
+          <button class="button" type="submit">Passwort speichern</button>
+        </form>
+        <p id="checking">Link wird geprüft …</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer-row" style="width:min(1080px,calc(100% - 40px))">
+      <span>© TheraNow</span>
+      <nav aria-label="Rechtliches">
+        <a href="rechtliches/impressum.html">Impressum</a>
+        <a href="rechtliches/datenschutz.html">Datenschutz</a>
+      </nav>
+    </div>
+  </footer>
+  <script type="module">
+    import { supabase, getAccount, homeUrl, errorMessage, showAlert, setBusy } from './assets/auth.js';
+
+    const form = document.getElementById('resetForm');
+    const alertEl = document.getElementById('pageAlert');
+    const checking = document.getElementById('checking');
+
+    // Der Link aus der E-Mail meldet kurzzeitig an (Ereignis PASSWORD_RECOVERY). Ohne Sitzung ist er ungültig oder abgelaufen.
+    const hashError = new URLSearchParams(location.hash.slice(1)).get('error_code');
+    const { data: { session } } = await supabase.auth.getSession();
+    checking.hidden = true;
+    if (!session) {
+      showAlert(alertEl, hashError === 'otp_expired'
+        ? 'Der Link ist abgelaufen. Bitte fordere auf der Anmeldeseite einen neuen an.'
+        : 'Dieser Link ist ungültig oder wurde schon benutzt. Bitte fordere auf der Anmeldeseite einen neuen an.');
+    } else {
+      form.hidden = false;
+      document.getElementById('newPassword').focus();
+    }
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      showAlert(alertEl, '');
+      const button = form.querySelector('button[type="submit"]');
+      setBusy(button, true, 'Wird gespeichert …');
+      const { error } = await supabase.auth.updateUser({ password: document.getElementById('newPassword').value });
+      if (error) { setBusy(button, false); showAlert(alertEl, errorMessage(error)); return; }
+      const account = await getAccount({ fresh: true });
+      form.hidden = true;
+      showAlert(alertEl, 'Dein Passwort ist geändert. Du wirst weitergeleitet …', 'info');
+      setTimeout(() => { location.href = homeUrl(account?.profile.role); }, 1500);
+    });
+  </script>
+</body>
+</html>

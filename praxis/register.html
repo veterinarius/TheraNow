@@ -95,6 +95,7 @@
       </div>
 
       <form id="registerForm">
+        <p class="form-alert" id="registerAlert" role="alert" hidden></p>
         <p class="required-legend">Alle mit <span class="req">*</span> markierten Felder sind Pflichtfelder.</p>
         <div class="card">
           <h2>Praxis</h2>
@@ -245,13 +246,6 @@
     });
     checkLeistungen();
 
-    form.addEventListener('submit', event => {
-      event.preventDefault();
-      // Demo: hier wird die Praxis später in Supabase angelegt
-      const data = new FormData(form);
-      const next = new URLSearchParams({ registriert: '1', email: data.get('zugangEmail') });
-      location.href = `praxis-login.html?${next}`;
-    });
 
     function showToast(message){
       const toast = document.getElementById('toast');
@@ -260,6 +254,79 @@
       clearTimeout(window.toastTimer);
       window.toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
     }
+  </script>
+
+  <script type="module">
+    import { supabase, getAccount, completePracticeRegistration, pageUrl, errorMessage, showAlert, setBusy, TERMS_VERSION } from '../assets/auth.js';
+
+    // Kästchen-Werte entsprechen den Namen im Behandlungskatalog (Tabelle treatments).
+    const TREATMENT_SLUGS = {
+      'Physiotherapie': 'physiotherapie',
+      'Krankengymnastik (KG)': 'krankengymnastik',
+      'Manuelle Therapie (MT)': 'manuelle-therapie',
+      'Lymphdrainage': 'lymphdrainage',
+      'Massage': 'massage',
+      'Elektrotherapie': 'elektrotherapie',
+      'Wärmetherapie': 'waermetherapie',
+      'Kinesiotaping': 'kinesiotaping'
+    };
+    const alertEl = document.getElementById('registerAlert');
+
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      showAlert(alertEl, '');
+      const data = new FormData(form);
+      const value = name => (data.get(name) || '').toString().trim();
+      const contact = value('ansprechpartner');
+      const nameParts = contact.split(/\s+/);
+
+      // Praxisdaten reisen in den Metadaten des Kontos mit. Angelegt wird die Praxis,
+      // sobald eine Sitzung besteht: sofort, oder bei aktiver E-Mail-Bestätigung beim ersten Login.
+      const pendingPractice = {
+        name: value('praxisname'),
+        contact_person: contact,
+        address: value('adresse'),
+        phone: value('telefon'),
+        email: value('praxisEmail'),
+        website: value('website'),
+        treatments: data.getAll('leistung').map(v => TREATMENT_SLUGS[v]).filter(Boolean),
+        other_service: value('leistungSonstige'),
+        terms_version: TERMS_VERSION
+      };
+      const email = value('zugangEmail');
+      const button = form.querySelector('button[type="submit"]');
+      setBusy(button, true, 'Praxis wird registriert …');
+
+      const { data: result, error } = await supabase.auth.signUp({
+        email,
+        password: data.get('zugangPasswort'),
+        options: {
+          emailRedirectTo: pageUrl('praxis/praxis-login.html?bestaetigt=1'),
+          data: {
+            role: 'practice',
+            first_name: nameParts.length > 1 ? nameParts.slice(0, -1).join(' ') : contact,
+            last_name: nameParts.length > 1 ? nameParts.at(-1) : '',
+            phone: pendingPractice.phone,
+            terms_version: TERMS_VERSION,
+            pending_practice: pendingPractice
+          }
+        }
+      });
+      if (error) { setBusy(button, false); showAlert(alertEl, errorMessage(error)); alertEl.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+
+      if (result.session) {
+        const outcome = await completePracticeRegistration(await getAccount({ fresh: true }));
+        if (outcome.error) {
+          setBusy(button, false);
+          showAlert(alertEl, 'Dein Konto ist angelegt, aber die Praxis konnte nicht gespeichert werden. Bitte melde dich an, wir versuchen es dann erneut.');
+          return;
+        }
+        location.href = 'dashboard.html?registriert=1';
+        return;
+      }
+      // E-Mail-Bestätigung aktiv: weiter zum Login mit Hinweis.
+      location.href = `praxis-login.html?${new URLSearchParams({ registriert: '1', email })}`;
+    });
   </script>
 </body>
 </html>

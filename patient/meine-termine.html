@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-guard>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,7 +7,6 @@
   <meta name="description" content="Übersicht deiner kommenden und vergangenen Physiotherapie-Termine bei TheraNow.">
   <link rel="stylesheet" href="../assets/tokens.css">
   <link rel="stylesheet" href="../assets/site.css">
-  <script src="../assets/patient-session.js"></script>
   <style>
     *{box-sizing:border-box;margin:0;padding:0}
     body{font-family: var(--font-body);background:var(--bg);color:var(--text);line-height:1.5}
@@ -79,6 +78,10 @@
       .apt-action{width:100%;justify-content:flex-end;margin-top:8px}
     }
   </style>
+  <script type="module">
+    import { requireRole } from '../assets/auth.js';
+    await requireRole('patient');
+  </script>
 </head>
 <body>
   <header>

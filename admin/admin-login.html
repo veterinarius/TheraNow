@@ -4,88 +4,89 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Abgemeldet – TheraNow Admin</title>
-  <meta name="description" content="Abmeldung aus dem TheraNow Admin-Bereich.">
+  <title>Admin-Anmeldung – TheraNow</title>
+  <meta name="description" content="Anmeldung für das TheraNow-Team.">
   <link rel="stylesheet" href="../assets/tokens.css">
   <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/password-toggle.js" defer></script>
   <style>
-    :root{
-      --bg:#f5f8f7;--surface:#fff;--text:#17302c;--muted:#5b6f6a;
-      --primary:#0b7a66;--primary-dark:#08604f;--accent:#dff5ef;--border:#dce8e5;--border-strong:#b9d2cc;
-      --danger:#a93228;--danger-bg:#fbebe9;--warn:#8a4f00;--warn-bg:#fbf0de;
-      --shadow:0 12px 32px rgba(23,48,44,.14);
-      --ease:cubic-bezier(.22,1,.36,1);
-    }
     *{box-sizing:border-box;margin:0;padding:0}
-    html{scrollbar-color:var(--border-strong) var(--bg)}
-    body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.5;-webkit-font-smoothing:antialiased}
-    ::selection{background:var(--primary);color:#fff}
-    a{text-decoration:none;color:inherit}
-    :focus-visible{outline:2px solid var(--primary);outline-offset:3px;border-radius:6px}
-    .container{width:min(1080px,calc(100% - 40px));margin:auto}
+    body{font-family: var(--font-body);background:var(--bg);color:var(--text);line-height:1.5}
+    a{text-decoration:none;color:inherit} button,input,select{font:inherit}
+    .container{width:min(440px,calc(100% - 40px));margin:auto}
 
-    header{height:68px;border-bottom:1px solid var(--border);background:rgba(245,248,247,.92);backdrop-filter:blur(12px);position:sticky;top:0;z-index:20}
+    header{height:76px;border-bottom:1px solid var(--header-border);background:var(--header-bg);backdrop-filter:blur(14px);position:sticky;top:0;z-index:20}
     .nav{height:100%;display:flex;align-items:center;justify-content:space-between}
-    .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;letter-spacing:-.6px}
-    .logo-mark{width:34px;height:34px;border-radius:10px;background:var(--text);color:#fff;display:grid;place-items:center;font-weight:900;font-size:18px}
-    .nav-links{display:flex;align-items:center;gap:22px}
-    .nav-links a{font-size:14px;font-weight:700;color:var(--text-secondary)}
-    .nav-links a:hover{color:var(--primary-dark)}
-    .avatar{width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--primary-dark);display:grid;place-items:center;font-weight:800;font-size:13px}
+    .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:23px;letter-spacing:-.7px}
+    .logo-mark{width:38px;height:38px;border-radius:12px;background:var(--primary);color:#fff;display:grid;place-items:center;font-weight:900;font-size:20px;box-shadow:0 8px 20px color-mix(in srgb, var(--primary) 25%, transparent)}
+    .back{font-size:14px;font-weight:700;color:var(--text-secondary)}
+    .back:hover{color:var(--primary)}
 
-    main{padding:40px 0 88px}
-    .back{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--text-secondary);margin-bottom:18px}
-    .back:hover{color:var(--primary-dark)}
-    .page-head{margin-bottom:28px}
-    h1{font-size:clamp(28px,4vw,38px);line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
-    .page-head p{color:var(--muted);font-size:15px;margin-top:8px;max-width:60ch}
+    main{padding:56px 0 92px}
+    .intro{text-align:center;margin:0 auto 30px}
+    h1{font-size:clamp(28px,4.2vw,36px);line-height:1.08;letter-spacing: -.02em;margin:0 0 10px}
+    .intro p{color:var(--muted);font-size:15px}
 
-    .placeholder{display:flex;align-items:flex-start;gap:18px;background:var(--surface);border:1px dashed var(--border-strong);border-radius:16px;padding:28px}
-    .ph-icon{width:48px;height:48px;border-radius:12px;background:var(--accent);color:var(--primary-dark);display:grid;place-items:center;flex-shrink:0}
-    .ph-icon svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-    .ph-text h2{font-family:var(--font-body);font-size:17px;letter-spacing:-.2px;margin-bottom:6px}
-    .ph-text p{font-size:14px;color:var(--muted);max-width:60ch}
-    .ph-actions{margin-top:18px}
-    .btn{display:inline-flex;align-items:center;border-radius:10px;padding:10px 18px;min-height:40px;font-size:14px;font-weight:700;background:var(--primary);color:#fff;transition:background .2s var(--ease)}
-    .btn:hover{background:var(--primary-dark)}
+    .auth-card{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:30px;box-shadow:var(--shadow)}
+
+
+    form{display:flex;flex-direction:column;gap:18px}
+    [hidden]{display:none !important}
+    .field{display:flex;flex-direction:column;gap:9px}
+    .field label{font-size:14px;font-weight:800}
+    .control{height:52px;width:100%;border:1px solid var(--border);border-radius:13px;background:#fff;color:var(--text);padding:0 15px;outline:0}
+    .control:focus{border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in srgb, var(--primary) 12%, transparent)}
+    .forgot{align-self:flex-end;background:none;border:0;padding:4px 0;cursor:pointer;font-size:13px;font-weight:700;color:var(--primary-dark);margin-top:-8px}
+    .forgot:hover{text-decoration:underline}
+
+    .button{border:0;border-radius:14px;background:var(--primary);color:#fff;height:52px;width:100%;font-weight:850;cursor:pointer;box-shadow:0 12px 26px color-mix(in srgb, var(--primary) 22%, transparent);transition:.2s}
+    .button:hover{background:var(--primary-dark);transform:translateY(-1px)}
+
+
 
     @media(max-width:650px){
-      .container{width:min(100% - 24px,1080px)}
-      main{padding:28px 0 64px}
-      .nav-links{gap:14px}
-      .placeholder{flex-direction:column;padding:22px}
+      .container{width:min(100% - 28px,440px)}
+      main{padding:40px 0 64px}
+      .auth-card{padding:22px 18px}
     }
   </style>
 </head>
 <body>
-  <!-- Platzhalterseite: Dieser Bereich ist noch nicht gebaut. -->
   <header>
     <div class="container nav">
       <a class="logo" href="../index.html"><span class="logo-mark">T</span>TheraNow</a>
-
+      <a class="back" href="../index.html">← Zur Startseite</a>
     </div>
   </header>
 
   <main>
     <div class="container">
-      <div class="page-head">
-        <h1>Du bist abgemeldet</h1>
-        <p>Die Sitzung im Admin-Bereich wurde beendet.</p>
+      <div class="intro">
+        <h1>Admin-Anmeldung</h1>
+        <p>Zugang nur für das TheraNow-Team.</p>
       </div>
 
-      <section class="placeholder" aria-labelledby="phTitle">
-        <span class="ph-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
-        <div class="ph-text">
-          <h2 id="phTitle">Die Admin-Anmeldung ist in Vorbereitung</h2>
-          <p>Ein eigenes Anmeldeformular für das Admin-Team ist noch nicht gebaut. In der Demo führt der Button direkt zurück ins Dashboard.</p>
-          <div class="ph-actions"><a class="btn" href="dashboard.html">Wieder anmelden</a></div>
-        </div>
-      </section>
+      <div class="auth-card">
+        <p class="form-alert form-alert--info" id="pageNotice" role="status" hidden></p>
+        <form id="loginForm">
+          <p class="form-alert" id="loginAlert" role="alert" hidden></p>
+          <div class="field">
+            <label for="loginEmail">E-Mail</label>
+            <input class="control" id="loginEmail" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="loginPassword">Passwort</label>
+            <input class="control" id="loginPassword" name="password" type="password" autocomplete="current-password" required>
+          </div>
+          <button type="button" class="forgot" id="forgotBtn">Passwort vergessen?</button>
+          <button class="button" type="submit">Anmelden</button>
+        </form>
+      </div>
     </div>
   </main>
 
   <footer class="site-footer">
-    <div class="container site-footer-row">
+    <div class="container site-footer-row" style="width:min(1080px,calc(100% - 40px))">
       <span>© TheraNow</span>
       <nav aria-label="Rechtliches">
         <a href="../rechtliches/impressum.html">Impressum</a>
@@ -93,5 +94,55 @@
       </nav>
     </div>
   </footer>
+  <script type="module">
+    import { supabase, getAccount, signOut, pageUrl, safeReturn, errorMessage, showAlert, setBusy } from '../assets/auth.js';
+
+    const params = new URLSearchParams(location.search);
+    const returnTo = safeReturn(params.get('weiter'));
+    const loginAlert = document.getElementById('loginAlert');
+    const pageNotice = document.getElementById('pageNotice');
+
+    if (params.get('rolle') === 'falsch') {
+      showAlert(pageNotice, 'Dein Konto hat keinen Admin-Zugang.', 'info');
+    }
+
+    const existing = await getAccount();
+    if (existing?.profile.role === 'admin') location.replace(returnTo || 'dashboard.html');
+
+    document.getElementById('forgotBtn').addEventListener('click', async e => {
+      const emailField = document.getElementById('loginEmail');
+      if (!emailField.value || !emailField.checkValidity()) {
+        emailField.focus();
+        showAlert(loginAlert, 'Gib zuerst deine E-Mail-Adresse ein.');
+        return;
+      }
+      setBusy(e.currentTarget, true);
+      const { error } = await supabase.auth.resetPasswordForEmail(emailField.value.trim(), { redirectTo: pageUrl('passwort-neu.html') });
+      setBusy(e.currentTarget, false);
+      if (error) { showAlert(loginAlert, errorMessage(error)); return; }
+      showAlert(loginAlert, `Wenn es ein Konto für ${emailField.value.trim()} gibt, haben wir dir einen Link zum Zurücksetzen geschickt.`, 'info');
+    });
+
+    const form = document.getElementById('loginForm');
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      showAlert(loginAlert, '');
+      const button = form.querySelector('button[type="submit"]');
+      setBusy(button, true, 'Anmelden …');
+      const { error } = await supabase.auth.signInWithPassword({
+        email: document.getElementById('loginEmail').value.trim(),
+        password: document.getElementById('loginPassword').value
+      });
+      if (error) { setBusy(button, false); showAlert(loginAlert, errorMessage(error)); return; }
+      const account = await getAccount({ fresh: true });
+      if (account?.profile.role !== 'admin') {
+        await signOut();
+        setBusy(button, false);
+        showAlert(loginAlert, 'Dieses Konto hat keinen Admin-Zugang.');
+        return;
+      }
+      location.href = returnTo || 'dashboard.html';
+    });
+  </script>
 </body>
 </html>

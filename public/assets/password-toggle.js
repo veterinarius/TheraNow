@@ -1,7 +1,7 @@
 /* TheraNow: Augen-Button für Passwortfelder.
    Setzt neben jedes <input type="password"> einen Button, der das Passwort in Klarschrift zeigt oder wieder verbirgt.
-   Außerdem: Felder mit data-match="<id>" (z. B. „Passwort wiederholen“) müssen dem Feld mit dieser id gleichen,
-   sonst blockiert der Browser das Absenden und unter dem Feld erscheint ein Hinweis.
+   Außerdem: Felder mit data-match="<id>" (z. B. „Passwort wiederholen“, „E-Mail wiederholen“) müssen dem Feld mit dieser id gleichen,
+   sonst blockiert der Browser das Absenden und unter dem Feld erscheint ein Hinweis (Text über data-match-message anpassbar).
    Einbinden mit <script src="../assets/password-toggle.js" defer></script>; Styles stehen in site.css (.password-wrap). */
 (function () {
   const EYE = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
@@ -45,11 +45,12 @@
     const original = document.getElementById(repeat.dataset.match);
     if (!original) return;
     const error = document.getElementById(repeat.id + 'Error');
-    const MESSAGE = 'Die Passwörter stimmen nicht überein.';
+    const MESSAGE = repeat.dataset.matchMessage || 'Die Passwörter stimmen nicht überein.';
     let touched = false;
 
     function check() {
-      const mismatch = repeat.value !== '' && repeat.value !== original.value;
+      const norm = v => repeat.type === 'email' ? v.trim().toLowerCase() : v;
+      const mismatch = repeat.value !== '' && norm(repeat.value) !== norm(original.value);
       repeat.setCustomValidity(mismatch ? MESSAGE : '');
       repeat.setAttribute('aria-invalid', String(mismatch && touched));
       if (error) error.hidden = !(mismatch && touched);

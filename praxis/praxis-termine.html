@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-guard>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -84,6 +84,10 @@
       .apt-action{width:100%;justify-content:flex-end;margin-top:8px}
     }
   </style>
+  <script type="module">
+    import { requireRole } from '../assets/auth.js';
+    await requireRole('practice');
+  </script>
 </head>
 <body>
   <header>
@@ -91,7 +95,7 @@
       <a class="logo" href="../index.html"><span class="logo-mark">T</span>TheraNow</a>
       <div class="nav-links">
         <a href="dashboard.html">Dashboard</a>
-        <a href="praxis-login.html">Abmelden</a>
+        <a href="praxis-login.html" data-logout>Abmelden</a>
         <span class="avatar">PM</span>
       </div>
     </div>

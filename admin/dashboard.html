@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-guard>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -136,6 +136,10 @@
     }
     @media(prefers-reduced-motion:reduce){*{transition:none !important}}
   </style>
+  <script type="module">
+    import { requireRole } from '../assets/auth.js';
+    await requireRole('admin');
+  </script>
 </head>
 <body>
   <header>
@@ -143,7 +147,7 @@
       <a class="logo" href="../index.html"><span class="logo-mark">T</span>TheraNow</a>
       <nav class="nav-links" aria-label="Hauptnavigation">
         <a href="dashboard.html" class="active" aria-current="page">Admin-Dashboard</a>
-        <a href="admin-login.html">Abmelden</a>
+        <a href="admin-login.html" data-logout>Abmelden</a>
         <span class="avatar" aria-hidden="true">AD</span>
       </nav>
     </div>

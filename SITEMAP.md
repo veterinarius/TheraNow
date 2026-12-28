@@ -2,7 +2,7 @@
 
 Die grafische Sitemap liegt in [`sitemap-theranow.svg`](./sitemap-theranow.svg).
 
-**Stand:** 29.11.2026. Alle Seiten sind statische HTML-Prototypen. Patient:innen- und Praxisseiten sind durchgehend verlinkt, Formulare speichern aber noch nichts. Die Supabase-Datenbank steht (Schema, RLS, Demo-Daten), die Seiten nutzen sie aber noch nicht.
+**Stand:** 28.12.2026. Anmeldung, Registrierung und Seitenschutz laufen über Supabase Auth (`assets/auth.js`). Die übrigen Seiten zeigen noch Prototyp-Inhalte: Suche, Buchung und Terminlisten lesen und schreiben noch keine Daten (Schritt 4).
 
 ## Seiten
 
@@ -13,15 +13,18 @@ Die grafische Sitemap liegt in [`sitemap-theranow.svg`](./sitemap-theranow.svg).
 | Patient:in | Freie Termine (Suchergebnisse) | `patient/termin-buchen.html` | `practices`, `services`, `availability` |
 | Patient:in | Buchung bestätigen | `patient/buchung-bestaetigen.html` | `appointments`, Benachrichtigung |
 | Patient:in | Termin gebucht (inkl. .ics-Download) | `patient/buchung-bestaetigt.html` | – (Daten aus URL-Parametern) |
-| Patient:in | Anmelden / Registrieren | `patient/patient-login.html` | Auth |
+| Patient:in | Anmelden / Registrieren | `patient/patient-login.html` | ✓ Supabase Auth |
 | Patient:in | Meine Termine | `patient/meine-termine.html` | `profiles`, `appointments` |
 | Patient:in | Termin ansehen | `patient/termin-detail.html?id=…` | `appointments` |
-| Praxis | Praxis registrieren | `praxis/register.html` | Auth, `practices`, `services` |
-| Praxis | Praxis-Login | `praxis/praxis-login.html` | Auth |
+| Praxis | Praxis registrieren | `praxis/register.html` | ✓ Supabase Auth, `register_practice` |
+| Praxis | Praxis-Login | `praxis/praxis-login.html` | ✓ Supabase Auth |
 | Praxis | Praxis-Dashboard | `praxis/dashboard.html` | aggregierte Praxis- und Termindaten |
 | Praxis | Praxis-Termine | `praxis/praxis-termine.html` | `appointments`, `availability` |
 | Praxis | Freien Termin einstellen | `praxis/termin-einstellen.html` | `availability` |
+| Admin | Admin-Login | `admin/admin-login.html` | ✓ Supabase Auth, nur Rolle `admin` |
 | Admin | Admin-Dashboard | `admin/dashboard.html` | alle Tabellen, Admin-Rolle |
+| Admin | Praxen, Verifizierung, Patienten, Termine, Buchungen, Stornierungen, Support | `admin/*.html` | Platzhalter, noch nicht gebaut |
+| Konto | Neues Passwort (Link aus der E-Mail) | `passwort-neu.html` | ✓ Supabase Auth |
 | Rechtlich | Impressum | `rechtliches/impressum.html` | Angaben ausfüllen |
 | Rechtlich | Datenschutzerklärung | `rechtliches/datenschutz.html` | Anbieter (Hosting, E-Mail) und Fristen eintragen |
 | Rechtlich | AGB für Patient:innen | `rechtliches/agb.html` | rechtlich prüfen |
@@ -66,8 +69,12 @@ Ohne Parameter zeigen „Buchung bestätigen“ und „Termin gebucht“ den Dem
 
 ## Auffälligkeiten
 
-1. Die Logins prüfen noch keine Zugangsdaten: Anmelden führt immer zu „Meine Termine“ (oder zurück zur Ausgangsseite) bzw. zum Praxis-Dashboard.
-   Der Patient:innen-Anmeldezustand ist bis Supabase ein Demo-Zustand in `assets/patient-session.js` (sessionStorage, Demo-Konto „Anna Meyer“ bzw. die Daten aus der Registrierung). Später durch Supabase Auth ersetzen. Als Gast gebuchte Termine müssen dann über die bestätigte E-Mail-Adresse einem Konto zugeordnet werden.
+1. **Anmeldung:** Geschützte Seiten (`<html data-guard>`) prüfen Konto und Rolle und leiten sonst zum passenden Login um (`?weiter=…` für den Rücksprung, `?rolle=falsch` bei falscher Rolle). Jeder Login lässt nur seine Rolle zu.
+   - E-Mail-Bestätigung ist aktiv. Nach dem Klick auf den Link landet man auf dem Login (`?bestaetigt=1`) und wird weitergeleitet.
+   - Praxis-Registrierung: Die Praxisdaten reisen in `user_metadata.pending_practice` mit; die Praxis wird beim ersten Login angelegt (Status `pending`).
+   - Supabase verschickt E-Mails derzeit über den eingebauten Dienst, der nur an Mitglieder des Supabase-Teams zustellt. Für echte Nutzer:innen braucht es eigenes SMTP.
+   - Als Gast gebuchte Termine werden noch nicht automatisch einem später angelegten Konto zugeordnet.
+   - „Termin ansehen“ ist im Prototyp halb Termin-, halb Slot-Ansicht („Jetzt verbindlich buchen“). In Schritt 4 klären.
 2. `admin/dashboard.html` ist nirgends verlinkt und nur per Direktaufruf erreichbar.
 3. Die Rechtsseiten sind Gerüste mit markierten Platzhaltern und stehen auf `noindex`. Vor dem Livegang ausfüllen, rechtlich prüfen lassen und `noindex` entfernen.
 4. Buchung bestätigen hat zwei getrennte Pflicht-Checkboxen (AGB/Stornierung und Einwilligung für Gesundheitsdaten) und den Button „Termin zahlungspflichtig buchen“. Mit Supabase beide Zustimmungen samt AGB-Version und Zeitpunkt speichern.

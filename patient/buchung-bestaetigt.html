@@ -7,7 +7,6 @@
   <meta name="description" content="Dein Termin wurde erfolgreich gebucht. Füge ihn zum Kalender hinzu oder lass dir die Route zur Praxis anzeigen.">
   <link rel="stylesheet" href="../assets/tokens.css">
   <link rel="stylesheet" href="../assets/site.css">
-  <script src="../assets/patient-session.js"></script>
   <style>
     *{box-sizing:border-box;margin:0;padding:0}
     body{font-family: var(--font-body);background:var(--bg);color:var(--text);line-height:1.5}
@@ -199,15 +198,6 @@
       document.getElementById('registerLink').href = `patient-login.html?tab=register&email=${encodeURIComponent(email)}`;
     }
 
-    // Mit Konto gebucht: statt "Konto erstellen" auf die eigenen Termine verweisen.
-    if (window.TheraNowSession.get()) {
-      document.getElementById('accountTitle').textContent = 'In deinem Konto gespeichert';
-      document.querySelector('.account-card .a-sub').textContent = 'Du findest den Termin jederzeit unter „Meine Termine“.';
-      const link = document.getElementById('registerLink');
-      link.textContent = 'Meine Termine';
-      link.href = 'meine-termine.html';
-    }
-
     function showToast(message){
       const toast = document.getElementById('toast');
       toast.textContent = message;
@@ -262,6 +252,20 @@
       const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(apt.fullAddress)}`;
       window.open(mapsUrl, '_blank', 'noopener');
     });
+  </script>
+
+  <script type="module">
+    import { getAccount } from '../assets/auth.js';
+
+    // Mit Konto gebucht: statt "Konto erstellen" auf die eigenen Termine verweisen.
+    const account = await getAccount();
+    if (account?.profile.role === 'patient') {
+      document.getElementById('accountTitle').textContent = 'In deinem Konto gespeichert';
+      document.querySelector('.account-card .a-sub').textContent = 'Du findest den Termin jederzeit unter „Meine Termine“.';
+      const link = document.getElementById('registerLink');
+      link.textContent = 'Meine Termine';
+      link.href = 'meine-termine.html';
+    }
   </script>
 </body>
 </html>

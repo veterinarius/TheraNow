@@ -7,7 +7,6 @@
   <meta name="description" content="Letzter Schritt: Termin und Patientendaten prüfen und zahlungspflichtig buchen.">
   <link rel="stylesheet" href="../assets/tokens.css">
   <link rel="stylesheet" href="../assets/site.css">
-  <script src="../assets/patient-session.js"></script>
   <style>
     *{box-sizing:border-box;margin:0;padding:0}
     body{font-family: var(--font-body);background:var(--bg);color:var(--text);line-height:1.5}
@@ -144,7 +143,7 @@
 
         <div class="actions">
           <button class="button" type="submit" id="submitBtn" disabled>Termin zahlungspflichtig buchen</button>
-          <p class="hint">Kostenlose Stornierung bis 24 Stunden vor dem Termin</p>
+          <p class="hint">Kostenlose Stornierung bis 6 Stunden vor dem Termin</p>
         </div>
       </form>
     </div>
@@ -235,37 +234,6 @@
       window.toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
     }
 
-    // Angemeldet: Kontodaten eintragen. Sonst Login-Link mit Rücksprung auf diesen Termin.
-    const session = window.TheraNowSession;
-    function renderAccount(){
-      const user = session.get();
-      document.getElementById('accountHint').hidden = !!user;
-      document.getElementById('signedInHint').hidden = !user;
-      if (user) {
-        document.getElementById('signedInName').textContent = user.name;
-        document.getElementById('name').value = user.name;
-        document.getElementById('telefon').value = user.phone;
-        document.getElementById('email').value = user.email;
-      }
-    }
-    document.getElementById('loginLink').href = session.loginUrl();
-    renderAccount();
-    if (params.has('angemeldet')) {
-      if (session.get()) showToast('Angemeldet – deine Daten sind eingetragen');
-      params.delete('angemeldet');
-      const clean = new URLSearchParams(location.search);
-      clean.delete('angemeldet');
-      history.replaceState(null, '', `${location.pathname}${clean.size ? `?${clean}` : ''}`);
-    }
-
-    document.getElementById('logoutBtn').addEventListener('click', () => {
-      session.clear();
-      ['name', 'telefon', 'email'].forEach(id => document.getElementById(id).value = '');
-      renderAccount();
-      document.querySelectorAll('[data-auth-link]').forEach(a => { a.textContent = 'Anmelden'; a.href = session.loginUrl(); });
-      showToast('Du bist abgemeldet');
-    });
-
     form.addEventListener('submit', event => {
       event.preventDefault();
       if (!form.checkValidity()) { form.reportValidity(); return; }
@@ -276,6 +244,47 @@
       booked.delete('suche');
       booked.set('email', document.getElementById('email').value);
       location.href = `buchung-bestaetigt.html?${booked}`;
+    });
+  </script>
+
+  <script type="module">
+    import { getAccount, signOut, renderAuthUi, loginUrl, displayName } from '../assets/auth.js';
+
+    // Angemeldet: Kontodaten eintragen. Sonst Login-Link mit Rücksprung auf diesen Termin.
+    let account = await getAccount();
+    if (account?.profile.role !== 'patient') account = null;
+
+    function renderAccount(){
+      document.getElementById('accountHint').hidden = !!account;
+      document.getElementById('signedInHint').hidden = !account;
+      if (account) {
+        const name = displayName(account);
+        document.getElementById('signedInName').textContent = name;
+        document.getElementById('name').value = name;
+        document.getElementById('telefon').value = account.profile.phone || '';
+        document.getElementById('email').value = account.user.email || '';
+      }
+    }
+    document.getElementById('loginLink').href = loginUrl('patient');
+    renderAccount();
+    renderAuthUi(account);
+
+    // "params" ist der Termin aus dem Seitenskript oben; "angemeldet" soll nicht in die Buchung weiterwandern.
+    if (params.has('angemeldet')) {
+      if (account) showToast('Angemeldet – deine Daten sind eingetragen');
+      params.delete('angemeldet');
+      const clean = new URLSearchParams(location.search);
+      clean.delete('angemeldet');
+      history.replaceState(null, '', `${location.pathname}${clean.size ? `?${clean}` : ''}`);
+    }
+
+    document.getElementById('logoutBtn').addEventListener('click', async () => {
+      await signOut();
+      account = null;
+      ['name', 'telefon', 'email'].forEach(id => document.getElementById(id).value = '');
+      renderAccount();
+      renderAuthUi(null);
+      showToast('Du bist abgemeldet');
     });
   </script>
 </body>

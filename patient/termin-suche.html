@@ -7,7 +7,6 @@
   <meta name="description" content="Finde kurzfristig freie Physiotherapie-Termine in deiner Nähe.">
   <link rel="stylesheet" href="../assets/tokens.css">
   <link rel="stylesheet" href="../assets/site.css">
-  <script src="../assets/patient-session.js"></script>
   <style>
 
     * {
@@ -274,6 +273,10 @@
     .steps span{flex:1;height:4px;border-radius:99px;background:var(--border)}
     .steps span.done{background:var(--primary)}
   </style>
+  <script type="module">
+    import { renderAuthUi } from '../assets/auth.js';
+    renderAuthUi();
+  </script>
 </head>
 <body>
   <header>

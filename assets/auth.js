@@ -1,0 +1,240 @@
+/* TheraNow: Anmeldung, Rollen und Seitenschutz über Supabase Auth.
+
+   Einbinden in Seiten mit <script type="module">:
+     import { requireRole, renderAuthUi } from '../assets/auth.js';
+
+   Geschützte Seiten tragen <html data-guard>, damit sie unsichtbar bleiben, bis die Anmeldung geprüft ist
+   (Regel in site.css). Den eigentlichen Datenschutz macht Row-Level-Security in der Datenbank.
+
+   Im HTML:
+   - <a data-auth-link>: „Anmelden“ (mit Rücksprung zur aktuellen Seite) oder, wenn angemeldet, „Meine Termine“.
+   - <a data-logout href="…">: meldet ab und geht danach zu href.
+   - .avatar: zeigt die Initialen des Kontos. */
+import { supabase } from './supabase.js';
+
+export { supabase };
+
+/** Version der AGB/Stornierungsbedingungen, der beim Registrieren und Buchen zugestimmt wird.
+    Bei jeder inhaltlichen Änderung der Rechtstexte erhöhen. */
+export const TERMS_VERSION = '2026-12-entwurf';
+
+/** Stornofrist für Patient:innen in Stunden (muss zu private.patient_cancel_window() in der Datenbank passen). */
+export const CANCEL_WINDOW_HOURS = 6;
+
+// Wurzel der Website, egal ob im Dev-Server (/assets/auth.js) oder im Build (dist/assets/auth-xyz.js).
+const ROOT = new URL(/* @vite-ignore */ '../', import.meta.url);
+
+/** Absolute URL zu einer Seite, relativ zur Website-Wurzel, z. B. pageUrl('patient/meine-termine.html'). */
+export function pageUrl(path) {
+  return new URL(path, ROOT).href;
+}
+
+const HOME_BY_ROLE = {
+  patient: 'patient/meine-termine.html',
+  practice: 'praxis/dashboard.html',
+  admin: 'admin/dashboard.html',
+};
+
+const LOGIN_BY_ROLE = {
+  patient: 'patient/patient-login.html',
+  practice: 'praxis/praxis-login.html',
+  admin: 'admin/admin-login.html',
+};
+
+export function homeUrl(role) {
+  return pageUrl(HOME_BY_ROLE[role] || 'index.html');
+}
+
+// --- Konto ------------------------------------------------------------------
+
+let accountPromise = null;
+
+/** Angemeldetes Konto mit Profil, oder null. Das Ergebnis wird pro Seitenaufruf zwischengespeichert. */
+export function getAccount({ fresh = false } = {}) {
+  if (!accountPromise || fresh) accountPromise = loadAccount();
+  return accountPromise;
+}
+
+async function loadAccount() {
+  const { data: { session } } = await supabase.auth.getSession();
+  if (!session) return null;
+  const { data: profile, error } = await supabase
+    .from('profiles')
+    .select('id, role, first_name, last_name, phone')
+    .eq('id', session.user.id)
+    .single();
+  if (error || !profile) return null;
+  return { user: session.user, profile };
+}
+
+export function displayName(account) {
+  const p = account?.profile;
+  return [p?.first_name, p?.last_name].filter(Boolean).join(' ') || account?.user?.email || '';
+}
+
+export function initials(account) {
+  const name = displayName(account);
+  return name.split(/[\s@.]+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('') || '?';
+}
+
+export async function signOut() {
+  accountPromise = null;
+  await supabase.auth.signOut();
+}
+
+// --- Rücksprung -------------------------------------------------------------
+
+/** Erlaubt nur Seiten im selben Ordner (z. B. "buchung-bestaetigen.html?…"), keine fremden Adressen. */
+export function safeReturn(value) {
+  if (!value) return null;
+  return /^[a-z0-9-]+\.html(\?[^#]*)?$/i.test(value) ? value : null;
+}
+
+/** Aktuelle Seite als Rücksprungziel (Dateiname + Query, ohne Hilfsparameter). */
+export function currentPageForReturn() {
+  const query = new URLSearchParams(location.search);
+  ['angemeldet', 'rolle'].forEach(k => query.delete(k));
+  const page = location.pathname.split('/').pop() || 'index.html';
+  return page + (query.size ? `?${query}` : '');
+}
+
+/** Login-URL im selben Ordner mit Rücksprung zur aktuellen Seite. */
+export function loginUrl(role = 'patient', extra = {}) {
+  const page = LOGIN_BY_ROLE[role].split('/').pop();
+  const p = new URLSearchParams(extra);
+  p.set('weiter', currentPageForReturn());
+  return `${page}?${p}`;
+}
+
+// --- Seitenschutz -----------------------------------------------------------
+
+/** Lässt die Seite nur für die angegebene Rolle zu. Sonst geht es zum passenden Login.
+    Gibt das Konto zurück und macht die Seite sichtbar. */
+export async function requireRole(role) {
+  const account = await getAccount();
+  if (!account) {
+    location.replace(loginUrl(role));
+    return new Promise(() => {});  // Seite bleibt verborgen, bis die Weiterleitung greift
+  }
+  if (account.profile.role !== role) {
+    location.replace(loginUrl(role, { rolle: 'falsch' }));
+    return new Promise(() => {});
+  }
+  document.documentElement.removeAttribute('data-guard');
+  renderAuthUi(account);
+  return account;
+}
+
+/** Füllt Login-Link, Avatar und Abmelden-Links. */
+export async function renderAuthUi(account) {
+  if (account === undefined) account = await getAccount();
+  const isPatient = account?.profile.role === 'patient';
+
+  document.querySelectorAll('[data-auth-link]').forEach(a => {
+    if (isPatient) {
+      a.textContent = 'Meine Termine';
+      a.href = 'meine-termine.html';
+    } else {
+      a.textContent = 'Anmelden';
+      a.href = loginUrl('patient');
+    }
+  });
+
+  if (account) {
+    document.querySelectorAll('.avatar').forEach(el => {
+      el.textContent = initials(account);
+      el.title = displayName(account);
+    });
+  }
+
+  document.querySelectorAll('[data-logout]').forEach(a => {
+    if (a.dataset.logoutBound) return;
+    a.dataset.logoutBound = '1';
+    a.addEventListener('click', async e => {
+      e.preventDefault();
+      await signOut();
+      location.href = a.href;
+    });
+  });
+}
+
+// --- Praxis-Registrierung abschließen ----------------------------------------
+
+/** Legt die Praxis an, deren Daten bei der Registrierung in user_metadata.pending_practice gespeichert wurden.
+    Nötig, weil bei aktiver E-Mail-Bestätigung erst nach dem ersten Login eine Sitzung besteht. */
+export async function completePracticeRegistration(account) {
+  if (account?.profile.role !== 'practice') return { done: false };
+  const { count } = await supabase
+    .from('practice_members')
+    .select('practice_id', { count: 'exact', head: true })
+    .eq('user_id', account.user.id);
+  if (count > 0) return { done: true };
+
+  const pending = account.user.user_metadata?.pending_practice;
+  if (!pending) return { done: false, missing: true };
+
+  const { error } = await supabase.rpc('register_practice', {
+    p_name: pending.name,
+    p_contact_person: pending.contact_person,
+    p_address: pending.address,
+    p_phone: pending.phone,
+    p_email: pending.email,
+    p_website: pending.website || null,
+    p_treatments: pending.treatments || [],
+    p_other_service: pending.other_service || null,
+    p_terms_version: pending.terms_version || TERMS_VERSION,
+    p_lat: null,
+    p_lng: null,
+  });
+  if (error) return { done: false, error };
+  await supabase.auth.updateUser({ data: { pending_practice: null } });
+  return { done: true, created: true };
+}
+
+// --- Fehlermeldungen ---------------------------------------------------------
+
+const MESSAGES = {
+  invalid_credentials: 'E-Mail-Adresse oder Passwort ist falsch.',
+  email_not_confirmed: 'Bitte bestätige zuerst deine E-Mail-Adresse. Den Link dafür haben wir dir per E-Mail geschickt.',
+  user_already_exists: 'Für diese E-Mail-Adresse gibt es bereits ein Konto. Melde dich an oder setze dein Passwort zurück.',
+  email_exists: 'Für diese E-Mail-Adresse gibt es bereits ein Konto. Melde dich an oder setze dein Passwort zurück.',
+  weak_password: 'Das Passwort ist zu schwach. Nutze mindestens 8 Zeichen.',
+  same_password: 'Das neue Passwort muss sich vom bisherigen unterscheiden.',
+  email_address_invalid: 'Diese E-Mail-Adresse wird nicht akzeptiert.',
+  over_email_send_rate_limit: 'Es wurden gerade zu viele E-Mails verschickt. Bitte versuche es in ein paar Minuten erneut.',
+  over_request_rate_limit: 'Zu viele Versuche. Bitte warte kurz und versuche es dann erneut.',
+  signup_disabled: 'Die Registrierung ist gerade nicht möglich.',
+  otp_expired: 'Der Link ist abgelaufen. Bitte fordere einen neuen an.',
+};
+
+/** Verständliche deutsche Meldung zu einem Supabase-Fehler. */
+export function errorMessage(error) {
+  if (!error) return '';
+  if (error.code && MESSAGES[error.code]) return MESSAGES[error.code];
+  if (/invalid login credentials/i.test(error.message)) return MESSAGES.invalid_credentials;
+  if (/email not confirmed/i.test(error.message)) return MESSAGES.email_not_confirmed;
+  if (/already registered/i.test(error.message)) return MESSAGES.user_already_exists;
+  if (/failed to fetch|network/i.test(error.message)) return 'Keine Verbindung zum Server. Bitte prüfe deine Internetverbindung.';
+  return 'Das hat leider nicht geklappt. Bitte versuche es erneut.';
+}
+
+/** Zeigt eine Meldung in einem .form-alert-Element (oder blendet es aus, wenn message leer ist). */
+export function showAlert(el, message, kind = 'error') {
+  if (!el) return;
+  el.textContent = message || '';
+  el.hidden = !message;
+  el.classList.toggle('form-alert--info', kind === 'info');
+}
+
+/** Sperrt einen Button während einer Anfrage. */
+export function setBusy(button, busy, busyText) {
+  if (!button) return;
+  if (busy) {
+    button.dataset.label = button.textContent;
+    if (busyText) button.textContent = busyText;
+  } else if (button.dataset.label) {
+    button.textContent = button.dataset.label;
+  }
+  button.disabled = busy;
+  button.setAttribute('aria-busy', String(busy));
+}

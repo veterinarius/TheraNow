@@ -364,3 +364,39 @@ input::-ms-clear {
   border-color: var(--danger);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--danger) 14%, transparent);
 }
+
+
+/* Anmeldung (assets/auth.js) -----------------------------------------------
+   Geschützte Seiten bleiben unsichtbar, bis die Anmeldung geprüft ist. */
+html[data-guard] body {
+  visibility: hidden;
+}
+
+/* Meldung über bzw. in Formularen: Fehler (Standard) oder Info */
+.form-alert {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--danger) 30%, transparent);
+  border-radius: 12px;
+  background: var(--danger-bg);
+  color: var(--danger);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.form-alert--info {
+  border-color: var(--accent-border);
+  background: var(--accent);
+  color: var(--text);
+}
+
+.form-alert a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.button[aria-busy="true"] {
+  opacity: .7;
+  cursor: progress;
+}
