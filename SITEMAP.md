@@ -2,7 +2,7 @@
 
 Die grafische Sitemap liegt in [`sitemap-theranow.svg`](./sitemap-theranow.svg).
 
-**Stand:** 29.11.2026. Alle Seiten sind statische HTML-Prototypen. Patient:innen- und Praxisseiten sind durchgehend verlinkt, Formulare speichern aber noch nichts. Supabase ist noch nicht angebunden.
+**Stand:** 29.11.2026. Alle Seiten sind statische HTML-Prototypen. Patient:innen- und Praxisseiten sind durchgehend verlinkt, Formulare speichern aber noch nichts. Die Supabase-Datenbank steht (Schema, RLS, Demo-Daten), die Seiten nutzen sie aber noch nicht.
 
 ## Seiten
 
@@ -78,16 +78,27 @@ Ohne Parameter zeigen „Buchung bestätigen“ und „Termin gebucht“ den Dem
 - **Praxis:** Für Praxen (Infoseite), Praxisprofil, Leistungen & Behandler, Verfügbarkeit, Team & Einstellungen
 - **Öffentlich:** Über uns, Hilfe, Kontakt, FAQ
 
-## Supabase (geplant)
+## Supabase
 
-| Seitenbereich | Supabase-Funktion |
-|---|---|
-| Login / Registrierung | Auth |
-| Patientenkonto | `profiles`, `appointments` |
-| Terminsuche / Ergebnisse | `practices`, `services`, `availability` |
-| Buchung | `appointments`, optional Edge Function für Benachrichtigungen |
-| Praxis-Dashboard | aggregierte Praxis- und Termindaten |
-| Praxis-Termine / Termin einstellen | `appointments`, `availability` |
-| Admin | Verifizierung (`practices`), Support, Stornierungen; eigene Admin-Rolle |
+Schema: `supabase/migrations/20261228132521_grundschema.sql`, Demo-Daten: `supabase/seed.sql` (5 fiktive Hamburger Praxen, davon 4 freigeschaltet, rund 240 freie Slots für 14 Tage).
 
-Alle geschützten Bereiche (Patient:innen-Konto, Praxis, Admin) müssen über Supabase Auth und passende Row-Level-Security-Regeln abgesichert werden.
+| Seitenbereich | Tabellen | Funktion (RPC) |
+|---|---|---|
+| Login / Registrierung | Auth, `profiles` (per Trigger), `consents` | – |
+| Terminsuche / Freie Termine | `practices`, `services`, `availability`, `treatments` | `search_slots(lat, lng, radius, behandlung, von, bis, tageszeiten)` |
+| Buchung (mit und ohne Konto) | `appointments`, `consents` | `book_slot(...)` |
+| Meine Termine / Termin ansehen | `appointments` | `cancel_appointment(id, grund)` |
+| Praxis registrieren | `practices`, `practice_members`, `services` | `register_practice(...)` |
+| Praxis-Termine / Termin einstellen | `availability`, `appointments` | direkt per Insert/Update (RLS) |
+| Admin: Verifizierung | `practices` | `set_practice_status(id, status)` |
+
+**Rollen:** `patient`, `practice`, `admin`. Die Rolle kommt beim Registrieren aus `user_metadata.role` (nur `patient` oder `practice`). Admins werden ausschließlich in der Datenbank gesetzt.
+
+**Sicherheit (RLS):** Anonym sichtbar sind nur freigeschaltete Praxen (ohne Ansprechpartner), ihre Leistungen und offene künftige Slots. Termine sehen nur die Patient:in, die eigene Praxis und Admins. Buchen, Stornieren, Praxis anlegen und Freischalten laufen nur über die RPC-Funktionen. Der Verwaltungsschlüssel für Gastbuchungen (`manage_token`) ist für niemanden per API lesbar.
+
+**Offen:**
+- Geocoding: Adressen und die Suchangabe „Wo?“ brauchen Koordinaten. Ohne Koordinaten erscheint eine Praxis nicht in der Suche. Dafür einen Geocoder mit Sitz in der EU wählen.
+- Missbrauchsschutz für Gastbuchungen (z. B. Captcha oder Rate-Limit), da `book_slot` ohne Anmeldung aufrufbar ist.
+- Stornofristen aus den Stornierungsbedingungen: Heute ist Stornieren bis Terminbeginn möglich.
+- Gäste können ihren Termin noch nicht über den `manage_token` verwalten.
+- Demo-Daten vor dem Livegang entfernen (Befehl steht am Ende von `seed.sql`).
