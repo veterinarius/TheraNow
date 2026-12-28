@@ -242,7 +242,7 @@
 
   <script type="module">
     import {
-      supabase, getAccount, signOut, homeUrl, pageUrl, safeReturn, errorMessage, showAlert, setBusy, TERMS_VERSION
+      supabase, getAccount, signOut, homeUrl, pageUrl, safeReturn, errorMessage, showAlert, setBusy, isExistingAccountSignup, TERMS_VERSION
     } from '../assets/auth.js';
 
     const urlParams = new URLSearchParams(location.search);
@@ -374,12 +374,16 @@
       setBusy(button, false);
       if (error) { showAlert(registerAlert, errorMessage(error)); return; }
 
+      if (isExistingAccountSignup(data)) {
+        showAlert(registerAlert, 'Für diese E-Mail-Adresse gibt es bereits ein Konto. Melde dich an oder setze dein Passwort zurück.');
+        return;
+      }
+
       if (data.session) {
         goOn('meine-termine.html?willkommen=1');
         return;
       }
       // E-Mail-Bestätigung ist aktiv: Konto erst nach Klick auf den Link nutzbar.
-      // Gleiche Meldung auch, wenn es die Adresse schon gibt (keine Rückschlüsse auf bestehende Konten).
       registerForm.reset();
       setTab('login');
       document.getElementById('loginEmail').value = email;

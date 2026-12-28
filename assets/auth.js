@@ -191,6 +191,14 @@ export async function completePracticeRegistration(account) {
   return { done: true, created: true };
 }
 
+// --- Registrierung -----------------------------------------------------------
+
+/** Bei aktiver E-Mail-Bestätigung meldet Supabase für eine schon registrierte Adresse trotzdem Erfolg,
+    legt aber nichts an und verschickt keine Mail. Erkennbar an einem Nutzer ohne Identitäten. */
+export function isExistingAccountSignup(data) {
+  return !!data?.user && Array.isArray(data.user.identities) && data.user.identities.length === 0;
+}
+
 // --- Fehlermeldungen ---------------------------------------------------------
 
 const MESSAGES = {

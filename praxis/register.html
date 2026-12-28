@@ -257,7 +257,7 @@
   </script>
 
   <script type="module">
-    import { supabase, getAccount, completePracticeRegistration, pageUrl, errorMessage, showAlert, setBusy, TERMS_VERSION } from '../assets/auth.js';
+    import { supabase, getAccount, completePracticeRegistration, isExistingAccountSignup, pageUrl, errorMessage, showAlert, setBusy, TERMS_VERSION } from '../assets/auth.js';
 
     // Kästchen-Werte entsprechen den Namen im Behandlungskatalog (Tabelle treatments).
     const TREATMENT_SLUGS = {
@@ -313,6 +313,14 @@
         }
       });
       if (error) { setBusy(button, false); showAlert(alertEl, errorMessage(error)); alertEl.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+
+      if (isExistingAccountSignup(result)) {
+        setBusy(button, false);
+        showAlert(alertEl, 'Für diese E-Mail-Adresse gibt es bereits ein Konto. Ein Konto kann nur eine Rolle haben: Nutze für den Praxiszugang bitte eine andere E-Mail-Adresse.');
+        alertEl.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        document.getElementById('zugangEmail').focus({ preventScroll: true });
+        return;
+      }
 
       if (result.session) {
         const outcome = await completePracticeRegistration(await getAccount({ fresh: true }));
