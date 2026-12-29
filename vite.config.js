@@ -4,7 +4,7 @@ import { resolve } from 'node:path';
 
 // Mehrseitige Website: jede HTML-Datei wird automatisch zum Einstiegspunkt.
 const pages = globSync('**/*.html', {
-  exclude: (p) => /^(node_modules|dist|public|supabase|\.impeccable)(\/|$)/.test(p),
+  exclude: (p) => /^(node_modules|dist|public|supabase|\.impeccable|referenzen|recherche|archiv)(\/|$)/.test(p),
 });
 
 export default defineConfig({
