@@ -306,12 +306,11 @@
             <label for="behandlung">Behandlung</label>
             <select class="control" id="behandlung" name="behandlung" required>
               <option value="">Bitte auswählen</option>
-              <option>Physiotherapie</option>
-              <option>Krankengymnastik</option>
-              <option>Manuelle Therapie</option>
-              <option>Lymphdrainage</option>
-              <option>Massage</option>
-              <option>Sonstige</option>
+              <option value="physiotherapie">Physiotherapie</option>
+              <option value="krankengymnastik">Krankengymnastik (KG)</option>
+              <option value="manuelle-therapie">Manuelle Therapie (MT)</option>
+              <option value="lymphdrainage">Lymphdrainage</option>
+              <option value="massage">Massage</option>
             </select>
           </div>
 
@@ -327,7 +326,8 @@
 
           <div class="field">
             <label for="wo">Wo?</label>
-            <input class="control" id="wo" name="wo" type="text" placeholder="PLZ oder Ort" autocomplete="postal-code" required>
+            <input class="control" id="wo" name="wo" type="text" placeholder="PLZ oder Ort" autocomplete="postal-code" aria-describedby="woError" required>
+            <span class="field-error" id="woError" hidden>Diesen Ort kennen wir nicht. Gib eine Postleitzahl oder einen Ortsnamen ein.</span>
           </div>
 
           <div class="field">
@@ -398,17 +398,33 @@
 
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 
-  <script>
+  <script type="module">
+    import { supabase, setBusy } from '../assets/auth.js';
+    import { el } from '../assets/format.js';
+
     const form = document.getElementById('appointment-search');
     const when = document.getElementById('wann');
     const date = document.getElementById('datum');
-
-    // Vorbelegung der Felder aus den URL-Parametern
+    const treatment = document.getElementById('behandlung');
+    const where = document.getElementById('wo');
+    const whereError = document.getElementById('woError');
     const params = new URLSearchParams(location.search);
-    ['behandlung', 'wann', 'wo', 'umkreis'].forEach(key => {
-      if (params.has(key) && form.elements[key]) {
-        form.elements[key].value = params.get(key);
-      }
+
+    // Behandlungen aus dem Katalog (Fallback: die Optionen im HTML)
+    const { data: treatments } = await supabase.from('treatments').select('slug, name').order('sort_order');
+    if (treatments?.length) {
+      treatment.replaceChildren(
+        el('option', { value: '' }, 'Bitte auswählen'),
+        ...treatments.map(t => el('option', { value: t.slug }, t.name))
+      );
+    }
+    // Felder aus einer früheren Suche vorbelegen ("Suche ändern")
+    ['behandlung', 'wann', 'wo', 'umkreis', 'datum'].forEach(key => {
+      if (params.has(key) && form.elements[key]) form.elements[key].value = params.get(key);
+    });
+    params.getAll('zeit').forEach(v => {
+      const box = form.querySelector(`input[name="zeit"][value="${CSS.escape(v)}"]`);
+      if (box) box.checked = true;
     });
 
     // Datumsfeld nur bei "Datum auswählen" anzeigen
@@ -416,17 +432,30 @@
       date.hidden = when.value !== 'Datum';
       date.required = when.value === 'Datum';
     }
-
     when.addEventListener('change', toggleDate);
     toggleDate();
 
-    // Suche absenden: weiter zu den freien Terminen, Suchkriterien als URL-Parameter
-    form.addEventListener('submit', event => {
-      event.preventDefault();
+    where.addEventListener('input', () => {
+      where.setCustomValidity('');
+      where.removeAttribute('aria-invalid');
+      whereError.hidden = true;
+    });
 
+    // Suche absenden: Ort prüfen, dann weiter zu den freien Terminen (Suchkriterien als URL-Parameter)
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      const button = form.querySelector('button[type="submit"]');
+      setBusy(button, true, 'Suche …');
+      const { data: place } = await supabase.rpc('geocode', { p_query: where.value });
+      setBusy(button, false);
+      if (!place?.length) {
+        whereError.hidden = false;
+        where.setAttribute('aria-invalid', 'true');
+        where.focus();
+        return;
+      }
       const query = new URLSearchParams(new FormData(form));
       if (query.get('wann') !== 'Datum') query.delete('datum');
-
       location.href = `termin-buchen.html?${query}`;
     });
   </script>

@@ -9,18 +9,18 @@ Die grafische Sitemap liegt in [`sitemap-theranow.svg`](./sitemap-theranow.svg).
 | Bereich | Seite | Datei | Später nötig |
 |---|---|---|---|
 | Öffentlich | Home | `index.html` | – |
-| Patient:in | Termin suchen | `patient/termin-suche.html` | – |
-| Patient:in | Freie Termine (Suchergebnisse) | `patient/termin-buchen.html` | `practices`, `services`, `availability` |
-| Patient:in | Buchung bestätigen | `patient/buchung-bestaetigen.html` | `appointments`, Benachrichtigung |
-| Patient:in | Termin gebucht (inkl. .ics-Download) | `patient/buchung-bestaetigt.html` | – (Daten aus URL-Parametern) |
+| Patient:in | Termin suchen | `patient/termin-suche.html` | ✓ `treatments`, `geocode` (prüft „Wo?“) |
+| Patient:in | Freie Termine (Suchergebnisse) | `patient/termin-buchen.html` | ✓ `geocode`, `search_slots` |
+| Patient:in | Buchung bestätigen | `patient/buchung-bestaetigen.html` | ✓ `slot_details`, `book_slot`; Benachrichtigung fehlt |
+| Patient:in | Termin gebucht (inkl. .ics-Download) | `patient/buchung-bestaetigt.html` | ✓ `appointment_by_token` |
 | Patient:in | Anmelden / Registrieren | `patient/patient-login.html` | ✓ Supabase Auth |
-| Patient:in | Meine Termine | `patient/meine-termine.html` | `profiles`, `appointments` |
-| Patient:in | Termin ansehen | `patient/termin-detail.html?id=…` | `appointments` |
+| Patient:in | Meine Termine | `patient/meine-termine.html` | ✓ `my_appointments`, `cancel_appointment` |
+| Patient:in | Termin ansehen (gebuchter Termin) | `patient/termin-detail.html?id=…` | ✓ `my_appointments`, `cancel_appointment` |
 | Praxis | Praxis registrieren | `praxis/register.html` | ✓ Supabase Auth, `register_practice` |
 | Praxis | Praxis-Login | `praxis/praxis-login.html` | ✓ Supabase Auth |
-| Praxis | Praxis-Dashboard | `praxis/dashboard.html` | aggregierte Praxis- und Termindaten |
-| Praxis | Praxis-Termine | `praxis/praxis-termine.html` | `appointments`, `availability` |
-| Praxis | Freien Termin einstellen | `praxis/termin-einstellen.html` | `availability` |
+| Praxis | Praxis-Dashboard | `praxis/dashboard.html` | ✓ `availability`, `appointments` |
+| Praxis | Praxis-Termine | `praxis/praxis-termine.html` | ✓ `availability`, `appointments`, `cancel_appointment` |
+| Praxis | Freien Termin einstellen | `praxis/termin-einstellen.html` | ✓ `services`, `availability` |
 | Admin | Admin-Login | `admin/admin-login.html` | ✓ Supabase Auth, nur Rolle `admin` |
 | Admin | Admin-Dashboard | `admin/dashboard.html` | alle Tabellen, Admin-Rolle |
 | Admin | Praxen, Verifizierung, Patienten, Termine, Buchungen, Stornierungen, Support | `admin/*.html` | Platzhalter, noch nicht gebaut |
@@ -36,7 +36,7 @@ Die grafische Sitemap liegt in [`sitemap-theranow.svg`](./sitemap-theranow.svg).
 
 - **Home** → Termin suchen, Patient-Login, Praxis registrieren, Praxis-Login
 - **Buchungsfluss:** Termin suchen → Freie Termine → Buchung bestätigen → Termin gebucht
-- **Termin ansehen** → Buchung bestätigen („Jetzt verbindlich buchen“)
+- **Termin ansehen** → Meine Termine (Absagen, Kalendereintrag)
 - **Termin gebucht** → Termin suchen, Patient-Login (`?tab=register&email=…`)
 - **Patient-Login** → Meine Termine (Anmelden und Registrieren; nach dem Registrieren erscheint ein Willkommens-Hinweis). Mit `?weiter=…` geht es nach dem Login stattdessen zurück auf die Ausgangsseite.
 - **Buchungsfluss-Header** (Termin suchen, Freie Termine, Buchung bestätigen) → „Anmelden“ (Patient-Login mit Rücksprung) bzw. „Meine Termine“, wenn angemeldet
@@ -52,20 +52,20 @@ Die grafische Sitemap liegt in [`sitemap-theranow.svg`](./sitemap-theranow.svg).
 
 ## Datenübergabe zwischen den Seiten
 
-Bis Supabase angebunden ist, werden Termin- und Login-Daten per URL-Parameter weitergegeben:
+Die Seiten übergeben nur Suchkriterien und IDs. Termindaten kommen immer frisch aus der Datenbank und lassen sich nicht über die URL verfälschen.
 
-| Von → Nach | Parameter |
+| Von → Nach | Übergabe |
 |---|---|
-| Termin suchen → Freie Termine | `behandlung`, `wann`, `datum` (nur bei „Datum auswählen“), `wo`, `umkreis`, `zeit` |
-| Freie Termine / Termin ansehen → Buchung bestätigen | `praxis`, `behandlung`, `datum` (ISO), `zeit`, `dauer`, `preis`, `entfernung`, `adresse`, `suche` (für den Zurück-Link) |
-| Buchung bestätigen → Termin gebucht | wie oben ohne `suche`, zusätzlich `email` |
+| Termin suchen → Freie Termine | URL: `behandlung` (Slug, z. B. `krankengymnastik`), `wann` (`Heute`, `Morgen`, `Datum`), `datum`, `wo`, `umkreis`, `zeit` (`Vormittag`, `Nachmittag`, `Abend`, mehrfach) |
+| Freie Termine → Buchung bestätigen | URL: `slot` (ID), `lat`/`lng` (Suchort, für die Entfernung), `suche` (für den Zurück-Link) |
+| Buchung bestätigen → Termin gebucht | `sessionStorage` `theranow-booking`: Verwaltungsschlüssel und E-Mail. Bewusst nicht in der URL, damit der Schlüssel nicht im Browserverlauf landet. Die Seite zeigt den Termin nur in dem Tab, in dem gebucht wurde. |
+| Meine Termine → Termin ansehen | URL: `id` (Termin-ID; nur eigene Termine werden gefunden) |
 | Termin gebucht → Patient-Login | `tab=register`, `email` |
 | Patient-Login (Registrieren) → Meine Termine | `willkommen=1` |
-| Buchungsseiten → Patient-Login | `weiter` (Ausgangsseite inkl. Parameter; nur Seiten im Ordner `patient/` erlaubt) |
+| Buchungsseiten → Patient-Login | `weiter` (Ausgangsseite inkl. Parameter; nur Seiten im selben Ordner erlaubt) |
 | Patient-Login → Ausgangsseite | Parameter der Ausgangsseite + `angemeldet=1` (zeigt einen Hinweis und wird danach aus der URL entfernt) |
 | Praxis registrieren → Praxis-Login | `registriert=1`, `email` (Zugangs-E-Mail) |
-
-Ohne Parameter zeigen „Buchung bestätigen“ und „Termin gebucht“ den Demo-Termin (Physiotherapie Müller, 24.08., 14:00 Uhr).
+| Praxis-Dashboard → Termin einstellen | `datum` (vorbelegt) |
 
 ## Auffälligkeiten
 
@@ -73,11 +73,13 @@ Ohne Parameter zeigen „Buchung bestätigen“ und „Termin gebucht“ den Dem
    - E-Mail-Bestätigung ist aktiv. Nach dem Klick auf den Link landet man auf dem Login (`?bestaetigt=1`) und wird weitergeleitet.
    - Praxis-Registrierung: Die Praxisdaten reisen in `user_metadata.pending_practice` mit; die Praxis wird beim ersten Login angelegt (Status `pending`).
    - Supabase verschickt E-Mails derzeit über den eingebauten Dienst, der nur an Mitglieder des Supabase-Teams zustellt. Für echte Nutzer:innen braucht es eigenes SMTP.
-   - Als Gast gebuchte Termine werden noch nicht automatisch einem später angelegten Konto zugeordnet.
-   - „Termin ansehen“ ist im Prototyp halb Termin-, halb Slot-Ansicht („Jetzt verbindlich buchen“). In Schritt 4 klären.
+   - Als Gast gebuchte Termine werden noch nicht automatisch einem später angelegten Konto zugeordnet. Gäste können ihren Termin noch nicht selbst absagen (braucht den Link aus der Bestätigungsmail).
 2. `admin/dashboard.html` ist nirgends verlinkt und nur per Direktaufruf erreichbar.
 3. Die Rechtsseiten sind Gerüste mit markierten Platzhaltern und stehen auf `noindex`. Vor dem Livegang ausfüllen, rechtlich prüfen lassen und `noindex` entfernen.
-4. Buchung bestätigen hat zwei getrennte Pflicht-Checkboxen (AGB/Stornierung und Einwilligung für Gesundheitsdaten) und den Button „Termin zahlungspflichtig buchen“. Mit Supabase beide Zustimmungen samt AGB-Version und Zeitpunkt speichern.
+4. Buchung bestätigen hat zwei getrennte Pflicht-Checkboxen (AGB/Stornierung und Einwilligung für Gesundheitsdaten) und den Button „Termin zahlungspflichtig buchen“. Beide Zustimmungen werden beim Buchen mit AGB-Version und Zeitpunkt an der Buchung gespeichert (`consents`).
+5. **Umkreissuche:** „Wo?“ wird über die PLZ-Tabelle (`postal_codes`, GeoNames, CC BY 4.0, Quelle im Impressum) aufgelöst: PLZ, „PLZ Ort“, Ortsname oder Ortsanfang; Umlaute auch als ae/oe/ue/ss. Mehrdeutige Namen nehmen den ersten Treffer (z. B. „Eppendorf“ = Stadt in Sachsen, der Hamburger Stadtteil heißt „Hamburg Eppendorf“); die Ergebnisseite zeigt den erkannten Ort an. Praxen bekommen ihre Koordinaten automatisch aus der PLZ ihrer Adresse.
+6. **Praxis-Dashboard:** Das frühere Schnellformular „Lücke einstellen“ führt jetzt zu „Termin einstellen“ (es fehlten Therapeut:in und Preis).
+7. **E-Mails:** Weder Buchung noch Absage verschicken bisher E-Mails. Die Seite „Termin gebucht“ behauptet das auch nicht mehr.
 
 ## Noch nicht umgesetzt (aus dem Soll-Konzept)
 

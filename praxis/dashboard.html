@@ -51,7 +51,8 @@
     .pill.markt{color:var(--warn)}
     .pill.markt .led{background:var(--warn)}
 
-    .btn-gap{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;border-radius:16px;background:var(--primary);color:#fff;height:60px;font-weight:850;font-size:16px;letter-spacing:.2px;cursor:pointer;box-shadow:0 14px 30px color-mix(in srgb, var(--primary) 24%, transparent);transition:.2s;margin-bottom:36px}
+    .muted-cell{color:var(--muted);font-size:14px;padding:10px 0}
+    .btn-gap{text-decoration:none;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;border-radius:16px;background:var(--primary);color:#fff;height:60px;font-weight:850;font-size:16px;letter-spacing:.2px;cursor:pointer;box-shadow:0 14px 30px color-mix(in srgb, var(--primary) 24%, transparent);transition:.2s;margin-bottom:36px}
     .btn-gap:hover{background:var(--primary-dark);transform:translateY(-1px)}
     .btn-gap .plus{font-size:20px;font-weight:900;line-height:1}
 
@@ -118,80 +119,32 @@
     <div class="container">
       <div class="page-head">
         <h1>Heute</h1>
-        <p id="todayLabel">Physiotherapie Müller</p>
+        <p id="todayLabel"></p>
       </div>
 
       <section class="group">
         <div class="group-head">
           <h2>Deine freien Termine</h2>
-          <span class="group-count" id="freeCount">3 frei</span>
+          <span class="group-count" id="freeCount"></span>
         </div>
         <div class="card">
           <table>
             <thead>
               <tr><th>Uhrzeit</th><th>Leistung</th><th>Status</th></tr>
             </thead>
-            <tbody id="slotBody">
-              <tr data-time="10:00">
-                <td class="time">10:00</td>
-                <td class="leistung">KG</td>
-                <td><span class="pill frei"><span class="led"></span>Frei</span></td>
-              </tr>
-              <tr data-time="14:00">
-                <td class="time">14:00</td>
-                <td class="leistung">MT</td>
-                <td><span class="pill markt"><span class="led"></span>Marktplatz</span></td>
-              </tr>
-              <tr data-time="17:30">
-                <td class="time">17:30</td>
-                <td class="leistung">KG</td>
-                <td><span class="pill frei"><span class="led"></span>Frei</span></td>
-              </tr>
-            </tbody>
+            <tbody id="slotBody"><tr><td colspan="3" class="muted-cell">Wird geladen …</td></tr></tbody>
           </table>
         </div>
       </section>
 
-      <button class="btn-gap" id="gapToggle"><span class="plus">+</span> Lücke einstellen</button>
-
-      <form class="gap-form" id="gapForm">
-        <h3>Neue Lücke einstellen</h3>
-        <div class="row">
-          <div class="field">
-            <label for="gapTime">Uhrzeit</label>
-            <input class="control" id="gapTime" type="time" required>
-          </div>
-          <div class="field">
-            <label for="gapLeistung">Leistung</label>
-            <select class="control" id="gapLeistung" required>
-              <option value="KG">KG</option>
-              <option value="MT">MT</option>
-              <option value="Lymph">Lymphdrainage</option>
-              <option value="Massage">Massage</option>
-            </select>
-          </div>
-        </div>
-        <div class="actions">
-          <button type="button" class="btn-cancel" id="gapCancel">Abbrechen</button>
-          <button type="submit" class="btn-save">Lücke speichern</button>
-        </div>
-      </form>
+      <a class="btn-gap" id="gapLink" href="termin-einstellen.html"><span class="plus">+</span> Lücke einstellen</a>
 
       <section class="group">
         <div class="group-head">
-          <h2>Aktuelle Buchungen</h2>
-          <span class="group-count" id="bookCount">1 Buchung</span>
+          <h2>Nächste Buchungen</h2>
+          <span class="group-count" id="bookCount"></span>
         </div>
-        <div class="book-list" id="bookList">
-          <article class="book-item">
-            <div class="book-when">14:00</div>
-            <div class="book-info">
-              <h3>Manuelle Therapie</h3>
-              <p>Patient: Max M.</p>
-            </div>
-            <span class="book-status"><span class="led"></span>Gebucht</span>
-          </article>
-        </div>
+        <div class="book-list" id="bookList"><p class="muted-cell">Wird geladen …</p></div>
       </section>
     </div>
   </main>
@@ -237,58 +190,12 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script>
-    const todayLabel = document.getElementById('todayLabel');
-    const formattedDate = new Date().toLocaleDateString('de-DE', { weekday: 'long', day: '2-digit', month: 'long' });
-    todayLabel.textContent = `Physiotherapie Müller · ${formattedDate}`;
+  <div class="form-alert form-alert--info" id="statusNotice" role="status" hidden></div>
+  <script type="module">
+    import { supabase, requireRole, showAlert } from '../assets/auth.js';
+    import { el, time, dayLabel, plural, berlinToday } from '../assets/format.js';
 
-    const gapToggle = document.getElementById('gapToggle');
-    const gapForm = document.getElementById('gapForm');
-    const gapCancel = document.getElementById('gapCancel');
-    const slotBody = document.getElementById('slotBody');
-
-    gapToggle.addEventListener('click', () => {
-      gapForm.classList.add('show');
-      gapToggle.style.display = 'none';
-      document.getElementById('gapTime').focus();
-    });
-
-    gapCancel.addEventListener('click', () => {
-      gapForm.reset();
-      gapForm.classList.remove('show');
-      gapToggle.style.display = '';
-    });
-
-    gapForm.addEventListener('submit', event => {
-      event.preventDefault();
-      const time = document.getElementById('gapTime').value;
-      const leistung = document.getElementById('gapLeistung').value;
-      if (!time) return;
-
-      const row = document.createElement('tr');
-      row.className = 'slot-new';
-      row.dataset.time = time;
-      row.innerHTML = `
-        <td class="time">${time}</td>
-        <td class="leistung">${leistung}</td>
-        <td><span class="pill frei"><span class="led"></span>Frei</span></td>
-      `;
-
-      const rows = [...slotBody.querySelectorAll('tr')];
-      const next = rows.find(r => r.dataset.time > time);
-      slotBody.insertBefore(row, next || null);
-
-      updateFreeCount();
-      gapForm.reset();
-      gapForm.classList.remove('show');
-      gapToggle.style.display = '';
-      showToast(`Lücke um ${time} Uhr (${leistung}) wurde eingestellt`);
-    });
-
-    function updateFreeCount(){
-      const free = slotBody.querySelectorAll('.pill.frei').length;
-      document.getElementById('freeCount').textContent = `${free} frei`;
-    }
+    const account = await requireRole('practice');
 
     function showToast(message){
       const toast = document.getElementById('toast');
@@ -297,6 +204,58 @@
       clearTimeout(window.toastTimer);
       window.toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
     }
+
+    const { data: membership } = await supabase
+      .from('practice_members').select('practice_id, practices(name, status)').eq('user_id', account.user.id).limit(1).maybeSingle();
+    const practice = membership?.practices;
+    const practiceId = membership?.practice_id;
+    const today = new Date().toLocaleDateString('de-DE', { timeZone: 'Europe/Berlin', weekday: 'long', day: '2-digit', month: 'long' });
+    document.getElementById('todayLabel').textContent = practice ? `${practice.name} · ${today}` : today;
+
+    // Hinweis zur Freischaltung über der Seite
+    const notice = document.getElementById('statusNotice');
+    document.querySelector('main .page-head').after(notice);
+    if (practice && practice.status !== 'verified') {
+      showAlert(notice, 'Deine Praxis wird noch geprüft. Freie Termine sind erst nach der Freischaltung für Patient:innen sichtbar.', 'info');
+    }
+    if (new URLSearchParams(location.search).has('registriert')) showToast('Willkommen! Deine Praxis ist angelegt.');
+
+    const startToday = new Date(`${berlinToday(0)}T00:00`).toISOString();
+    const startTomorrow = new Date(`${berlinToday(1)}T00:00`).toISOString();
+
+    // Freie Termine heute
+    const { data: free } = await supabase
+      .from('availability').select('id, starts_at, services(name)')
+      .eq('practice_id', practiceId).eq('status', 'open')
+      .gte('starts_at', startToday).lt('starts_at', startTomorrow).order('starts_at');
+    const freeToday = free || [];
+    document.getElementById('freeCount').textContent = `${freeToday.length} frei`;
+    document.getElementById('slotBody').replaceChildren(...(freeToday.length ? freeToday.map(slot =>
+      el('tr', {},
+        el('td', { class: 'time' }, time(slot.starts_at)),
+        el('td', { class: 'leistung' }, slot.services?.name || ''),
+        el('td', {}, el('span', { class: `pill ${practice?.status === 'verified' ? 'markt' : 'frei'}` }, el('span', { class: 'led' }),
+          practice?.status === 'verified' ? 'Marktplatz' : 'Frei'))
+      )) : [el('tr', {}, el('td', { colspan: 3, class: 'muted-cell' }, 'Heute keine freien Termine.'))]));
+
+    // Nächste Buchungen (ab jetzt)
+    const { data: booked } = await supabase
+      .from('availability').select('id, starts_at, services(name), appointments(status, contact_name)')
+      .eq('practice_id', practiceId).eq('status', 'booked')
+      .gte('starts_at', new Date().toISOString()).order('starts_at').limit(8);
+    const bookings = booked || [];
+    document.getElementById('bookCount').textContent = plural(bookings.length, 'Buchung', 'Buchungen');
+    document.getElementById('bookList').replaceChildren(...(bookings.length ? bookings.map(slot => {
+      const apt = (slot.appointments || []).find(a => a.status === 'confirmed');
+      const day = dayLabel(slot.starts_at);
+      return el('article', { class: 'book-item' },
+        el('div', { class: 'book-when' }, day === 'Heute' ? time(slot.starts_at) : `${day.replace(/^\w+, /, '')} ${time(slot.starts_at)}`),
+        el('div', { class: 'book-info' }, el('h3', {}, slot.services?.name || ''), el('p', {}, `Patient:in: ${apt?.contact_name || '–'}`)),
+        el('span', { class: 'book-status' }, el('span', { class: 'led' }), 'Gebucht')
+      );
+    }) : [el('p', { class: 'muted-cell' }, 'Noch keine Buchungen.')]));
+
+    document.getElementById('gapLink').href = `termin-einstellen.html?datum=${berlinToday(0)}`;
   </script>
 </body>
 </html>

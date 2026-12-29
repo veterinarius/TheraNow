@@ -61,6 +61,8 @@
     .apt-action .btn-cancel{background:transparent;color:var(--danger);border:1px solid transparent}
     .apt-action .btn-cancel:hover{background:var(--danger-bg)}
     .apt-action .btn-rebook{background:var(--text);color:#fff;border:0}
+    .loading-note{color:var(--muted);font-size:14px;padding:8px 2px}
+    .apt-action .late-note{font-size:12px;font-weight:700;color:var(--muted);max-width:16ch;text-align:right;line-height:1.35}
     .apt-action .btn-rebook:hover{background:var(--primary-dark)}
 
     .empty-state{background:var(--surface);border:1px dashed var(--border);border-radius:20px;padding:34px 18px;text-align:center;color:var(--muted);font-size:14px}
@@ -106,62 +108,17 @@
       <section class="group">
         <div class="group-head">
           <h2>Kommende Termine</h2>
-          <span class="group-count" id="upcomingCount">1 Termin</span>
+          <span class="group-count" id="upcomingCount"></span>
         </div>
-        <div class="apt-list" id="upcomingList">
-          <article class="apt-item" data-id="apt-1">
-            <div class="apt-when">
-              <span class="status confirmed"><span class="led"></span>Bestätigt</span>
-              <span class="date-big">24.08.<small>· 14:00</small></span>
-            </div>
-            <div class="apt-info">
-              <h3>Manuelle Therapie</h3>
-              <p>Physiotherapie Müller<span class="sep">·</span>60 Min.</p>
-            </div>
-            <div class="apt-action">
-              <a class="btn-details" href="termin-detail.html?id=apt-1">Details</a>
-              <button class="btn-cancel" onclick="cancelAppointment(this)">Absagen</button>
-            </div>
-          </article>
-        </div>
+        <div class="apt-list" id="upcomingList"><p class="loading-note">Termine werden geladen …</p></div>
       </section>
 
       <section class="group">
         <div class="group-head">
           <h2>Vergangene Termine</h2>
-          <span class="group-count" id="pastCount">2 Termine</span>
+          <span class="group-count" id="pastCount"></span>
         </div>
-        <div class="apt-list" id="pastList">
-          <article class="apt-item past" data-id="apt-2">
-            <div class="apt-when">
-              <span class="status done"><span class="led"></span>Abgeschlossen</span>
-              <span class="date-big">02.08.<small>· 09:00</small></span>
-            </div>
-            <div class="apt-info">
-              <h3>Krankengymnastik</h3>
-              <p>Physio Aktiv<span class="sep">·</span>45 Min.</p>
-            </div>
-            <div class="apt-action">
-              <a class="btn-details" href="termin-detail.html?id=apt-2">Details</a>
-              <button class="btn-rebook" onclick="rebookAppointment(this)">Erneut buchen</button>
-            </div>
-          </article>
-
-          <article class="apt-item past" data-id="apt-3">
-            <div class="apt-when">
-              <span class="status done"><span class="led"></span>Abgeschlossen</span>
-              <span class="date-big">14.07.<small>· 17:30</small></span>
-            </div>
-            <div class="apt-info">
-              <h3>Lymphdrainage</h3>
-              <p>Praxis am Park<span class="sep">·</span>30 Min.</p>
-            </div>
-            <div class="apt-action">
-              <a class="btn-details" href="termin-detail.html?id=apt-3">Details</a>
-              <button class="btn-rebook" onclick="rebookAppointment(this)">Erneut buchen</button>
-            </div>
-          </article>
-        </div>
+        <div class="apt-list" id="pastList"></div>
       </section>
     </div>
   </main>
@@ -207,7 +164,12 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script>
+  <script type="module">
+    import { supabase, requireRole } from '../assets/auth.js';
+    import { el, dayMonth, time, minutesBetween, plural } from '../assets/format.js';
+
+    await requireRole('patient');
+
     function showToast(message){
       const toast = document.getElementById('toast');
       toast.textContent = message;
@@ -216,32 +178,78 @@
       window.toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
     }
 
-    function updateCounts(){
-      const upcoming = document.querySelectorAll('#upcomingList .apt-item').length;
-      const past = document.querySelectorAll('#pastList .apt-item').length;
-      document.getElementById('upcomingCount').textContent = `${upcoming} Termin${upcoming === 1 ? '' : 'e'}`;
-      document.getElementById('pastCount').textContent = `${past} Termin${past === 1 ? '' : 'e'}`;
+    const STATUS = {
+      confirmed: ['confirmed', 'Bestätigt'],
+      done: ['done', 'Abgeschlossen'],
+      cancelled_by_patient: ['cancelled', 'Storniert'],
+      cancelled_by_practice: ['cancelled', 'Von der Praxis abgesagt'],
+      completed: ['done', 'Abgeschlossen'],
+      no_show: ['cancelled', 'Nicht erschienen']
+    };
 
-      if (upcoming === 0) {
-        document.getElementById('upcomingList').innerHTML =
-          '<div class="empty-state">Du hast aktuell keine anstehenden Termine. <a href="termin-suche.html">Jetzt Termin finden</a></div>';
+    async function load() {
+      const { data, error } = await supabase.rpc('my_appointments');
+      if (error) {
+        document.getElementById('upcomingList').replaceChildren(el('div', { class: 'empty-state' }, 'Deine Termine konnten gerade nicht geladen werden. Bitte lade die Seite neu.'));
+        return;
       }
+      const now = Date.now();
+      const upcoming = data.filter(a => a.status === 'confirmed' && new Date(a.starts_at) > now);
+      const past = data.filter(a => !upcoming.includes(a)).reverse();
+      render('upcomingList', 'upcomingCount', upcoming, false);
+      render('pastList', 'pastCount', past, true);
     }
 
-    function cancelAppointment(btn){
-      const item = btn.closest('.apt-item');
-      const treatment = item.querySelector('h3').textContent;
-      if (!confirm(`Möchtest du den Termin „${treatment}“ wirklich absagen?`)) return;
-      item.remove();
-      updateCounts();
-      showToast('Termin wurde abgesagt');
+    function render(listId, countId, items, isPast) {
+      document.getElementById(countId).textContent = plural(items.length, 'Termin', 'Termine');
+      const list = document.getElementById(listId);
+      if (!items.length) {
+        list.replaceChildren(el('div', { class: 'empty-state' },
+          isPast ? 'Noch keine vergangenen Termine.' : ['Du hast aktuell keine anstehenden Termine. ', el('a', { href: 'termin-suche.html' }, 'Jetzt Termin finden')]));
+        return;
+      }
+      list.replaceChildren(...items.map(a => item(a, isPast)));
     }
 
-    function rebookAppointment(btn){
-      const item = btn.closest('.apt-item');
-      const treatment = item.querySelector('h3').textContent;
-      showToast(`Demo: Erneute Buchung für „${treatment}“ würde gestartet`);
+    function item(a, isPast) {
+      const statusKey = a.status === 'confirmed' && isPast ? 'done' : a.status;
+      const [cls, label] = STATUS[statusKey] || ['done', a.status];
+      let action;
+      if (isPast) {
+        action = el('a', { class: 'btn-rebook', href: 'termin-suche.html' }, 'Erneut buchen');
+      } else if (a.can_cancel) {
+        action = el('button', { class: 'btn-cancel', type: 'button', onclick: () => cancel(a) }, 'Absagen');
+      } else {
+        action = el('span', { class: 'late-note' }, 'Absage jetzt nur direkt bei der Praxis');
+      }
+      return el('article', { class: `apt-item${isPast ? ' past' : ''}`, dataset: { id: a.appointment_id } },
+        el('div', { class: 'apt-when' },
+          el('span', { class: `status ${cls}` }, el('span', { class: 'led' }), label),
+          el('span', { class: 'date-big' }, dayMonth(a.starts_at), el('small', {}, `· ${time(a.starts_at)}`))
+        ),
+        el('div', { class: 'apt-info' },
+          el('h3', {}, a.service_name),
+          el('p', {}, a.practice_name, el('span', { class: 'sep' }, '·'), `${minutesBetween(a.starts_at, a.ends_at)} Min.`)
+        ),
+        el('div', { class: 'apt-action' },
+          el('a', { class: 'btn-details', href: `termin-detail.html?id=${a.appointment_id}` }, 'Details'),
+          action
+        )
+      );
     }
+
+    async function cancel(a) {
+      if (!confirm(`Möchtest du den Termin „${a.service_name}“ am ${dayMonth(a.starts_at)} um ${time(a.starts_at)} Uhr wirklich absagen?`)) return;
+      const { error } = await supabase.rpc('cancel_appointment', { p_appointment_id: a.appointment_id });
+      if (error) {
+        showToast(error.hint === 'cancel_deadline_passed' ? 'Absage online nicht mehr möglich. Bitte wende dich direkt an die Praxis.' : 'Die Absage hat nicht geklappt. Bitte versuche es erneut.');
+      } else {
+        showToast('Termin wurde abgesagt');
+      }
+      await load();
+    }
+
+    await load();
 
     if (new URLSearchParams(location.search).has('willkommen')) {
       showToast('Dein Konto ist erstellt. Willkommen bei TheraNow!');

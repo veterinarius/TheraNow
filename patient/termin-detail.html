@@ -40,6 +40,14 @@
     .button{border:0;border-radius:14px;background:var(--primary);color:#fff;padding:16px 22px;font-weight:850;cursor:pointer;box-shadow:0 12px 26px color-mix(in srgb, var(--primary) 22%, transparent);transition:.2s}
     .button:hover{background:var(--primary-dark);transform:translateY(-1px)}
     .hint{font-size:13px;color:var(--muted);margin-top:18px;text-align:center}
+    .actions{gap:10px;flex-wrap:wrap}
+    .button.secondary{background:var(--surface);color:var(--text);border:1px solid var(--border-strong);box-shadow:none}
+    .button.secondary:hover{background:var(--bg)}
+    .button.danger{background:var(--danger-bg);color:var(--danger);box-shadow:none}
+    .button.danger:hover{background:var(--danger);color:#fff}
+    .status-line{font-size:13px;font-weight:850;color:var(--primary-dark);margin-bottom:6px}
+    .status-line.cancelled{color:var(--danger)}
+    .status-line.done{color:var(--muted)}
 
     .section-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:26px 28px;margin-top:20px}
     .section-card h2{font-size:20px;letter-spacing: -.01em;margin-bottom:16px}
@@ -90,57 +98,28 @@
   <main>
     <div class="container">
 
-      <div class="detail-card">
-        <h1 id="treatmentTitle">Manuelle Therapie</h1>
-        <p class="time-line" id="timeLine">Heute · 14:00–15:00 Uhr</p>
-
+      <p class="form-alert" id="detailAlert" role="alert" hidden></p>
+      <div class="detail-card" id="detailCard" hidden>
+        <p class="status-line" id="statusLine"></p>
+        <h1 id="treatmentTitle"></h1>
+        <p class="time-line" id="timeLine"></p>
         <div class="practice-meta">
-          <p class="practice-name"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14"/><path d="M2 21h20"/><path d="M12 9v6M9 12h6"/></svg> <span id="practiceName">Physiotherapie Müller</span></p>
-          <p><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg> <span id="practiceAddress">Musterstraße 12</span></p>
-          <p><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg> <span id="practiceDistance">1,4 km</span> entfernt</p>
+          <p class="practice-name"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14"/><path d="M2 21h20"/><path d="M12 9v6M9 12h6"/></svg> <span id="practiceName"></span></p>
+          <p><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg> <span id="practiceAddress"></span></p>
         </div>
-
         <div class="detail-list">
-          <div class="detail-row"><span class="label">Behandlung</span><span class="value" id="detailBehandlung">Manuelle Therapie</span></div>
-          <div class="detail-row"><span class="label">Dauer</span><span class="value" id="detailDauer">60 Minuten</span></div>
-          <div class="detail-row"><span class="label">Preis</span><span class="value" id="detailPreis">79 €</span></div>
+          <div class="detail-row"><span class="label">Behandlung</span><span class="value" id="detailBehandlung"></span></div>
+          <div class="detail-row"><span class="label">Therapeut:in</span><span class="value" id="detailTherapeut"></span></div>
+          <div class="detail-row"><span class="label">Dauer</span><span class="value" id="detailDauer"></span></div>
+          <div class="detail-row"><span class="label">Preis</span><span class="value" id="detailPreis"></span></div>
+          <div class="detail-row"><span class="label">Telefon der Praxis</span><span class="value" id="detailTelefon"></span></div>
         </div>
-
         <div class="actions">
-          <button class="button" onclick="bookSlot()">Jetzt verbindlich buchen</button>
+          <button class="button secondary" type="button" id="calendarBtn">Zum Kalender hinzufügen</button>
+          <button class="button danger" type="button" id="cancelBtn" hidden>Termin absagen</button>
         </div>
-        <p class="hint">Kostenlose Stornierung bis 6 Stunden vor dem Termin</p>
+        <p class="hint" id="cancelHint"></p>
       </div>
-
-      <div class="section-card">
-        <h2>Praxisinformationen</h2>
-        <div class="detail-list">
-          <div class="detail-row"><span class="label">Adresse</span><span class="value">Musterstraße 12, 20095 Hamburg</span></div>
-          <div class="detail-row"><span class="label">Telefon</span><span class="value">040 / 123 456 78</span></div>
-          <div class="detail-row"><span class="label">Öffnungszeiten</span><span class="value">Mo–Fr 8–19 Uhr, Sa 9–13 Uhr</span></div>
-        </div>
-        <p class="practice-desc">Physiotherapie Müller ist eine inhabergeführte Praxis im Herzen von Hamburg-Eimsbüttel mit Schwerpunkt auf manueller Therapie und Rückenbeschwerden – seit 2011 für ihre Patient:innen da.</p>
-      </div>
-
-      <div class="section-card">
-        <h2>Bewertungen</h2>
-        <div class="rating-summary">
-          <span class="stars">★★★★★</span>
-          <strong>4,8</strong>
-          <span class="muted-text">(126 Bewertungen)</span>
-        </div>
-        <div class="review-list">
-          <article class="review-item">
-            <p class="review-meta"><span class="stars small">★★★★★</span> <strong>Julia K.</strong><span class="sep">·</span>vor 3 Tagen</p>
-            <p class="review-text">Sehr freundliches Team, kurze Wartezeit und spürbare Verbesserung schon nach der ersten Sitzung.</p>
-          </article>
-          <article class="review-item">
-            <p class="review-meta"><span class="stars small">★★★★</span> <strong>Markus T.</strong><span class="sep">·</span>vor 1 Woche</p>
-            <p class="review-text">Kompetente Behandlung, klare Erklärungen. Die Parkplatzsuche war allerdings etwas schwierig.</p>
-          </article>
-        </div>
-      </div>
-
       <div class="section-card">
         <h2>Stornierungsbedingungen</h2>
         <ul class="policy-list">
@@ -194,32 +173,11 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script>
-    const appointments = {
-      'apt-1': {
-        treatment: 'Manuelle Therapie',
-        day: 'Heute', timeStart: '14:00', timeEnd: '15:00',
-        practice: 'Physiotherapie Müller',
-        address: 'Musterstraße 12',
-        fullAddress: 'Musterstraße 12, 20095 Hamburg',
-        distance: '1,4 km',
-        duration: '60 Minuten',
-        price: '79 €'
-      }
-    };
+  <script type="module">
+    import { supabase, requireRole } from '../assets/auth.js';
+    import { fullDate, time, price, minutesBetween, downloadIcs } from '../assets/format.js';
 
-    const params = new URLSearchParams(location.search);
-    const apt = appointments[params.get('id')] || appointments['apt-1'];
-
-    document.getElementById('treatmentTitle').textContent = apt.treatment;
-    document.getElementById('timeLine').textContent = `${apt.day} · ${apt.timeStart}–${apt.timeEnd} Uhr`;
-    document.getElementById('practiceName').textContent = apt.practice;
-    document.getElementById('practiceAddress').textContent = apt.address;
-    document.getElementById('practiceDistance').textContent = apt.distance;
-    document.getElementById('detailBehandlung').textContent = apt.treatment;
-    document.getElementById('detailDauer').textContent = apt.duration;
-    document.getElementById('detailPreis').textContent = apt.price;
-    document.title = `${apt.treatment} bei ${apt.practice} – TheraNow`;
+    await requireRole('patient');
 
     function showToast(message){
       const toast = document.getElementById('toast');
@@ -229,24 +187,63 @@
       window.toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
     }
 
-    // Weiter zur Bestätigungsseite mit den Daten dieses Termins
-    function bookSlot(){
-      const d = new Date();
-      if (apt.day === 'Morgen') d.setDate(d.getDate() + 1);
-      const datum = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const STATUS = {
+      confirmed: ['', 'Bestätigt'],
+      cancelled_by_patient: ['cancelled', 'Storniert'],
+      cancelled_by_practice: ['cancelled', 'Von der Praxis abgesagt'],
+      completed: ['done', 'Abgeschlossen'],
+      no_show: ['cancelled', 'Nicht erschienen']
+    };
+    const id = new URLSearchParams(location.search).get('id');
+    const alertEl = document.getElementById('detailAlert');
 
-      const slot = new URLSearchParams({
-        praxis: apt.practice,
-        behandlung: apt.treatment,
-        datum,
-        zeit: apt.timeStart,
-        dauer: parseInt(apt.duration, 10),
-        preis: parseInt(apt.price, 10),
-        entfernung: apt.distance,
-        adresse: apt.fullAddress || apt.address
-      });
-      location.href = `buchung-bestaetigen.html?${slot}`;
+    async function load() {
+      const { data } = await supabase.rpc('my_appointments');
+      const a = data?.find(x => x.appointment_id === id);
+      if (!a) {
+        alertEl.textContent = 'Diesen Termin gibt es nicht in deinem Konto.';
+        alertEl.hidden = false;
+        return;
+      }
+      const past = new Date(a.starts_at) <= Date.now();
+      const [cls, label] = a.status === 'confirmed' && past ? ['done', 'Abgeschlossen'] : (STATUS[a.status] || ['', a.status]);
+      const statusLine = document.getElementById('statusLine');
+      statusLine.textContent = label;
+      statusLine.className = `status-line ${cls}`;
+      document.getElementById('treatmentTitle').textContent = a.service_name;
+      document.getElementById('timeLine').textContent = `${fullDate(a.starts_at)} · ${time(a.starts_at)}–${time(a.ends_at)} Uhr`;
+      document.getElementById('practiceName').textContent = a.practice_name;
+      document.getElementById('practiceAddress').textContent = a.address;
+      document.getElementById('detailBehandlung').textContent = a.service_name;
+      document.getElementById('detailTherapeut').textContent = a.therapist_name;
+      document.getElementById('detailDauer').textContent = `${minutesBetween(a.starts_at, a.ends_at)} Minuten`;
+      document.getElementById('detailPreis').textContent = price(a.price_cents);
+      document.getElementById('detailTelefon').textContent = a.phone || '–';
+      document.title = `${a.service_name} bei ${a.practice_name} – TheraNow`;
+
+      const active = a.status === 'confirmed' && !past;
+      document.getElementById('calendarBtn').hidden = !active;
+      document.getElementById('cancelBtn').hidden = !a.can_cancel;
+      document.getElementById('cancelHint').textContent = !active ? ''
+        : a.can_cancel ? 'Kostenlose Absage online bis 6 Stunden vor dem Termin.'
+        : 'Die Frist für die Online-Absage ist vorbei. Bitte wende dich direkt an die Praxis.';
+      document.getElementById('detailCard').hidden = false;
+
+      document.getElementById('calendarBtn').onclick = () => {
+        downloadIcs({ id: a.appointment_id, startsAt: a.starts_at, endsAt: a.ends_at,
+          title: `${a.service_name} bei ${a.practice_name}`, location: a.address, description: 'Termin gebucht über TheraNow.' });
+        showToast('Kalendereintrag wurde heruntergeladen');
+      };
+      document.getElementById('cancelBtn').onclick = async () => {
+        if (!confirm(`Möchtest du den Termin am ${fullDate(a.starts_at)} um ${time(a.starts_at)} Uhr wirklich absagen?`)) return;
+        const { error } = await supabase.rpc('cancel_appointment', { p_appointment_id: a.appointment_id });
+        showToast(error
+          ? (error.hint === 'cancel_deadline_passed' ? 'Absage online nicht mehr möglich. Bitte wende dich direkt an die Praxis.' : 'Die Absage hat nicht geklappt.')
+          : 'Termin wurde abgesagt');
+        await load();
+      };
     }
+    await load();
   </script>
 </body>
 </html>

@@ -59,9 +59,14 @@
 
     .ri-action{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
     .price{font-size:17px;font-weight:850}
-    .ri-action button{border:0;background:var(--text);color:#fff;border-radius:11px;padding:10px 16px;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap;transition:.2s}
-    .ri-action button:hover{background:var(--primary-dark)}
+    .ri-action button,.ri-action .book-link{border:0;background:var(--text);color:#fff;border-radius:11px;padding:10px 16px;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap;transition:.2s}
+    .ri-action button:hover,.ri-action .book-link:hover{background:var(--primary-dark)}
 
+    .results-note{color:var(--muted);font-size:15px;padding:24px 2px}
+    .empty-state{background:var(--surface);border:1px dashed var(--border-strong);border-radius:20px;padding:30px 22px;text-align:center;color:var(--muted);font-size:15px;line-height:1.5}
+    .empty-state a{color:var(--primary-dark);font-weight:800}
+    .empty-state a:hover{text-decoration:underline}
+    .ri-info .tag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:var(--warn-bg);color:var(--warn);font-size:11px;font-weight:800;vertical-align:1px}
     .load-more{display:block;margin:8px auto 0;background:#fff;border:1px solid var(--border);border-radius:13px;padding:13px 20px;font-weight:800;color:var(--text);cursor:pointer}
     .load-more:hover{border-color:var(--border-strong)}
 
@@ -105,8 +110,8 @@
       <div class="eyebrow"><span class="dot"></span> Schritt 2 von 3</div>
       <div class="steps" aria-hidden="true"><span class="done"></span><span class="done"></span><span></span></div>
       <div class="results-head">
-        <h1 id="resultCount">23 freie Termine <span>in deiner Nähe</span></h1>
-        <p class="search-summary" id="searchSummary">Physiotherapie · Hamburg · 10 km <a class="edit-search" href="termin-suche.html">Suche ändern</a></p>
+        <h1 id="resultCount">Freie Termine <span>in deiner Nähe</span></h1>
+        <p class="search-summary" id="searchSummary"><a class="edit-search" href="termin-suche.html">Suche ändern</a></p>
       </div>
 
       <div class="toolbar">
@@ -124,122 +129,9 @@
         </div>
       </div>
 
-      <section class="day-group" data-day="Heute">
-        <h2 class="day-label">Heute</h2>
-        <div class="result-list">
-          <article class="result-item" data-time="14:00" data-distance="1.4" data-price="79">
-            <div class="ri-time">
-              <span class="status open"><span class="led"></span>Verfügbar</span>
-              <span class="time-big">14:00<small>Uhr</small></span>
-            </div>
-            <div class="ri-info">
-              <h3>Physiotherapie Müller</h3>
-              <p>1,4 km<span class="sep">·</span>Manuelle Therapie<span class="sep">·</span>60 Min.</p>
-            </div>
-            <div class="ri-action">
-              <span class="price">79 €</span>
-              <button onclick="bookSlot(this,'Physiotherapie Müller','14:00 Uhr')">Termin buchen</button>
-            </div>
-          </article>
-
-          <article class="result-item" data-time="15:30" data-distance="2.1" data-price="65">
-            <div class="ri-time">
-              <span class="status open"><span class="led"></span>Verfügbar</span>
-              <span class="time-big">15:30<small>Uhr</small></span>
-            </div>
-            <div class="ri-info">
-              <h3>Physio Aktiv</h3>
-              <p>2,1 km<span class="sep">·</span>Physiotherapie<span class="sep">·</span>45 Min.</p>
-            </div>
-            <div class="ri-action">
-              <span class="price">65 €</span>
-              <button onclick="bookSlot(this,'Physio Aktiv','15:30 Uhr')">Termin buchen</button>
-            </div>
-          </article>
-
-          <article class="result-item" data-time="17:00" data-distance="3.2" data-price="49">
-            <div class="ri-time">
-              <span class="status limited"><span class="led"></span>Nur noch 1 Platz</span>
-              <span class="time-big">17:00<small>Uhr</small></span>
-            </div>
-            <div class="ri-info">
-              <h3>Praxis am Park</h3>
-              <p>3,2 km<span class="sep">·</span>Lymphdrainage<span class="sep">·</span>30 Min.</p>
-            </div>
-            <div class="ri-action">
-              <span class="price">49 €</span>
-              <button onclick="bookSlot(this,'Praxis am Park','17:00 Uhr')">Termin buchen</button>
-            </div>
-          </article>
-
-          <article class="result-item" data-time="18:15" data-distance="4.6" data-price="72">
-            <div class="ri-time">
-              <span class="status open"><span class="led"></span>Verfügbar</span>
-              <span class="time-big">18:15<small>Uhr</small></span>
-            </div>
-            <div class="ri-info">
-              <h3>Rückenzentrum Nord</h3>
-              <p>4,6 km<span class="sep">·</span>Krankengymnastik<span class="sep">·</span>45 Min.</p>
-            </div>
-            <div class="ri-action">
-              <span class="price">72 €</span>
-              <button onclick="bookSlot(this,'Rückenzentrum Nord','18:15 Uhr')">Termin buchen</button>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="day-group" data-day="Morgen">
-        <h2 class="day-label">Morgen</h2>
-        <div class="result-list">
-          <article class="result-item" data-time="09:00" data-distance="1.9" data-price="55">
-            <div class="ri-time">
-              <span class="status open"><span class="led"></span>Verfügbar</span>
-              <span class="time-big">09:00<small>Uhr</small></span>
-            </div>
-            <div class="ri-info">
-              <h3>Physiotherapie Schmidt</h3>
-              <p>1,9 km<span class="sep">·</span>Massage<span class="sep">·</span>30 Min.</p>
-            </div>
-            <div class="ri-action">
-              <span class="price">55 €</span>
-              <button onclick="bookSlot(this,'Physiotherapie Schmidt','09:00 Uhr')">Termin buchen</button>
-            </div>
-          </article>
-
-          <article class="result-item" data-time="11:30" data-distance="2.8" data-price="79">
-            <div class="ri-time">
-              <span class="status open"><span class="led"></span>Verfügbar</span>
-              <span class="time-big">11:30<small>Uhr</small></span>
-            </div>
-            <div class="ri-info">
-              <h3>Physio Aktiv</h3>
-              <p>2,8 km<span class="sep">·</span>Manuelle Therapie<span class="sep">·</span>60 Min.</p>
-            </div>
-            <div class="ri-action">
-              <span class="price">79 €</span>
-              <button onclick="bookSlot(this,'Physio Aktiv','11:30 Uhr')">Termin buchen</button>
-            </div>
-          </article>
-
-          <article class="result-item" data-time="16:00" data-distance="5.1" data-price="65">
-            <div class="ri-time">
-              <span class="status limited"><span class="led"></span>Nur noch 2 Plätze</span>
-              <span class="time-big">16:00<small>Uhr</small></span>
-            </div>
-            <div class="ri-info">
-              <h3>Praxis Vitalis</h3>
-              <p>5,1 km<span class="sep">·</span>Physiotherapie<span class="sep">·</span>45 Min.</p>
-            </div>
-            <div class="ri-action">
-              <span class="price">65 €</span>
-              <button onclick="bookSlot(this,'Praxis Vitalis','16:00 Uhr')">Termin buchen</button>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <button class="load-more" onclick="showToast('Demo: weitere Termine würden nachgeladen')">Weitere Termine anzeigen</button>
+      <div id="results" aria-live="polite" aria-busy="true">
+        <p class="results-note">Freie Termine werden geladen …</p>
+      </div>
     </div>
   </main>
 
@@ -284,77 +176,131 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script>
+  <script type="module">
+    import { supabase } from '../assets/auth.js';
+    import { el, time, dayKey, dayLabel, price, km, plural, berlinToday, weekdayDate } from '../assets/format.js';
+
+    const ICON_PIN = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>';
+    const ICON_CLOCK = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>';
+    const INSURANCE = { gesetzlich: 'nur gesetzlich', privat: 'nur privat', selbstzahler: 'nur Selbstzahler' };
+
     const params = new URLSearchParams(location.search);
-    const service = params.get('behandlung') || 'Physiotherapie';
-    const place = params.get('wo') || 'deiner Nähe';
-    const radius = params.get('umkreis') || '10';
-    let when = params.get('wann') || 'Heute & Morgen';
-    if (when === 'Datum' && params.get('datum')) {
-      when = new Intl.DateTimeFormat('de-DE').format(new Date(params.get('datum')));
+    const results = document.getElementById('results');
+    const heading = document.getElementById('resultCount');
+    const summary = document.getElementById('searchSummary');
+    const chips = document.getElementById('filterChips');
+    const sortSelect = document.getElementById('sort');
+
+    const slug = params.get('behandlung') || null;
+    const radius = Math.min(Math.max(parseInt(params.get('umkreis'), 10) || 10, 1), 100);
+    const dayParts = params.getAll('zeit').map(z => z.toLowerCase()).filter(z => ['vormittag', 'nachmittag', 'abend'].includes(z));
+
+    let from = null, to = null, whenLabel = 'Alle Tage';
+    if (params.get('wann') === 'Heute') { from = to = berlinToday(0); whenLabel = 'Heute'; }
+    else if (params.get('wann') === 'Morgen') { from = to = berlinToday(1); whenLabel = 'Morgen'; }
+    else if (params.get('wann') === 'Datum' && /^\d{4}-\d{2}-\d{2}$/.test(params.get('datum') || '')) {
+      from = to = params.get('datum');
+      whenLabel = weekdayDate(`${from}T12:00:00`);
     }
 
-    document.getElementById('searchSummary').innerHTML =
-      `<strong>${service}</strong> · ${place} · ${radius} km <a class="edit-search" href="termin-suche.html">Suche ändern</a>`;
-    document.getElementById('filterChips').innerHTML =
-      `<span class="chip"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg> ${radius} km</span><span class="chip"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> ${when}</span>`;
-
-    function showToast(message){
-      const toast = document.getElementById('toast');
-      toast.textContent = message;
-      toast.classList.add('show');
-      clearTimeout(window.toastTimer);
-      window.toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+    const editLink = () => el('a', { class: 'edit-search', href: `termin-suche.html?${params}` }, 'Suche ändern');
+    function chip(icon, text) {
+      const c = el('span', { class: 'chip' }, text);
+      c.insertAdjacentHTML('afterbegin', icon + ' ');  // Icon ist fester Code, kein Nutzertext
+      return c;
+    }
+    function message(text, withLink = true) {
+      results.setAttribute('aria-busy', 'false');
+      results.replaceChildren(el('div', { class: 'empty-state' }, text, withLink ? [' ', el('a', { href: `termin-suche.html?${params}` }, 'Suche ändern')] : null));
     }
 
-    // Demo-Adressen, bis die Praxisdaten aus Supabase kommen
-    const PRACTICE_ADDRESSES = {
-      'Physiotherapie Müller': 'Musterstraße 12, 20095 Hamburg',
-      'Physio Aktiv': 'Osterstraße 88, 20259 Hamburg',
-      'Praxis am Park': 'Parkallee 5, 20144 Hamburg',
-      'Rückenzentrum Nord': 'Fuhlsbüttler Straße 210, 22307 Hamburg',
-      'Physiotherapie Schmidt': 'Grindelallee 41, 20146 Hamburg',
-      'Praxis Vitalis': 'Mühlenkamp 17, 22303 Hamburg'
-    };
-
-    function localIsoDate(offsetDays){
-      const d = new Date();
-      d.setDate(d.getDate() + offsetDays);
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    // Behandlungsname für die Zusammenfassung
+    let treatmentName = 'Alle Behandlungen';
+    if (slug) {
+      const { data } = await supabase.from('treatments').select('name').eq('slug', slug).maybeSingle();
+      treatmentName = data?.name || slug;
     }
 
-    // Gewählten Termin mit allen Angaben an die Bestätigungsseite übergeben
-    function bookSlot(btn, practice){
-      const item = btn.closest('.result-item');
-      const [distance, treatment, duration] = item.querySelector('.ri-info p').textContent.split('·').map(part => part.trim());
-      const day = item.closest('.day-group').dataset.day;
+    // Ort in Koordinaten übersetzen (PLZ-Tabelle in der Datenbank)
+    const { data: places } = await supabase.rpc('geocode', { p_query: params.get('wo') || '' });
+    const place = places?.[0];
 
-      const slot = new URLSearchParams({
-        praxis: practice,
-        behandlung: treatment,
-        datum: localIsoDate(day === 'Morgen' ? 1 : 0),
-        zeit: item.dataset.time,
-        dauer: parseInt(duration, 10),
-        preis: item.dataset.price,
-        entfernung: distance,
-        adresse: PRACTICE_ADDRESSES[practice] || '',
-        suche: location.search.slice(1)
+    summary.replaceChildren(el('strong', {}, treatmentName), ` · ${place?.label || params.get('wo') || '–'} · ${radius} km `, editLink());
+    chips.replaceChildren(chip(ICON_PIN, `${radius} km`), chip(ICON_CLOCK, dayParts.length ? `${whenLabel} · ${dayParts.map(d => d[0].toUpperCase() + d.slice(1)).join(', ')}` : whenLabel));
+
+    if (!place) {
+      heading.replaceChildren('Ort nicht gefunden');
+      message('Zu deiner Ortsangabe haben wir keinen Ort gefunden. Gib eine Postleitzahl oder einen Ortsnamen ein.');
+    } else {
+      const { data: slots, error } = await supabase.rpc('search_slots', {
+        p_lat: place.lat, p_lng: place.lng, p_radius_km: radius, p_treatment: slug,
+        p_from: from, p_to: to, p_day_parts: dayParts.length ? dayParts : null, p_limit: 100
       });
-
-      location.href = `buchung-bestaetigen.html?${slot}`;
+      if (error) {
+        heading.replaceChildren('Freie Termine');
+        message('Die Termine konnten gerade nicht geladen werden. Bitte versuche es gleich noch einmal.', false);
+      } else {
+        heading.replaceChildren(slots.length === 1 ? '1 freier Termin ' : `${slots.length} freie Termine `, el('span', {}, `in der Nähe von ${place.label}`));
+        if (!slots.length) {
+          message('Keine freien Termine gefunden. Vergrößere den Umkreis oder wähle einen anderen Tag.');
+        } else {
+          render(slots, place);
+        }
+      }
     }
 
-    document.getElementById('sort').addEventListener('change', function(){
-      const key = this.value;
+    function bookingUrl(slot, place) {
+      const p = new URLSearchParams({ slot: slot.slot_id, lat: place.lat.toFixed(4), lng: place.lng.toFixed(4), suche: params.toString() });
+      return `buchung-bestaetigen.html?${p}`;
+    }
+
+    function item(slot, place) {
+      const info = [km(slot.distance_km), slot.service_name, `${slot.duration_min} Min.`];
+      return el('article', { class: 'result-item', dataset: { time: slot.starts_at, distance: slot.distance_km, price: slot.price_cents } },
+        el('div', { class: 'ri-time' },
+          el('span', { class: 'status open' }, el('span', { class: 'led' }), 'Verfügbar'),
+          el('span', { class: 'time-big' }, time(slot.starts_at), el('small', {}, 'Uhr'))
+        ),
+        el('div', { class: 'ri-info' },
+          el('h3', {}, slot.practice_name),
+          el('p', {}, info.flatMap((part, i) => i ? [el('span', { class: 'sep' }, '·'), part] : [part]),
+            INSURANCE[slot.insurance] ? el('span', { class: 'tag' }, INSURANCE[slot.insurance]) : null)
+        ),
+        el('div', { class: 'ri-action' },
+          el('span', { class: 'price' }, price(slot.price_cents)),
+          el('a', { class: 'book-link', href: bookingUrl(slot, place) }, 'Termin buchen')
+        )
+      );
+    }
+
+    function render(slots, place) {
+      const groups = new Map();
+      for (const slot of slots) {
+        const key = dayKey(slot.starts_at);
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(slot);
+      }
+      results.setAttribute('aria-busy', 'false');
+      results.replaceChildren(...[...groups.values()].map(daySlots =>
+        el('section', { class: 'day-group' },
+          el('h2', { class: 'day-label' }, dayLabel(daySlots[0].starts_at)),
+          el('div', { class: 'result-list' }, daySlots.map(s => item(s, place)))
+        )
+      ));
+      sortLists();
+    }
+
+    function sortLists() {
+      const key = sortSelect.value;
       document.querySelectorAll('.day-group .result-list').forEach(list => {
         const items = Array.from(list.children);
-        items.sort((a, b) => {
-          if (key === 'time') return a.dataset.time.localeCompare(b.dataset.time);
-          return parseFloat(a.dataset[key]) - parseFloat(b.dataset[key]);
-        });
-        items.forEach(item => list.appendChild(item));
+        items.sort((a, b) => key === 'time'
+          ? a.dataset.time.localeCompare(b.dataset.time)
+          : parseFloat(a.dataset[key]) - parseFloat(b.dataset[key]));
+        items.forEach(i => list.appendChild(i));
       });
-    });
+    }
+    sortSelect.addEventListener('change', sortLists);
   </script>
 </body>
 </html>

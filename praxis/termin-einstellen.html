@@ -92,6 +92,8 @@
         <p>Veröffentliche eine freie Kapazität auf dem TheraNow-Marktplatz – Patient:innen in deiner Umgebung können sie sofort buchen.</p>
       </div>
 
+      <p class="form-alert form-alert--info" id="statusNotice" role="status" hidden></p>
+      <p class="form-alert" id="formAlert" role="alert" hidden></p>
       <form id="gapForm">
         <div class="card">
           <h2>Freie Kapazität</h2>
@@ -113,12 +115,7 @@
               <div class="field full">
                 <label for="behandlung">Behandlung</label>
                 <select class="control" id="behandlung" name="behandlung" required>
-                  <option value="Manuelle Therapie" selected>Manuelle Therapie</option>
-                  <option value="Krankengymnastik">Krankengymnastik (KG)</option>
-                  <option value="Lymphdrainage">Lymphdrainage</option>
-                  <option value="Massage">Massage</option>
-                  <option value="Elektrotherapie">Elektrotherapie</option>
-                  <option value="Wärmetherapie">Wärmetherapie</option>
+                  <option value="">Leistungen werden geladen …</option>
                 </select>
               </div>
               <div class="field">
@@ -129,7 +126,7 @@
               </div>
               <div class="field">
                 <label for="therapeut">Therapeut</label>
-                <input class="control" id="therapeut" name="therapeut" type="text" value="Max Mustermann" required>
+                <input class="control" id="therapeut" name="therapeut" type="text" placeholder="Vor- und Nachname" autocomplete="off" required>
               </div>
             </div>
           </div>
@@ -160,12 +157,12 @@
           <h2>Vorschau</h2>
           <p class="card-hint">So erscheint dein Termin auf dem Marktplatz.</p>
           <div class="preview" id="preview">
-            <div class="p-when" id="pvWhen">24.08. · 14:00</div>
+            <div class="p-when" id="pvWhen"></div>
             <div class="p-info">
-              <h3 id="pvTitle">Manuelle Therapie</h3>
-              <p id="pvMeta">Max Mustermann · 10 km Umkreis · egal</p>
+              <h3 id="pvTitle"></h3>
+              <p id="pvMeta"></p>
             </div>
-            <div class="p-price" id="pvPrice">79 €</div>
+            <div class="p-price" id="pvPrice"></div>
           </div>
         </div>
 
@@ -215,55 +212,20 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script>
+  <script type="module">
+    import { supabase, requireRole, showAlert, setBusy } from '../assets/auth.js';
+    import { el, berlinToday, price } from '../assets/format.js';
+
+    const account = await requireRole('practice');
     const form = document.getElementById('gapForm');
     const datum = document.getElementById('datum');
-
-    const today = new Date();
-    datum.value = today.toISOString().slice(0, 10);
-
-    function pad(n){ return String(n).padStart(2, '0'); }
-    function formatDate(iso){
-      if (!iso) return '–';
-      const [y, m, d] = iso.split('-');
-      return `${d}.${m}.`;
-    }
-
-    function updatePreview(){
-      const data = new FormData(form);
-      const von = data.get('von') || '--:--';
-      const behandlung = data.get('behandlung') || '';
-      const preis = data.get('preis') || '0';
-      const therapeut = data.get('therapeut') || '';
-      const radius = data.get('radius') || '10';
-      const gruppeLabels = { gesetzlich: 'gesetzlich', privat: 'privat', selbstzahler: 'Selbstzahler', egal: 'egal' };
-      const gruppe = gruppeLabels[data.get('gruppe')] || 'egal';
-
-      document.getElementById('pvWhen').textContent = `${formatDate(data.get('datum'))} · ${von}`;
-      document.getElementById('pvTitle').textContent = behandlung;
-      document.getElementById('pvMeta').textContent = `${therapeut} · ${radius} km Umkreis · ${gruppe}`;
-      document.getElementById('pvPrice').textContent = `${preis} €`;
-    }
-
-    form.addEventListener('input', updatePreview);
-    updatePreview();
-
-    form.addEventListener('submit', event => {
-      event.preventDefault();
-      const data = new FormData(form);
-      const von = data.get('von');
-      const bis = data.get('bis');
-      if (von && bis && bis <= von) {
-        showToast('„Bis“ muss nach „Von“ liegen');
-        return;
-      }
-      const behandlung = data.get('behandlung');
-      const datumLabel = formatDate(data.get('datum'));
-      showToast(`Demo: Termin „${behandlung}“ am ${datumLabel} um ${von} Uhr würde jetzt veröffentlicht`);
-      form.reset();
-      datum.value = today.toISOString().slice(0, 10);
-      updatePreview();
-    });
+    const von = document.getElementById('von');
+    const bis = document.getElementById('bis');
+    const serviceSelect = document.getElementById('behandlung');
+    const preis = document.getElementById('preis');
+    const formAlert = document.getElementById('formAlert');
+    const INSURANCE = { gesetzlich: 'gesetzlich', privat: 'privat', selbstzahler: 'selbstzahler', egal: 'alle' };
+    const INSURANCE_LABEL = { gesetzlich: 'nur gesetzlich', privat: 'nur privat', selbstzahler: 'nur Selbstzahler', egal: 'alle Patient:innen' };
 
     function showToast(message){
       const toast = document.getElementById('toast');
@@ -272,6 +234,105 @@
       clearTimeout(window.toastTimer);
       window.toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
     }
+
+    // Eigene Praxis und Leistungen
+    const { data: membership } = await supabase
+      .from('practice_members').select('practice_id, practices(name, status)').eq('user_id', account.user.id).limit(1).maybeSingle();
+    const practice = membership?.practices;
+    const practiceId = membership?.practice_id;
+    if (!practiceId) {
+      showAlert(formAlert, 'Zu deinem Konto ist keine Praxis hinterlegt. Bitte wende dich an den Support.');
+      form.hidden = true;
+    } else if (practice.status !== 'verified') {
+      showAlert(document.getElementById('statusNotice'),
+        'Deine Praxis wird noch geprüft. Du kannst schon Termine einstellen; Patient:innen sehen sie, sobald wir deine Praxis freigeschaltet haben.', 'info');
+    }
+
+    const { data: services } = await supabase
+      .from('services').select('id, name, duration_min, price_cents').eq('practice_id', practiceId).eq('active', true).order('name');
+    serviceSelect.replaceChildren(
+      el('option', { value: '' }, services?.length ? 'Bitte auswählen' : 'Keine Leistungen hinterlegt'),
+      ...(services || []).map(sv => el('option', { value: sv.id }, sv.name))
+    );
+    const serviceById = Object.fromEntries((services || []).map(sv => [sv.id, sv]));
+
+    function addMinutes(hhmm, minutes) {
+      const [h, m] = hhmm.split(':').map(Number);
+      const total = Math.min(h * 60 + m + minutes, 23 * 60 + 59);
+      return `${String(Math.floor(total / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`;
+    }
+
+    // Leistung gewählt: Standardpreis und -dauer übernehmen
+    serviceSelect.addEventListener('change', () => {
+      const sv = serviceById[serviceSelect.value];
+      if (!sv) return;
+      if (sv.price_cents != null) preis.value = sv.price_cents / 100;
+      if (von.value) bis.value = addMinutes(von.value, sv.duration_min);
+      updatePreview();
+    });
+    von.addEventListener('change', () => {
+      const sv = serviceById[serviceSelect.value];
+      if (sv && von.value) { bis.value = addMinutes(von.value, sv.duration_min); updatePreview(); }
+    });
+
+    datum.min = berlinToday(0);
+    datum.value = new URLSearchParams(location.search).get('datum') || berlinToday(0);
+
+    function formatDate(iso){
+      if (!iso) return '–';
+      const [, m, d] = iso.split('-');
+      return `${d}.${m}.`;
+    }
+
+    function updatePreview(){
+      const data = new FormData(form);
+      const sv = serviceById[data.get('behandlung')];
+      document.getElementById('pvWhen').textContent = `${formatDate(data.get('datum'))} · ${data.get('von') || '--:--'}`;
+      document.getElementById('pvTitle').textContent = sv?.name || 'Leistung wählen';
+      document.getElementById('pvMeta').textContent =
+        [data.get('therapeut') || 'Therapeut:in', `${data.get('radius') || 10} km Umkreis`, INSURANCE_LABEL[data.get('gruppe')] || 'alle Patient:innen'].join(' · ');
+      document.getElementById('pvPrice').textContent = price(Math.round(parseFloat(data.get('preis') || '0') * 100));
+    }
+    form.addEventListener('input', updatePreview);
+    updatePreview();
+
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      showAlert(formAlert, '');
+      const data = new FormData(form);
+      const start = new Date(`${data.get('datum')}T${data.get('von')}`);
+      const end = new Date(`${data.get('datum')}T${data.get('bis')}`);
+      if (!(end > start)) { showAlert(formAlert, '„Bis“ muss nach „Von“ liegen.'); return; }
+      if (end - start > 4 * 3600000) { showAlert(formAlert, 'Ein Termin darf höchstens 4 Stunden dauern.'); return; }
+      if (start <= new Date()) { showAlert(formAlert, 'Der Termin muss in der Zukunft liegen.'); return; }
+
+      const button = form.querySelector('button[type="submit"]');
+      setBusy(button, true, 'Wird veröffentlicht …');
+      const { error } = await supabase.from('availability').insert({
+        practice_id: practiceId,
+        service_id: data.get('behandlung'),
+        therapist_name: data.get('therapeut').trim(),
+        starts_at: start.toISOString(),
+        ends_at: end.toISOString(),
+        price_cents: Math.round(parseFloat(data.get('preis')) * 100),
+        insurance: INSURANCE[data.get('gruppe')] || 'alle',
+        radius_km: parseInt(data.get('radius'), 10) || 10
+      });
+      setBusy(button, false);
+      if (error) {
+        showAlert(formAlert, error.code === '23P01'
+          ? `${data.get('therapeut')} hat zu dieser Zeit schon einen Termin. Bitte wähle eine andere Zeit.`
+          : 'Der Termin konnte nicht gespeichert werden. Bitte prüfe deine Angaben.');
+        formAlert.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        return;
+      }
+      const sv = serviceById[data.get('behandlung')];
+      showToast(`Termin „${sv?.name}“ am ${formatDate(data.get('datum'))} um ${data.get('von')} Uhr ist veröffentlicht`);
+      // Nächsten Termin direkt im Anschluss vorschlagen
+      von.value = data.get('bis');
+      if (sv) bis.value = addMinutes(von.value, sv.duration_min);
+      updatePreview();
+    });
   </script>
 </body>
 </html>

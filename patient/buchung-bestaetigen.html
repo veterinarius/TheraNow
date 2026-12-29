@@ -35,7 +35,8 @@
     .summary-time{font-size:21px;font-weight:900;letter-spacing:-.5px;margin-bottom:4px}
     .summary-treatment{font-size:15px;color:var(--muted);margin-bottom:14px}
     .summary-practice{display:flex;align-items:center;gap:8px;font-weight:800;padding-top:14px;border-top:1px solid var(--border)}
-    .summary-practice .p-name{font-size:15px}
+    .summary-practice .p-name{font-size:15px;display:block}
+    .summary-practice .p-address{display:block;font-size:13px;font-weight:600;color:var(--muted)}
     .summary-practice .p-icon{width:32px;height:32px;border-radius:9px;background:var(--accent);color:var(--primary-dark);display:grid;place-items:center;font-size:14px;font-weight:900}
 
     .field{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
@@ -94,14 +95,15 @@
 
       <div class="steps" aria-hidden="true"><span class="done"></span><span class="done"></span><span class="done"></span></div>
 
+      <p class="form-alert" id="bookingAlert" role="alert" hidden></p>
       <form id="bookingForm">
         <div class="card" id="summaryCard">
           <h2>Dein Termin</h2>
-          <p class="summary-time" id="summaryTime">Montag, 24.08. · 14:00 Uhr</p>
-          <p class="summary-treatment" id="summaryTreatment">Manuelle Therapie</p>
+          <p class="summary-time" id="summaryTime">Termin wird geladen …</p>
+          <p class="summary-treatment" id="summaryTreatment"></p>
           <div class="summary-practice">
             <span class="p-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14"/><path d="M2 21h20"/><path d="M12 9v6M9 12h6"/></svg></span>
-            <span class="p-name" id="summaryPractice">Physiotherapie Müller</span>
+            <span><span class="p-name" id="summaryPractice"></span><span class="p-address" id="summaryAddress"></span></span>
           </div>
         </div>
 
@@ -190,41 +192,21 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script>
-    // Termin kommt als URL-Parameter von termin-buchen.html oder termin-detail.html.
-    // Ohne Parameter wird der Demo-Termin angezeigt.
+  <script type="module">
+    import { supabase, getAccount, signOut, renderAuthUi, loginUrl, displayName, showAlert, setBusy, TERMS_VERSION } from '../assets/auth.js';
+    import { el, weekdayDate, time, price, km, minutesBetween } from '../assets/format.js';
+
+    // Der Termin kommt als Slot-ID von der Ergebnisliste; alle Angaben werden frisch aus der Datenbank geladen.
     const params = new URLSearchParams(location.search);
-    if (!params.has('praxis')) {
-      ['praxis=Physiotherapie Müller', 'behandlung=Manuelle Therapie', 'datum=2026-08-24', 'zeit=14:00',
-       'dauer=60', 'preis=79', 'adresse=Musterstraße 12, 20095 Hamburg']
-        .forEach(pair => { const [k, v] = pair.split('='); params.set(k, v); });
-    }
-
-    const apt = {
-      practice: params.get('praxis'),
-      treatment: params.get('behandlung'),
-      time: `${params.get('zeit')} Uhr`,
-      day: new Intl.DateTimeFormat('de-DE', { weekday: 'long', day: '2-digit', month: '2-digit' })
-        .format(new Date(`${params.get('datum')}T12:00`))
-    };
-
-    // Zurück zur Ergebnisliste mit der ursprünglichen Suche
-    if (params.get('suche')) {
-      document.getElementById('backLink').href = `termin-buchen.html?${params.get('suche')}`;
-    }
-
-    document.getElementById('summaryTime').textContent = `${apt.day} · ${apt.time}`;
-    document.getElementById('summaryTreatment').textContent = apt.treatment;
-    document.getElementById('summaryPractice').textContent = apt.practice;
-    document.title = `Buchung bestätigen – ${apt.practice} – TheraNow`;
-
+    const slotId = params.get('slot');
+    const lat = parseFloat(params.get('lat'));
+    const lng = parseFloat(params.get('lng'));
     const form = document.getElementById('bookingForm');
-    const consents = [document.getElementById('agb'), document.getElementById('gesundheitsdaten')];
+    const alertEl = document.getElementById('bookingAlert');
     const submitBtn = document.getElementById('submitBtn');
-
-    // Buchen erst möglich, wenn AGB akzeptiert und Einwilligung für Gesundheitsdaten erteilt sind
-    const updateSubmit = () => { submitBtn.disabled = !consents.every(c => c.checked); };
-    consents.forEach(c => c.addEventListener('change', updateSubmit));
+    const consents = [document.getElementById('agb'), document.getElementById('gesundheitsdaten')];
+    const backToResults = params.get('suche') ? `termin-buchen.html?${params.get('suche')}` : 'termin-suche.html';
+    document.getElementById('backLink').href = backToResults;
 
     function showToast(message){
       const toast = document.getElementById('toast');
@@ -234,21 +216,35 @@
       window.toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
     }
 
-    form.addEventListener('submit', event => {
-      event.preventDefault();
-      if (!form.checkValidity()) { form.reportValidity(); return; }
+    function unavailable(text) {
+      form.hidden = true;
+      alertEl.replaceChildren(text, ' ', el('a', { href: backToResults }, 'Andere Termine ansehen'));
+      alertEl.hidden = false;
+    }
 
-      // Demo: hier wird später die Buchung in Supabase angelegt,
-      // inkl. AGB-Version und Zeitpunkt beider Zustimmungen als Nachweis.
-      const booked = new URLSearchParams(params);
-      booked.delete('suche');
-      booked.set('email', document.getElementById('email').value);
-      location.href = `buchung-bestaetigt.html?${booked}`;
-    });
-  </script>
+    // Slot laden
+    let slot = null;
+    if (/^[0-9a-f-]{36}$/i.test(slotId || '')) {
+      const { data } = await supabase.rpc('slot_details', {
+        p_slot_id: slotId, p_lat: Number.isFinite(lat) ? lat : null, p_lng: Number.isFinite(lng) ? lng : null
+      });
+      slot = data?.[0] || null;
+    }
+    if (!slot) {
+      unavailable('Dieser Termin ist nicht mehr verfügbar.');
+    } else {
+      document.getElementById('summaryTime').textContent = `${weekdayDate(slot.starts_at)} · ${time(slot.starts_at)} Uhr`;
+      document.getElementById('summaryTreatment').textContent =
+        [slot.service_name, `${minutesBetween(slot.starts_at, slot.ends_at)} Min.`, price(slot.price_cents), slot.distance_km != null ? km(slot.distance_km) : null]
+          .filter(Boolean).join(' · ');
+      document.getElementById('summaryPractice').textContent = slot.practice_name;
+      document.getElementById('summaryAddress').textContent = slot.address;
+      document.title = `Buchung bestätigen – ${slot.practice_name} – TheraNow`;
+    }
 
-  <script type="module">
-    import { getAccount, signOut, renderAuthUi, loginUrl, displayName } from '../assets/auth.js';
+    // Buchen erst möglich, wenn AGB akzeptiert und Einwilligung für Gesundheitsdaten erteilt sind
+    const updateSubmit = () => { submitBtn.disabled = !consents.every(c => c.checked); };
+    consents.forEach(c => c.addEventListener('change', updateSubmit));
 
     // Angemeldet: Kontodaten eintragen. Sonst Login-Link mit Rücksprung auf diesen Termin.
     let account = await getAccount();
@@ -269,13 +265,10 @@
     renderAccount();
     renderAuthUi(account);
 
-    // "params" ist der Termin aus dem Seitenskript oben; "angemeldet" soll nicht in die Buchung weiterwandern.
     if (params.has('angemeldet')) {
       if (account) showToast('Angemeldet – deine Daten sind eingetragen');
       params.delete('angemeldet');
-      const clean = new URLSearchParams(location.search);
-      clean.delete('angemeldet');
-      history.replaceState(null, '', `${location.pathname}${clean.size ? `?${clean}` : ''}`);
+      history.replaceState(null, '', `${location.pathname}?${params}`);
     }
 
     document.getElementById('logoutBtn').addEventListener('click', async () => {
@@ -285,6 +278,36 @@
       renderAccount();
       renderAuthUi(null);
       showToast('Du bist abgemeldet');
+    });
+
+    // Buchen: sperrt den Slot in der Datenbank und speichert beide Zustimmungen mit AGB-Version.
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      showAlert(alertEl, '');
+      setBusy(submitBtn, true, 'Termin wird gebucht …');
+      const email = document.getElementById('email').value.trim();
+      const { data, error } = await supabase.rpc('book_slot', {
+        p_slot_id: slot.slot_id,
+        p_contact_name: document.getElementById('name').value.trim(),
+        p_contact_phone: document.getElementById('telefon').value.trim(),
+        p_contact_email: email,
+        p_terms_version: TERMS_VERSION,
+        p_accept_terms: consents[0].checked,
+        p_accept_health_data: consents[1].checked
+      });
+      if (error) {
+        setBusy(submitBtn, false);
+        if (error.hint === 'slot_unavailable') { unavailable('Dieser Termin wurde gerade von jemand anderem gebucht.'); return; }
+        showAlert(alertEl, error.code === '23514'
+          ? 'Bitte prüfe deine Angaben (Name, Telefonnummer und E-Mail-Adresse).'
+          : 'Die Buchung hat nicht geklappt. Bitte versuche es erneut.');
+        alertEl.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        return;
+      }
+      // Verwaltungsschlüssel nur im Tab-Speicher, nicht in der URL (sonst im Browserverlauf).
+      sessionStorage.setItem('theranow-booking', JSON.stringify({ token: data[0].manage_token, email }));
+      location.href = 'buchung-bestaetigt.html';
     });
   </script>
 </body>

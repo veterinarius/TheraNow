@@ -67,6 +67,9 @@
     .apt-action .btn-remove{background:transparent;color:var(--danger);border:1px solid transparent}
     .apt-action .btn-remove:hover{background:var(--danger-bg)}
 
+    .loading-note{color:var(--muted);font-size:14px;padding:8px 2px}
+    .apt-info .contact{color:var(--text-secondary)}
+    .apt-info .contact a{color:var(--primary-dark);font-weight:700}
     .empty-state{background:var(--surface);border:1px dashed var(--border);border-radius:20px;padding:30px 18px;text-align:center;color:var(--muted);font-size:14px}
 
     .toast{position:fixed;right:20px;bottom:20px;background:var(--text);color:#fff;padding:14px 17px;border-radius:13px;box-shadow:var(--shadow);opacity:0;transform:translateY(15px);pointer-events:none;transition:.25s;z-index:50;font-size:13px;max-width:320px}
@@ -112,234 +115,13 @@
       </div>
 
       <div class="summary">
-        <div class="stat"><div class="n" id="totalCount">12</div><div class="l">Termine gesamt</div></div>
-        <div class="stat"><div class="n" id="bookedCount">8</div><div class="l">Gebucht</div></div>
-        <div class="stat"><div class="n" id="freeCount">4</div><div class="l">Noch frei</div></div>
+        <div class="stat"><div class="n" id="totalCount">–</div><div class="l">Termine gesamt</div></div>
+        <div class="stat"><div class="n" id="bookedCount">–</div><div class="l">Gebucht</div></div>
+        <div class="stat"><div class="n" id="freeCount">–</div><div class="l">Noch frei</div></div>
       </div>
 
-      <section class="group">
-        <div class="group-head">
-          <h2>Heute</h2>
-          <span class="group-count">4 Termine</span>
-        </div>
-        <div class="apt-list" id="list-heute">
-          <article class="apt-item" data-id="t-1" data-status="booked">
-            <div class="apt-when">
-              <span class="status booked"><span class="led"></span>Gebucht</span>
-              <span class="date-big">09:00<small> – 10:00</small></span>
-            </div>
-            <div class="apt-info">
-              <h3>Krankengymnastik</h3>
-              <p>Patient: Anna Schmidt</p>
-            </div>
-            <div class="apt-price">55 €</div>
-            <div class="apt-action">
-              <button class="btn-edit" onclick="editAppointment(this)">Bearbeiten</button>
-              <button class="btn-remove" onclick="removeAppointment(this)">Entfernen</button>
-            </div>
-          </article>
-
-          <article class="apt-item" data-id="t-2" data-status="frei">
-            <div class="apt-when">
-              <span class="status frei"><span class="led"></span>Noch frei</span>
-              <span class="date-big">11:00<small> – 12:00</small></span>
-            </div>
-            <div class="apt-info">
-              <h3>Manuelle Therapie</h3>
-              <p>Auf dem Marktplatz sichtbar</p>
-            </div>
-            <div class="apt-price">79 €</div>
-            <div class="apt-action">
-              <button class="btn-edit" onclick="editAppointment(this)">Bearbeiten</button>
-              <button class="btn-remove" onclick="removeAppointment(this)">Entfernen</button>
-            </div>
-          </article>
-
-          <article class="apt-item" data-id="t-3" data-status="booked">
-            <div class="apt-when">
-              <span class="status booked"><span class="led"></span>Gebucht</span>
-              <span class="date-big">14:00<small> – 15:00</small></span>
-            </div>
-            <div class="apt-info">
-              <h3>Manuelle Therapie</h3>
-              <p>Patient: Max Mustermann</p>
-            </div>
-            <div class="apt-price">79 €</div>
-            <div class="apt-action">
-              <button class="btn-edit" onclick="editAppointment(this)">Bearbeiten</button>
-              <button class="btn-remove" onclick="removeAppointment(this)">Entfernen</button>
-            </div>
-          </article>
-
-          <article class="apt-item" data-id="t-4" data-status="booked">
-            <div class="apt-when">
-              <span class="status booked"><span class="led"></span>Gebucht</span>
-              <span class="date-big">16:30<small> – 17:00</small></span>
-            </div>
-            <div class="apt-info">
-              <h3>Massage</h3>
-              <p>Patient: Julia Bauer</p>
-            </div>
-            <div class="apt-price">45 €</div>
-            <div class="apt-action">
-              <button class="btn-edit" onclick="editAppointment(this)">Bearbeiten</button>
-              <button class="btn-remove" onclick="removeAppointment(this)">Entfernen</button>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="group">
-        <div class="group-head">
-          <h2>Morgen</h2>
-          <span class="group-count">4 Termine</span>
-        </div>
-        <div class="apt-list" id="list-morgen">
-          <article class="apt-item" data-id="t-5" data-status="booked">
-            <div class="apt-when">
-              <span class="status booked"><span class="led"></span>Gebucht</span>
-              <span class="date-big">08:30<small> – 09:15</small></span>
-            </div>
-            <div class="apt-info">
-              <h3>Lymphdrainage</h3>
-              <p>Patient: Peter Klein</p>
-            </div>
-            <div class="apt-price">65 €</div>
-            <div class="apt-action">
-              <button class="btn-edit" onclick="editAppointment(this)">Bearbeiten</button>
-              <button class="btn-remove" onclick="removeAppointment(this)">Entfernen</button>
-            </div>
-          </article>
-
-          <article class="apt-item" data-id="t-6" data-status="frei">
-            <div class="apt-when">
-              <span class="status frei"><span class="led"></span>Noch frei</span>
-              <span class="date-big">09:00<small> – 10:00</small></span>
-            </div>
-            <div class="apt-info">
-              <h3>Physiotherapie</h3>
-              <p>Auf dem Marktplatz sichtbar</p>
-            </div>
-            <div class="apt-price">60 €</div>
-            <div class="apt-action">
-              <button class="btn-edit" onclick="editAppointment(this)">Bearbeiten</button>
-              <button class="btn-remove" onclick="removeAppointment(this)">Entfernen</button>
-            </div>
-          </article>
-
-          <article class="apt-item" data-id="t-7" data-status="frei">
-            <div class="apt-when">
-              <span class="status frei"><span class="led"></span>Noch frei</span>
-              <span class="date-big">13:00<small> – 13:45</small></span>
-            </div>
-            <div class="apt-info">
-              <h3>Elektrotherapie</h3>
-              <p>Auf dem Marktplatz sichtbar</p>
-            </div>
-            <div class="apt-price">35 €</div>
-            <div class="apt-action">
-              <button class="btn-edit" onclick="editAppointment(this)">Bearbeiten</button>
-              <button class="btn-remove" onclick="removeAppointment(this)">Entfernen</button>
-            </div>
-          </article>
-
-          <article class="apt-item" data-id="t-8" data-status="booked">
-            <div class="apt-when">
-              <span class="status booked"><span class="led"></span>Gebucht</span>
-              <span class="date-big">15:00<small> – 16:00</small></span>
-            </div>
-            <div class="apt-info">
-              <h3>Krankengymnastik</h3>
-              <p>Patient: Sophie Wagner</p>
-            </div>
-            <div class="apt-price">55 €</div>
-            <div class="apt-action">
-              <button class="btn-edit" onclick="editAppointment(this)">Bearbeiten</button>
-              <button class="btn-remove" onclick="removeAppointment(this)">Entfernen</button>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="group">
-        <div class="group-head">
-          <h2>Mittwoch, 27.08.</h2>
-          <span class="group-count">2 Termine</span>
-        </div>
-        <div class="apt-list" id="list-mittwoch">
-          <article class="apt-item" data-id="t-9" data-status="booked">
-            <div class="apt-when">
-              <span class="status booked"><span class="led"></span>Gebucht</span>
-              <span class="date-big">10:00<small> – 11:00</small></span>
-            </div>
-            <div class="apt-info">
-              <h3>Manuelle Therapie</h3>
-              <p>Patient: Thomas Fischer</p>
-            </div>
-            <div class="apt-price">79 €</div>
-            <div class="apt-action">
-              <button class="btn-edit" onclick="editAppointment(this)">Bearbeiten</button>
-              <button class="btn-remove" onclick="removeAppointment(this)">Entfernen</button>
-            </div>
-          </article>
-
-          <article class="apt-item" data-id="t-10" data-status="frei">
-            <div class="apt-when">
-              <span class="status frei"><span class="led"></span>Noch frei</span>
-              <span class="date-big">14:30<small> – 15:00</small></span>
-            </div>
-            <div class="apt-info">
-              <h3>Wärmetherapie</h3>
-              <p>Auf dem Marktplatz sichtbar</p>
-            </div>
-            <div class="apt-price">30 €</div>
-            <div class="apt-action">
-              <button class="btn-edit" onclick="editAppointment(this)">Bearbeiten</button>
-              <button class="btn-remove" onclick="removeAppointment(this)">Entfernen</button>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="group">
-        <div class="group-head">
-          <h2>Donnerstag, 28.08.</h2>
-          <span class="group-count">2 Termine</span>
-        </div>
-        <div class="apt-list" id="list-donnerstag">
-          <article class="apt-item" data-id="t-11" data-status="booked">
-            <div class="apt-when">
-              <span class="status booked"><span class="led"></span>Gebucht</span>
-              <span class="date-big">09:30<small> – 10:15</small></span>
-            </div>
-            <div class="apt-info">
-              <h3>Krankengymnastik</h3>
-              <p>Patient: Laura Neumann</p>
-            </div>
-            <div class="apt-price">55 €</div>
-            <div class="apt-action">
-              <button class="btn-edit" onclick="editAppointment(this)">Bearbeiten</button>
-              <button class="btn-remove" onclick="removeAppointment(this)">Entfernen</button>
-            </div>
-          </article>
-
-          <article class="apt-item" data-id="t-12" data-status="frei">
-            <div class="apt-when">
-              <span class="status frei"><span class="led"></span>Noch frei</span>
-              <span class="date-big">16:00<small> – 17:00</small></span>
-            </div>
-            <div class="apt-info">
-              <h3>Lymphdrainage</h3>
-              <p>Auf dem Marktplatz sichtbar</p>
-            </div>
-            <div class="apt-price">65 €</div>
-            <div class="apt-action">
-              <button class="btn-edit" onclick="editAppointment(this)">Bearbeiten</button>
-              <button class="btn-remove" onclick="removeAppointment(this)">Entfernen</button>
-            </div>
-          </article>
-        </div>
-      </section>
+      <p class="form-alert form-alert--info" id="statusNotice" role="status" hidden></p>
+      <div id="groups" aria-live="polite"><p class="loading-note">Termine werden geladen …</p></div>
     </div>
   </main>
 
@@ -384,7 +166,12 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script>
+  <script type="module">
+    import { supabase, requireRole, showAlert } from '../assets/auth.js';
+    import { el, time, dayKey, dayLabel, price, plural, berlinToday } from '../assets/format.js';
+
+    const account = await requireRole('practice');
+
     function showToast(message){
       const toast = document.getElementById('toast');
       toast.textContent = message;
@@ -393,38 +180,99 @@
       window.toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
     }
 
-    function updateSummary(){
-      const items = document.querySelectorAll('.apt-item');
-      const booked = document.querySelectorAll('.apt-item[data-status="booked"]').length;
-      const frei = document.querySelectorAll('.apt-item[data-status="frei"]').length;
-      document.getElementById('totalCount').textContent = items.length;
+    const { data: membership } = await supabase
+      .from('practice_members').select('practice_id, practices(name, status)').eq('user_id', account.user.id).limit(1).maybeSingle();
+    const practiceId = membership?.practice_id;
+    const verified = membership?.practices?.status === 'verified';
+    if (practiceId && !verified) {
+      showAlert(document.getElementById('statusNotice'), 'Deine Praxis wird noch geprüft. Freie Termine sind erst nach der Freischaltung für Patient:innen sichtbar.', 'info');
+    }
+
+    async function load() {
+      const groupsEl = document.getElementById('groups');
+      const { data, error } = await supabase
+        .from('availability')
+        .select('id, starts_at, ends_at, status, price_cents, therapist_name, services(name), appointments(id, status, contact_name, contact_phone)')
+        .eq('practice_id', practiceId)
+        .neq('status', 'cancelled')
+        .gte('starts_at', new Date(`${berlinToday(0)}T00:00`).toISOString())
+        .order('starts_at');
+      if (error) {
+        groupsEl.replaceChildren(el('div', { class: 'empty-state' }, 'Die Termine konnten nicht geladen werden. Bitte lade die Seite neu.'));
+        return;
+      }
+      const booked = data.filter(s => s.status === 'booked').length;
+      document.getElementById('totalCount').textContent = data.length;
       document.getElementById('bookedCount').textContent = booked;
-      document.getElementById('freeCount').textContent = frei;
+      document.getElementById('freeCount').textContent = data.length - booked;
 
-      document.querySelectorAll('.apt-list').forEach(list => {
-        const group = list.closest('.group');
-        const count = list.querySelectorAll('.apt-item').length;
-        group.querySelector('.group-count').textContent = `${count} Termin${count === 1 ? '' : 'e'}`;
-        if (count === 0) {
-          list.innerHTML = '<div class="empty-state">Keine Termine an diesem Tag.</div>';
-        }
-      });
+      if (!data.length) {
+        groupsEl.replaceChildren(el('div', { class: 'empty-state' }, 'Noch keine Termine ab heute. ', el('a', { href: 'termin-einstellen.html' }, 'Freien Termin einstellen')));
+        return;
+      }
+      const groups = new Map();
+      for (const slot of data) {
+        const key = dayKey(slot.starts_at);
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(slot);
+      }
+      groupsEl.replaceChildren(...[...groups.values()].map(slots =>
+        el('section', { class: 'group' },
+          el('div', { class: 'group-head' },
+            el('h2', {}, dayLabel(slots[0].starts_at)),
+            el('span', { class: 'group-count' }, plural(slots.length, 'Termin', 'Termine'))
+          ),
+          el('div', { class: 'apt-list' }, slots.map(item))
+        )
+      ));
     }
 
-    function editAppointment(btn){
-      const item = btn.closest('.apt-item');
-      const treatment = item.querySelector('h3').textContent;
-      showToast(`Demo: Bearbeiten von „${treatment}“ würde geöffnet`);
+    function item(slot) {
+      const isBooked = slot.status === 'booked';
+      const apt = (slot.appointments || []).find(a => a.status === 'confirmed');
+      const past = new Date(slot.starts_at) <= Date.now();
+      let info;
+      if (isBooked && apt) {
+        info = el('p', { class: 'contact' }, `Patient:in: ${apt.contact_name} · `, el('a', { href: `tel:${apt.contact_phone.replace(/[^0-9+]/g, '')}` }, apt.contact_phone));
+      } else {
+        info = el('p', {}, verified ? 'Auf dem Marktplatz sichtbar' : 'Sichtbar nach Freischaltung');
+      }
+      const action = past ? null : isBooked
+        ? el('button', { class: 'btn-remove', type: 'button', onclick: () => cancelBooking(slot, apt) }, 'Absagen')
+        : el('button', { class: 'btn-remove', type: 'button', onclick: () => removeSlot(slot) }, 'Entfernen');
+      return el('article', { class: 'apt-item', dataset: { id: slot.id, status: isBooked ? 'booked' : 'frei' } },
+        el('div', { class: 'apt-when' },
+          el('span', { class: `status ${isBooked ? 'booked' : 'frei'}` }, el('span', { class: 'led' }), isBooked ? 'Gebucht' : 'Noch frei'),
+          el('span', { class: 'date-big' }, time(slot.starts_at), el('small', {}, ` – ${time(slot.ends_at)}`))
+        ),
+        el('div', { class: 'apt-info' }, el('h3', {}, `${slot.services?.name || 'Leistung'} · ${slot.therapist_name}`), info),
+        el('div', { class: 'apt-price' }, price(slot.price_cents)),
+        el('div', { class: 'apt-action' }, action)
+      );
     }
 
-    function removeAppointment(btn){
-      const item = btn.closest('.apt-item');
-      const treatment = item.querySelector('h3').textContent;
-      if (!confirm(`Termin „${treatment}“ wirklich entfernen?`)) return;
-      item.remove();
-      updateSummary();
-      showToast('Termin wurde entfernt');
+    async function removeSlot(slot) {
+      if (!confirm(`Freien Termin um ${time(slot.starts_at)} Uhr wirklich entfernen?`)) return;
+      const { error } = await supabase.from('availability').delete().eq('id', slot.id).eq('status', 'open');
+      // Slots mit früheren (stornierten) Buchungen bleiben als Nachweis erhalten und werden nur zurückgezogen.
+      if (error?.code === '23503') {
+        const { error: e2 } = await supabase.from('availability').update({ status: 'cancelled' }).eq('id', slot.id);
+        showToast(e2 ? 'Der Termin konnte nicht entfernt werden.' : 'Termin wurde entfernt');
+      } else {
+        showToast(error ? 'Der Termin konnte nicht entfernt werden.' : 'Termin wurde entfernt');
+      }
+      await load();
     }
+
+    async function cancelBooking(slot, apt) {
+      if (!apt) return;
+      if (!confirm(`Buchung von ${apt.contact_name} um ${time(slot.starts_at)} Uhr absagen? Der Termin wird danach wieder frei. Bitte informiere die Patient:in telefonisch.`)) return;
+      const { error } = await supabase.rpc('cancel_appointment', { p_appointment_id: apt.id });
+      showToast(error ? 'Die Absage hat nicht geklappt.' : 'Buchung wurde abgesagt, der Termin ist wieder frei');
+      await load();
+    }
+
+    if (practiceId) await load();
   </script>
 </body>
 </html>

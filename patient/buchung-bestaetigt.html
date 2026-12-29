@@ -80,15 +80,15 @@
       <div class="hero">
         <div class="badge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></div>
         <h1>Termin gebucht!</h1>
-        <p class="time-line" id="timeLine">Montag, 24.08.2026 · 14:00 Uhr</p>
+        <p class="time-line" id="timeLine">Termin wird geladen …</p>
       </div>
 
       <div class="card">
         <div class="practice">
           <span class="p-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14"/><path d="M2 21h20"/><path d="M12 9v6M9 12h6"/></svg></span>
           <div>
-            <div class="p-name" id="practiceName">Physiotherapie Müller</div>
-            <div class="p-address" id="practiceAddress">Musterstraße 12</div>
+            <div class="p-name" id="practiceName"></div>
+            <div class="p-address" id="practiceAddress"></div>
           </div>
         </div>
 
@@ -98,7 +98,7 @@
         </div>
       </div>
 
-      <p class="email-hint"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> <span id="emailHint">Eine Bestätigung wurde an deine E-Mail-Adresse gesendet.</span></p>
+      <p class="email-hint"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> <span id="emailHint">Dein Termin ist gespeichert.</span></p>
 
       <section class="account-card" aria-labelledby="accountTitle">
         <span class="a-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg></span>
@@ -156,47 +156,9 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script>
-    const appointments = {
-      'apt-1': {
-        date: '2026-08-24', time: '14:00', durationMin: 60,
-        dayLabel: 'Montag, 24.08.2026',
-        practice: 'Physiotherapie Müller',
-        address: 'Musterstraße 12',
-        fullAddress: 'Musterstraße 12, 20095 Hamburg'
-      }
-    };
-
-    const params = new URLSearchParams(location.search);
-
-    // Termin aus buchung-bestaetigen.html übernehmen, sonst Demo-Termin
-    function appointmentFromParams(){
-      if (!params.has('praxis') || !params.get('datum') || !params.get('zeit')) return null;
-      const fullAddress = params.get('adresse') || '';
-      return {
-        date: params.get('datum'),
-        time: params.get('zeit'),
-        durationMin: parseInt(params.get('dauer'), 10) || 60,
-        dayLabel: new Intl.DateTimeFormat('de-DE', { weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' })
-          .format(new Date(`${params.get('datum')}T12:00`)),
-        practice: params.get('praxis'),
-        address: fullAddress.split(',')[0],
-        fullAddress: fullAddress || params.get('praxis')
-      };
-    }
-
-    const apt = appointmentFromParams() || appointments[params.get('id')] || appointments['apt-1'];
-
-    document.getElementById('timeLine').textContent = `${apt.dayLabel} · ${apt.time} Uhr`;
-    document.getElementById('practiceName').textContent = apt.practice;
-    document.getElementById('practiceAddress').textContent = apt.address;
-    document.title = `Termin gebucht bei ${apt.practice} – TheraNow`;
-
-    const email = params.get('email');
-    if (email) {
-      document.getElementById('emailHint').textContent = `Eine Bestätigung wurde an ${email} gesendet.`;
-      document.getElementById('registerLink').href = `patient-login.html?tab=register&email=${encodeURIComponent(email)}`;
-    }
+  <script type="module">
+    import { supabase, getAccount } from '../assets/auth.js';
+    import { el, fullDate, time, downloadIcs } from '../assets/format.js';
 
     function showToast(message){
       const toast = document.getElementById('toast');
@@ -206,56 +168,45 @@
       window.toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
     }
 
-    function pad(n){ return String(n).padStart(2, '0'); }
-
-    function buildIcs(apt){
-      const [y, m, d] = apt.date.split('-').map(Number);
-      const [hh, mm] = apt.time.split(':').map(Number);
-      const start = new Date(y, m - 1, d, hh, mm);
-      const end = new Date(start.getTime() + apt.durationMin * 60000);
-      const toIcsDate = dt => `${dt.getFullYear()}${pad(dt.getMonth()+1)}${pad(dt.getDate())}T${pad(dt.getHours())}${pad(dt.getMinutes())}00`;
-      const uid = `${apt.date}-${apt.time.replace(':','')}-${Math.random().toString(36).slice(2,8)}@theranow.de`;
-
-      return [
-        'BEGIN:VCALENDAR',
-        'VERSION:2.0',
-        'PRODID:-//TheraNow//Terminbuchung//DE',
-        'CALSCALE:GREGORIAN',
-        'BEGIN:VEVENT',
-        `UID:${uid}`,
-        `DTSTAMP:${toIcsDate(new Date())}`,
-        `DTSTART:${toIcsDate(start)}`,
-        `DTEND:${toIcsDate(end)}`,
-        `SUMMARY:Termin bei ${apt.practice}`,
-        `LOCATION:${apt.fullAddress}`,
-        `DESCRIPTION:Physiotherapie-Termin gebucht über TheraNow.`,
-        'END:VEVENT',
-        'END:VCALENDAR'
-      ].join('\r\n');
+    // Verwaltungsschlüssel aus "Buchung bestätigen" (nur in diesem Browser-Tab gespeichert)
+    let booking = null;
+    try { booking = JSON.parse(sessionStorage.getItem('theranow-booking')); } catch {}
+    let apt = null;
+    if (booking?.token) {
+      const { data } = await supabase.rpc('appointment_by_token', { p_token: booking.token });
+      apt = data?.[0] || null;
     }
 
-    document.getElementById('calendarBtn').addEventListener('click', () => {
-      const ics = buildIcs(apt);
-      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = 'theranow-termin.ics';
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      URL.revokeObjectURL(url);
-      showToast('Kalendereintrag wurde heruntergeladen');
-    });
+    if (!apt) {
+      document.querySelector('.hero h1').textContent = 'Kein Termin gefunden';
+      document.getElementById('timeLine').textContent = 'Diese Seite zeigt den Termin direkt nach der Buchung.';
+      document.querySelector('main .card').hidden = true;
+      document.querySelector('.email-hint').hidden = true;
+      document.querySelector('.hero .badge').hidden = true;
+    } else {
+      document.getElementById('timeLine').textContent = `${fullDate(apt.starts_at)} · ${time(apt.starts_at)} Uhr`;
+      document.getElementById('practiceName').textContent = apt.practice_name;
+      document.getElementById('practiceAddress').textContent = `${apt.service_name} · ${apt.address}`;
+      document.title = `Termin gebucht bei ${apt.practice_name} – TheraNow`;
+      document.getElementById('emailHint').textContent =
+        `Dein Termin ist gespeichert. Die Praxis erreicht dich bei Rückfragen unter ${apt.contact_email}.`;
+      document.getElementById('registerLink').href = `patient-login.html?tab=register&email=${encodeURIComponent(apt.contact_email)}`;
 
-    document.getElementById('routeBtn').addEventListener('click', () => {
-      const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(apt.fullAddress)}`;
-      window.open(mapsUrl, '_blank', 'noopener');
-    });
-  </script>
-
-  <script type="module">
-    import { getAccount } from '../assets/auth.js';
+      document.getElementById('calendarBtn').addEventListener('click', () => {
+        downloadIcs({
+          id: apt.appointment_id,
+          startsAt: apt.starts_at,
+          endsAt: apt.ends_at,
+          title: `${apt.service_name} bei ${apt.practice_name}`,
+          location: apt.address,
+          description: 'Termin gebucht über TheraNow.'
+        });
+        showToast('Kalendereintrag wurde heruntergeladen');
+      });
+      document.getElementById('routeBtn').addEventListener('click', () => {
+        window.open(`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(apt.address)}`, '_blank', 'noopener');
+      });
+    }
 
     // Mit Konto gebucht: statt "Konto erstellen" auf die eigenen Termine verweisen.
     const account = await getAccount();
@@ -265,6 +216,8 @@
       const link = document.getElementById('registerLink');
       link.textContent = 'Meine Termine';
       link.href = 'meine-termine.html';
+    } else if (!apt) {
+      document.querySelector('.account-card').hidden = true;
     }
   </script>
 </body>
