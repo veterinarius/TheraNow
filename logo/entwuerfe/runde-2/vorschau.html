@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>TheraNow · Logo Runde 2</title>
+<style>
+@font-face{font-family:"General Sans";font-weight:700;src:url("../../../assets/fonts/general-sans-700.woff2") format("woff2")}
+@font-face{font-family:"General Sans";font-weight:400;src:url("../../../assets/fonts/general-sans-400.woff2") format("woff2")}
+body{margin:0;padding:32px;background:#f5f8f7;color:#17302c;font-family:"General Sans",system-ui,sans-serif}
+h1{font-size:22px;margin:0 0 4px} .sub{color:#5c6f6a;margin:0 0 24px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.k{background:#fff;border:1px solid #dce8e5;border-radius:14px;padding:16px}
+.k h2{font-size:16px;margin:0 0 4px} .k p{font-size:12.5px;color:#47615b;margin:0 0 12px;line-height:1.4;min-height:52px}
+.row{display:flex;gap:8px;margin-bottom:8px}
+.tile{flex:1;height:84px;border-radius:10px;display:grid;place-items:center}
+.tile svg{width:56px;height:56px}
+.light{background:#f5f8f7}.dark{background:#17302c}.mono{background:#fff;border:1px solid #dce8e5;color:#17302c}
+.fav{display:flex;align-items:center;gap:10px;font-size:11px;color:#5c6f6a}
+.wm{display:flex;align-items:center;gap:10px;margin-top:10px;padding:12px;border-radius:10px;background:#f5f8f7}
+.wm svg{width:36px;height:36px}.wm span{font-weight:700;font-size:24px;letter-spacing:-.01em}
+</style></head><body>
+<h1>TheraNow · Logo · Konzept H, Runde 2</h1>
+<p class="sub">Je Konzept: auf Hell, auf Dunkel, einfarbig · Favicon in 32 und 16 Pixeln (als Badge) · neben dem Schriftzug.</p>
+<div class="grid" id="grid"></div>
+<script src="konzepte.js"></script>
+<script>
+const G='#0c7f6d',GD='#08705f',GA='#dff5ef', W='#ffffff';
+const s=(inner,size)=>`<svg viewBox="0 0 64 64" ${size?`width="${size}" height="${size}"`:''}>${inner}</svg>`;
+const badge=(k,size)=>k.self?`<svg viewBox="0 0 64 64" width="${size}" height="${size}">${k.svg(G,W,W)}</svg>`:`<svg viewBox="0 0 64 64" width="${size}" height="${size}"><rect width="64" height="64" rx="14" fill="${G}"/><g transform="translate(6 6) scale(.8125)">${k.svg(W,W,G)}</g></svg>`;
+document.getElementById('grid').innerHTML=KONZEPTE.map(k=>`<div class="k">
+<h2>${k.id} · ${k.name}</h2><p>${k.idee}</p>
+<div class="row"><div class="tile light">${s(k.svg(G,'#17302c','#f5f8f7'))}</div><div class="tile dark">${s(k.svg('#5fd3b8',W,'#17302c'))}</div><div class="tile mono">${s(k.svg('currentColor','currentColor','#fff'))}</div></div>
+<div class="fav">${badge(k,32)} 32 px ${badge(k,16)} 16 px</div>
+<div class="wm">${s(k.svg(G,'#17302c','#f5f8f7'))}<span>TheraNow</span></div></div>`).join('');
+</script></body></html>
