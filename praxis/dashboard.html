@@ -22,7 +22,6 @@
     .nav-links a{font-size:14px;font-weight:700;color:var(--text-secondary)}
     .nav-links a:hover{color:var(--primary)}
     .nav-links a.active{color:var(--primary-dark)}
-    .avatar{width:36px;height:36px;border-radius:50%;background:var(--accent);color:var(--primary-dark);display:grid;place-items:center;font-weight:800;font-size:14px}
 
     main{padding:44px 0 92px}
 
@@ -111,7 +110,7 @@
         <a href="dashboard.html" class="active">Dashboard</a>
         <a href="praxis-termine.html">Praxis-Termine</a>
         <a href="praxis-login.html" data-logout>Abmelden</a>
-        <span class="avatar">PM</span>
+        <a class="avatar" href="profil.html"></a>
       </div>
     </div>
   </header>
@@ -119,7 +118,7 @@
   <main>
     <div class="container">
       <div class="page-head">
-        <h1>Heute</h1>
+        <h1>Dashboard</h1>
         <p id="todayLabel"></p>
       </div>
 
@@ -131,14 +130,14 @@
         <div class="card">
           <table>
             <thead>
-              <tr><th>Uhrzeit</th><th>Leistung</th><th>Status</th></tr>
+              <tr><th>Termin</th><th>Leistung</th><th>Status</th></tr>
             </thead>
             <tbody id="slotBody"><tr><td colspan="3" class="muted-cell">Wird geladen …</td></tr></tbody>
           </table>
         </div>
       </section>
 
-      <a class="btn-gap" id="gapLink" href="termin-einstellen.html"><span class="plus">+</span> Lücke einstellen</a>
+      <a class="btn-gap" id="gapLink" href="termin-einstellen.html"><span class="plus">+</span> Freien Termin einstellen</a>
 
       <section class="group">
         <div class="group-head">
@@ -207,7 +206,7 @@
     }
 
     const { data: membership } = await supabase
-      .from('practice_members').select('practice_id, practices(name, status, status_reason)').eq('user_id', account.user.id).limit(1).maybeSingle();
+      .from('practice_members').select('practice_id, practices(name, status, status_reason, verified_at)').eq('user_id', account.user.id).limit(1).maybeSingle();
     const practice = membership?.practices;
     const practiceId = membership?.practice_id;
     const today = new Date().toLocaleDateString('de-DE', { timeZone: 'Europe/Berlin', weekday: 'long', day: '2-digit', month: 'long' });
@@ -220,23 +219,20 @@
     if (statusNotice) showAlert(notice, statusNotice.message, statusNotice.kind);
     if (new URLSearchParams(location.search).has('registriert')) showToast('Willkommen! Deine Praxis ist angelegt.');
 
-    const startToday = new Date(`${berlinToday(0)}T00:00`).toISOString();
-    const startTomorrow = new Date(`${berlinToday(1)}T00:00`).toISOString();
-
-    // Freie Termine heute
-    const { data: free } = await supabase
+    // Freie Termine (ab jetzt, alle Tage)
+    const { data: free, error: freeError } = await supabase
       .from('availability').select('id, starts_at, services(name)')
       .eq('practice_id', practiceId).eq('status', 'open')
-      .gte('starts_at', startToday).lt('starts_at', startTomorrow).order('starts_at');
-    const freeToday = free || [];
-    document.getElementById('freeCount').textContent = `${freeToday.length} frei`;
-    document.getElementById('slotBody').replaceChildren(...(freeToday.length ? freeToday.map(slot =>
+      .gte('starts_at', new Date().toISOString()).order('starts_at');
+    const freeSlots = free || [];
+    document.getElementById('freeCount').textContent = freeError ? '' : `${freeSlots.length} frei`;
+    document.getElementById('slotBody').replaceChildren(...(freeSlots.length ? freeSlots.map(slot =>
       el('tr', {},
-        el('td', { class: 'time' }, time(slot.starts_at)),
+        el('td', { class: 'time' }, `${dayLabel(slot.starts_at)} ${time(slot.starts_at)}`),
         el('td', { class: 'leistung' }, slot.services?.name || ''),
         el('td', {}, el('span', { class: `pill ${practice?.status === 'verified' ? 'markt' : 'frei'}` }, el('span', { class: 'led' }),
           practice?.status === 'verified' ? 'Marktplatz' : 'Frei'))
-      )) : [el('tr', {}, el('td', { colspan: 3, class: 'muted-cell' }, 'Heute keine freien Termine.'))]));
+      )) : [el('tr', {}, el('td', { colspan: 3, class: 'muted-cell' }, freeError ? 'Die freien Termine konnten nicht geladen werden. Bitte lade die Seite neu.' : 'Keine kommenden freien Termine.'))]));
 
     // Nächste Buchungen (ab jetzt)
     const { data: booked } = await supabase

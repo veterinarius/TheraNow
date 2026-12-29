@@ -238,7 +238,7 @@
 
     // Eigene Praxis und Leistungen
     const { data: membership } = await supabase
-      .from('practice_members').select('practice_id, practices(name, status, status_reason)').eq('user_id', account.user.id).limit(1).maybeSingle();
+      .from('practice_members').select('practice_id, practices(name, status, status_reason, verified_at)').eq('user_id', account.user.id).limit(1).maybeSingle();
     const practice = membership?.practices;
     const practiceId = membership?.practice_id;
     if (!practiceId) {

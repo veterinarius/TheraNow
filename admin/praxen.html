@@ -32,7 +32,6 @@
     .nav-links{display:flex;align-items:center;gap:22px}
     .nav-links a{font-size:14px;font-weight:700;color:var(--text-secondary)}
     .nav-links a:hover{color:var(--primary-dark)}
-    .avatar{width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--primary-dark);display:grid;place-items:center;font-weight:800;font-size:13px}
 
     main{padding:40px 0 88px}
     .back{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--text-secondary);margin-bottom:18px}
@@ -51,6 +50,7 @@
     .btn:hover{background:var(--primary-dark)}
 
     @media(max-width:650px){
+      .nav-links a[href="dashboard.html"]{display:none}
       .container{width:min(100% - 24px,1080px)}
       main{padding:28px 0 64px}
       .nav-links{gap:14px}
@@ -70,7 +70,7 @@
       <nav class="nav-links" aria-label="Hauptnavigation">
         <a href="dashboard.html">Admin-Dashboard</a>
         <a href="admin-login.html" data-logout>Abmelden</a>
-        <span class="avatar" aria-hidden="true">AD</span>
+        <a class="avatar" href="profil.html"></a>
       </nav>
     </div>
   </header>

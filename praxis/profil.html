@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="de" data-guard>
+<head>
+  <meta charset="UTF-8">
+  <script src="../assets/lokal.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Praxisprofil – TheraNow</title>
+  <meta name="description" content="Die bei TheraNow gespeicherten Angaben deiner Praxis ansehen und ändern.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/site.css">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family: var(--font-body);background:var(--bg);color:var(--text);line-height:1.5}
+    a{text-decoration:none;color:inherit} button,input,select{font:inherit}
+    .container{margin:auto}
+
+    header{height:76px;border-bottom:1px solid var(--header-border);background:var(--header-bg);backdrop-filter:blur(14px);position:sticky;top:0;z-index:20}
+    .nav{height:100%;display:flex;align-items:center;justify-content:space-between}
+    .nav-links{display:flex;align-items:center;gap:22px}
+    .nav-links a{font-size:14px;font-weight:700;color:var(--text-secondary)}
+    .nav-links a:hover{color:var(--primary)}
+
+    main{padding:44px 0 92px}
+    .page-head{margin-bottom:26px}
+    .page-head p{color:var(--muted);font-size:16px;margin-top:10px}
+  </style>
+  <link rel="stylesheet" href="../assets/profil.css">
+  <script src="../assets/password-toggle.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="TheraNow" width="163" height="34"></a>
+      <div class="nav-links">
+        <a href="dashboard.html" class="active">Dashboard</a>
+        <a href="praxis-login.html" data-logout>Abmelden</a>
+        <a class="avatar" href="profil.html" aria-current="page"></a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="page-head">
+        <h1>Praxisprofil</h1>
+        <p>Hier siehst du die gespeicherten Angaben deiner Praxis und kannst sie ändern.</p>
+      </div>
+      <p class="form-alert" id="pageAlert" role="alert" hidden></p>
+      <p class="form-alert form-alert--info" id="statusNotice" role="status" hidden></p>
+      <p class="required-legend">Alle mit <span class="req">*</span> markierten Felder sind Pflichtfelder.</p>
+
+      <section class="profile-card" aria-labelledby="dataTitle">
+        <h2 id="dataTitle">Praxis</h2>
+        <p class="card-hint">Mit diesen Angaben finden und erreichen dich Patient:innen. <span id="recheckHint" hidden>Wenn du Praxisname oder Adresse änderst, prüfen wir deine Praxis erneut.</span></p>
+        <form id="dataForm">
+          <p class="form-alert" role="alert" hidden></p>
+          <div class="field">
+            <label for="name">Praxisname<span class="req" aria-hidden="true">*</span></label>
+            <input class="control" id="name" type="text" autocomplete="organization" minlength="2" maxlength="150" required>
+          </div>
+          <div class="field">
+            <label for="contact">Ansprechpartner<span class="req" aria-hidden="true">*</span></label>
+            <input class="control" id="contact" type="text" autocomplete="name" maxlength="150" required>
+          </div>
+          <div class="field">
+            <label for="address">Adresse<span class="req" aria-hidden="true">*</span></label>
+            <input class="control" id="address" type="text" maxlength="300" aria-describedby="addressHint" required>
+            <span class="field-hint" id="addressHint">Mit Postleitzahl, z. B. Musterstraße 12, 10115 Berlin. Sie bestimmt, wo deine Praxis in der Suche erscheint.</span>
+          </div>
+          <div class="field half">
+            <label for="phone">Telefon<span class="req" aria-hidden="true">*</span></label>
+            <input class="control" id="phone" type="tel" autocomplete="tel" maxlength="40" required>
+          </div>
+          <div class="field half">
+            <label for="email">Kontakt-E-Mail<span class="req" aria-hidden="true">*</span></label>
+            <input class="control" id="email" type="email" maxlength="254" required>
+          </div>
+          <div class="field">
+            <label for="website">Website <span class="optional">(optional)</span></label>
+            <input class="control" id="website" type="url" maxlength="300" pattern="https?://.+" title="Adresse mit https:// am Anfang" placeholder="https://www.beispiel-physio.de">
+          </div>
+          <div role="status"><p class="recheck-warning" id="recheckWarning" hidden><strong>Diese Änderung wird erneut geprüft.</strong> Nach dem Speichern sind deine freien Termine für Patient:innen nicht sichtbar, bis wir die Änderung freigegeben haben. Bereits gebuchte Termine bleiben bestehen.</p></div>
+          <button class="button" type="submit" disabled>Praxisdaten speichern</button>
+        </form>
+      </section>
+
+      <section class="profile-card" aria-labelledby="servicesTitle">
+        <h2 id="servicesTitle">Praxisleistungen<span class="req" aria-hidden="true">*</span></h2>
+        <p class="card-hint" id="servicesHint">Diese Leistungen stehen beim Einstellen neuer Termine zur Auswahl, mindestens eine. Bereits eingestellte Termine bleiben bestehen, auch wenn du eine Leistung abwählst.</p>
+        <form id="servicesForm">
+          <p class="form-alert" role="alert" hidden></p>
+          <div class="service-grid" id="serviceGrid" role="group" aria-labelledby="servicesTitle" aria-describedby="servicesHint"></div>
+          <div class="field">
+            <label for="newService">Weitere Leistung hinzufügen <span class="optional">(optional)</span></label>
+            <input class="control" id="newService" type="text" minlength="2" maxlength="120" placeholder="z. B. Osteopathie">
+          </div>
+          <button class="button" type="submit" disabled>Leistungen speichern</button>
+        </form>
+      </section>
+
+      <section class="profile-card" aria-labelledby="accessTitle">
+        <h2 id="accessTitle">Zugang</h2>
+        <p class="card-hint">Damit meldest du dich bei TheraNow an.</p>
+        <form id="emailForm">
+          <h3>Anmelde-E-Mail ändern</h3>
+          <p class="form-alert" role="alert" hidden></p>
+          <div class="field">
+            <label for="loginEmail">E-Mail<span class="req" aria-hidden="true">*</span></label>
+            <input class="control" id="loginEmail" type="email" autocomplete="email" maxlength="254" required>
+          </div>
+          <div class="field">
+            <label for="emailPassword">Aktuelles Passwort<span class="req" aria-hidden="true">*</span></label>
+            <input class="control" id="emailPassword" type="password" autocomplete="current-password" required>
+          </div>
+          <button class="button" type="submit" disabled>E-Mail ändern</button>
+        </form>
+        <form id="passwordForm">
+          <h3>Passwort ändern</h3>
+          <p class="form-alert" role="alert" hidden></p>
+          <div class="field">
+            <label for="currentPassword">Aktuelles Passwort<span class="req" aria-hidden="true">*</span></label>
+            <input class="control" id="currentPassword" type="password" autocomplete="current-password" required>
+          </div>
+          <div class="field">
+            <label for="newPassword">Neues Passwort<span class="req" aria-hidden="true">*</span></label>
+            <input class="control" id="newPassword" type="password" autocomplete="new-password" minlength="8" aria-describedby="newPasswordHint" required>
+            <span class="field-hint" id="newPasswordHint">Mindestens 8 Zeichen.</span>
+          </div>
+          <div class="field">
+            <label for="newPasswordRepeat">Neues Passwort wiederholen<span class="req" aria-hidden="true">*</span></label>
+            <input class="control" id="newPasswordRepeat" type="password" autocomplete="new-password" data-match="newPassword" aria-describedby="newPasswordRepeatError" required>
+            <span class="field-error" id="newPasswordRepeatError" hidden>Die Passwörter stimmen nicht überein.</span>
+          </div>
+          <button class="button" type="submit" disabled>Passwort ändern</button>
+        </form>
+      </section>
+
+      <a class="logout-link" href="praxis-login.html" data-logout>Abmelden</a>
+    </div>
+  </main>
+
+  <footer class="site-footer site-footer--full">
+    <div class="container site-footer-grid">
+      <div class="site-footer-brand">
+        <a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="TheraNow" width="163" height="34"></a>
+        <p>Freie Therapietermine finden und direkt online buchen.</p>
+      </div>
+      <nav class="site-footer-col" aria-labelledby="footer-patienten">
+        <h2 id="footer-patienten">Patienten</h2>
+        <ul>
+          <li><a href="../patient/termin-suche.html">Termine finden</a></li>
+          <li><a href="../patient/patient-login.html">Login</a></li>
+        </ul>
+      </nav>
+      <nav class="site-footer-col" aria-labelledby="footer-praxen">
+        <h2 id="footer-praxen">Praxen</h2>
+        <ul>
+          <li><a href="register.html">Praxis registrieren</a></li>
+          <li><a href="praxis-login.html">Praxis-Login</a></li>
+        </ul>
+      </nav>
+      <nav class="site-footer-col" aria-labelledby="footer-rechtliches">
+        <h2 id="footer-rechtliches">Rechtliches</h2>
+        <ul>
+          <li><a href="../rechtliches/impressum.html">Impressum</a></li>
+          <li><a href="../rechtliches/datenschutz.html">Datenschutz</a></li>
+          <li><a href="../rechtliches/agb.html">AGB</a></li>
+          <li><a href="../rechtliches/agb-praxen.html">AGB für Praxen</a></li>
+          <li><a href="../rechtliches/stornierung.html">Stornierung</a></li>
+          <li><a href="../rechtliches/barrierefreiheit.html">Barrierefreiheit</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container site-footer-bottom">
+      © <span id="year">2026</span> TheraNow
+    </div>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+
+  <script type="module">
+    import { supabase, requireRole, getAccount, renderAuthUi, showAlert, practiceStatusNotice } from '../assets/auth.js';
+    import { bindForm, setupAccess, unwrap, ProfileError } from '../assets/profil.js';
+    import { el } from '../assets/format.js';
+
+    const account = await requireRole('practice');
+    const field = id => document.getElementById(id);
+    const value = id => field(id).value.trim();
+    const COLUMNS = 'id, name, contact_person, address, phone, email, website, status, status_reason, verified_at';
+
+    setupAccess(account, 'praxis/profil.html');
+
+    const { data: membership, error: loadError } = await supabase
+      .from('practice_members').select(`practice_id, practices(${COLUMNS})`).eq('user_id', account.user.id).limit(1).maybeSingle();
+    let practice = membership?.practices;
+
+    if (practice) {
+      fill();
+      field('name').addEventListener('input', warnRecheck);
+      field('address').addEventListener('input', warnRecheck);
+      bindForm(field('dataForm'), savePractice);
+      try {
+        await loadServices();
+        bindForm(field('servicesForm'), saveServices);
+      } catch {
+        showAlert(field('servicesForm').querySelector('.form-alert'), 'Deine Leistungen konnten nicht geladen werden. Bitte lade die Seite neu.');
+      }
+    } else {
+      showAlert(field('pageAlert'), loadError
+        ? 'Deine Praxisdaten konnten nicht geladen werden. Bitte lade die Seite neu.'
+        : 'Zu diesem Konto ist noch keine Praxis gespeichert. Bitte melde dich ab und erneut an, dann versuchen wir es noch einmal.');
+    }
+
+    // --- Praxisdaten ---
+
+    function fill() {
+      field('name').value = practice.name || '';
+      field('contact').value = practice.contact_person || '';
+      field('address').value = practice.address || '';
+      field('phone').value = practice.phone || '';
+      field('email').value = practice.email || '';
+      field('website').value = practice.website || '';
+      const notice = practiceStatusNotice(practice);
+      showAlert(field('statusNotice'), notice?.message, notice?.kind);
+      field('recheckHint').hidden = practice.status !== 'verified';
+      warnRecheck();
+    }
+
+    // Warnung schon vor dem Speichern. Die Regel selbst setzt die Datenbank durch (practices_recheck_on_change).
+    function warnRecheck() {
+      const norm = text => (text || '').trim().replace(/\s+/g, ' ');
+      const changed = norm(field('name').value) !== norm(practice.name) || norm(field('address').value) !== norm(practice.address);
+      field('recheckWarning').hidden = !(practice.status === 'verified' && changed);
+    }
+
+    async function savePractice() {
+      const data = {
+        name: value('name'), contact_person: value('contact'), address: value('address'),
+        phone: value('phone'), email: value('email').toLowerCase(), website: value('website') || null
+      };
+      if (data.name.length < 2 || !data.contact_person || !data.address || !data.phone) throw new ProfileError('Bitte fülle alle Pflichtfelder aus.');
+
+      // Die Datenbank leitet den Standort für die Umkreissuche aus der PLZ ab. Ohne gültige PLZ bliebe der alte Standort stehen.
+      if (data.address !== practice.address) {
+        const plz = data.address.match(/(?<![0-9A-Za-z])[0-9]{5}(?![0-9A-Za-z])/)?.[0];
+        const known = plz && unwrap(await supabase.from('postal_codes').select('postal_code').eq('postal_code', plz).limit(1)).length;
+        if (!known) {
+          field('address').focus();
+          throw new ProfileError('Bitte gib die Adresse mit einer gültigen Postleitzahl an, z. B. Musterstraße 12, 10115 Berlin.');
+        }
+      }
+
+      const saved = unwrap(await supabase.from('practices').update(data).eq('id', practice.id).select(COLUMNS).single());
+
+      // Ansprechpartner und Telefon stehen wie bei der Registrierung auch am Konto (Name und Initialen oben rechts).
+      if (data.contact_person !== practice.contact_person || data.phone !== practice.phone) {
+        const parts = data.contact_person.split(/\s+/);
+        const last = parts.length > 1 ? parts.pop() : '';
+        unwrap(await supabase.from('profiles')
+          .update({ first_name: parts.join(' ').slice(0, 100), last_name: last.slice(0, 100), phone: data.phone })
+          .eq('id', account.user.id).select('id').single());
+        await renderAuthUi(await getAccount({ fresh: true }));
+      }
+      const recheck = practice.status === 'verified' && saved.status === 'pending';
+      practice = saved;
+      fill();
+      return recheck
+        ? 'Deine Praxisdaten sind gespeichert. Wir prüfen die Änderung; bis zur Freigabe sind deine freien Termine nicht sichtbar.'
+        : 'Deine Praxisdaten sind gespeichert.';
+    }
+
+    // --- Leistungen ---
+    // Abgewählte Leistungen werden nur deaktiviert: Löschen würde auch ihre Termine löschen.
+
+    async function loadServices() {
+      const [treatments, services] = await Promise.all([
+        supabase.from('treatments').select('slug, name').order('sort_order').then(unwrap),
+        supabase.from('services').select('id, treatment_slug, name, active').eq('practice_id', practice.id).order('name').then(unwrap)
+      ]);
+      const box = (attrs, name, checked) => el('label', { class: 'choice' }, el('input', { type: 'checkbox', checked, ...attrs }), el('span', {}, name));
+      field('serviceGrid').replaceChildren(
+        ...treatments.map(t => box({ 'data-slug': t.slug, 'data-name': t.name }, t.name, services.some(s => s.treatment_slug === t.slug && s.active))),
+        ...services.filter(s => !s.treatment_slug).map(s => box({ 'data-id': s.id, 'data-name': s.name }, s.name, s.active))
+      );
+      return services;
+    }
+
+    async function saveServices() {
+      const boxes = [...field('serviceGrid').querySelectorAll('input')];
+      const extra = value('newService');
+      if (extra.length === 1) throw new ProfileError('Der Name der weiteren Leistung ist zu kurz.');
+      // Schon vorhandene Leistung nicht doppelt anlegen, sondern auswählen.
+      const same = extra && boxes.find(b => b.dataset.name.toLowerCase() === extra.toLowerCase());
+      if (same) same.checked = true;
+      if (!extra && !boxes.some(b => b.checked)) throw new ProfileError('Bitte wähle mindestens eine Leistung aus.');
+
+      const services = unwrap(await supabase.from('services').select('id, treatment_slug, active').eq('practice_id', practice.id));
+      const on = [], off = [], add = [];
+      for (const b of boxes) {
+        const own = services.filter(s => b.dataset.slug ? s.treatment_slug === b.dataset.slug : s.id === b.dataset.id);
+        if (b.checked && !own.length) add.push({ practice_id: practice.id, treatment_slug: b.dataset.slug || null, name: b.dataset.name });
+        else if (b.checked && !own.some(s => s.active)) on.push(own[0].id);
+        else if (!b.checked) off.push(...own.filter(s => s.active).map(s => s.id));
+      }
+      if (extra && !same) add.push({ practice_id: practice.id, treatment_slug: null, name: extra });
+
+      if (add.length) unwrap(await supabase.from('services').insert(add));
+      field('newService').value = '';
+      if (on.length) unwrap(await supabase.from('services').update({ active: true }).in('id', on));
+      if (off.length) unwrap(await supabase.from('services').update({ active: false }).in('id', off));
+      await loadServices();
+      return 'Deine Leistungen sind gespeichert.';
+    }
+  </script>
+</body>
+</html>

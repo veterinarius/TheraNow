@@ -99,15 +99,16 @@ function card(p) {
 
   const meta = [`Registriert am ${shortDate(p.created_at)}`];
   if (p.status === 'verified' && p.verified_at) meta.push(`freigeschaltet am ${shortDate(p.verified_at)}`);
+  else if (p.status === 'pending' && p.verified_at) meta.push(`Name oder Adresse geändert am ${shortDate(p.status_changed_at)}`);
   else if (p.status !== 'pending' && p.status_changed_at) meta.push(`${s.pill.toLowerCase()} am ${shortDate(p.status_changed_at)}`);
 
   const node = el('article', { class: 'card', 'aria-labelledby': `name-${p.id}` },
     el('div', { class: 'card-head' },
       el('div', {}, el('h2', { id: `name-${p.id}` }, p.name), el('p', { class: 'meta' }, meta.join(' · '))),
-      el('span', { class: `pill ${p.status}` }, s.pill)),
+      el('span', { class: `pill ${p.status}` }, p.status === 'pending' && p.verified_at ? 'Erneute Prüfung' : s.pill)),
     facts,
     p.status_reason && p.status !== 'verified'
-      ? el('p', { class: 'reason' }, el('strong', {}, 'Begründung: '), p.status_reason)
+      ? el('p', { class: 'reason' }, el('strong', {}, p.status === 'pending' ? 'Geändert. ' : 'Begründung: '), p.status_reason)
       : null,
   );
 

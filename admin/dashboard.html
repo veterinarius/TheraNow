@@ -34,7 +34,6 @@
     .nav-links a{font-size:14px;font-weight:700;color:#47615b}
     .nav-links a:hover{color:var(--primary-dark)}
     .nav-links a.active{color:var(--primary-dark)}
-    .avatar{width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--primary-dark);display:grid;place-items:center;font-weight:800;font-size:13px}
 
     main{padding:40px 0 88px}
 
@@ -163,7 +162,7 @@
       list.replaceChildren(...pending.slice(0, 5).map(p => el('article', { class: 'task-item' },
         el('div', { class: 'task-info' },
           el('h3', {}, p.name),
-          el('p', {}, `Registriert am ${shortDate(p.created_at)}`, city(p.address) ? [el('span', { class: 'sep' }, '·'), city(p.address)] : null)),
+          el('p', {}, p.verified_at ? `Erneute Prüfung seit ${shortDate(p.status_changed_at)}` : `Registriert am ${shortDate(p.created_at)}`, city(p.address) ? [el('span', { class: 'sep' }, '·'), city(p.address)] : null)),
         el('span', { class: 'status pending' }, el('span', { class: 'led' }), 'Wartend'),
         el('div', { class: 'task-action' }, el('a', { class: 'btn-approve', href: 'verifizierung.html' }, 'Prüfen')))));
       if (pending.length > 5) {
@@ -179,7 +178,7 @@
       <nav class="nav-links" aria-label="Hauptnavigation">
         <a href="dashboard.html" class="active" aria-current="page">Admin-Dashboard</a>
         <a href="admin-login.html" data-logout>Abmelden</a>
-        <span class="avatar" aria-hidden="true">AD</span>
+        <a class="avatar" href="profil.html"></a>
       </nav>
     </div>
   </header>

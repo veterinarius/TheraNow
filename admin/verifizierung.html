@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
   <title>Verifizierung – TheraNow Admin</title>
-  <meta name="description" content="Neu registrierte Praxen prüfen und freischalten.">
+  <meta name="description" content="Neue Praxen und Praxen mit geändertem Namen oder geänderter Adresse prüfen und freischalten.">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="stylesheet" href="../assets/tokens.css">
@@ -32,7 +32,6 @@
     .nav-links{display:flex;align-items:center;gap:22px}
     .nav-links a{font-size:14px;font-weight:700;color:var(--text-secondary)}
     .nav-links a:hover{color:var(--primary-dark)}
-    .avatar{width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--primary-dark);display:grid;place-items:center;font-weight:800;font-size:13px}
 
     main{padding:40px 0 88px}
     .back{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--text-secondary);margin-bottom:18px}
@@ -97,6 +96,7 @@
     @media (prefers-reduced-motion:reduce){.toast{transition:none}}
 
     @media(max-width:650px){
+      .nav-links a[href="dashboard.html"]{display:none}
       .container{width:min(100% - 24px,1080px)}
       main{padding:28px 0 64px}
       .nav-links{gap:14px}
@@ -118,7 +118,7 @@
       <nav class="nav-links" aria-label="Hauptnavigation">
         <a href="dashboard.html">Admin-Dashboard</a>
         <a href="admin-login.html" data-logout>Abmelden</a>
-        <span class="avatar" aria-hidden="true">AD</span>
+        <a class="avatar" href="profil.html"></a>
       </nav>
     </div>
   </header>
@@ -128,7 +128,7 @@
       <a class="back" href="dashboard.html">← Admin-Dashboard</a>
       <div class="page-head">
         <h1>Verifizierung</h1>
-        <p>Neu registrierte Praxen prüfen und freischalten. Erst freigeschaltete Praxen erscheinen in der Terminsuche.</p>
+        <p>Neue Praxen und Praxen mit geändertem Namen oder geänderter Adresse prüfen und freischalten. Erst freigeschaltete Praxen erscheinen in der Terminsuche.</p>
       </div>
 
       <div class="form-alert" id="pageAlert" role="alert" hidden></div>

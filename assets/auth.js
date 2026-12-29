@@ -9,7 +9,7 @@
    Im HTML:
    - <a data-auth-link>: „Anmelden“ (mit Rücksprung zur aktuellen Seite) oder, wenn angemeldet, „Meine Termine“.
    - <a data-logout href="…">: meldet ab und geht danach zu href.
-   - .avatar: zeigt die Initialen des Kontos. */
+   - .avatar: zeigt die Initialen des Kontos; als <a href="profil.html"> führt es zum Profil. */
 import { supabase } from './supabase.js';
 
 export { supabase };
@@ -144,6 +144,10 @@ export async function renderAuthUi(account) {
     document.querySelectorAll('.avatar').forEach(el => {
       el.textContent = initials(account);
       el.title = displayName(account);
+      if (el.matches('a')) {
+        el.title = `Profil: ${displayName(account)}`;
+        el.setAttribute('aria-label', `Profil von ${displayName(account)} ansehen und ändern`);
+      }
     });
   }
 
@@ -246,6 +250,15 @@ export function practiceStatusNotice(practice, context) {
   const contact = ' Bei Fragen erreichst du uns über die Kontaktdaten im Impressum.';
   switch (practice.status) {
     case 'pending':
+      // Schon einmal freigeschaltet: Name oder Adresse wurden geändert (Trigger practices_recheck_on_change).
+      if (practice.verified_at) {
+        return {
+          kind: 'info',
+          message: context === 'einstellen'
+            ? 'Du hast Name oder Adresse deiner Praxis geändert, deshalb prüfen wir sie erneut. Du kannst schon Termine einstellen; Patient:innen sehen sie, sobald wir die Änderung freigegeben haben.'
+            : 'Du hast Name oder Adresse deiner Praxis geändert, deshalb prüfen wir sie erneut. Bis zur Freigabe sind deine freien Termine für Patient:innen nicht sichtbar. Bereits gebuchte Termine bleiben bestehen.',
+        };
+      }
       return {
         kind: 'info',
         message: context === 'einstellen'
