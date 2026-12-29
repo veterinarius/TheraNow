@@ -2,6 +2,7 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8">
+  <script src="assets/lokal.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
   <title>TheraNow Testübersicht</title>
@@ -131,10 +132,10 @@
     await showAccount();
   });
 
-  const demo = await fetch('/__demo-konten').then(r => (r.ok ? r.json() : {})).catch(() => ({}));
+  const demo = await fetch('/__demo-konten').then(r => (r.ok ? r.json() : null)).catch(() => null);
   const buttons = [...document.querySelectorAll('[data-demo]')];
   for (const button of buttons) {
-    const login = demo[button.dataset.demo];
+    const login = demo?.[button.dataset.demo];
     if (!login) continue;
     button.disabled = false;
     button.addEventListener('click', async () => {
@@ -150,7 +151,9 @@
     });
   }
   if (buttons.some(b => b.disabled)) {
-    showAlert(alertEl, 'In .env.demo fehlen Zugangsdaten. Die ausgegrauten Knöpfe funktionieren erst, wenn sie eingetragen sind.', 'info');
+    showAlert(alertEl, demo
+      ? 'In .env.demo fehlen Zugangsdaten. Die ausgegrauten Knöpfe funktionieren erst, wenn sie eingetragen sind.'
+      : 'Anmelden per Klick geht nur über start-server.command. Hier bitte auf den Login-Seiten mit den Daten aus .env.demo anmelden.', 'info');
   }
 
   await showAccount();

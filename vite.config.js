@@ -1,6 +1,7 @@
 import { defineConfig, loadEnv } from 'vite';
 import { globSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { writeLocalLoader } from './scripts/lokal.js';
 
 // Mehrseitige Website: jede HTML-Datei wird automatisch zum Einstiegspunkt.
 // Ausnahme: dev.html (Testübersicht) gibt es nur im Entwicklungsserver.
@@ -18,6 +19,25 @@ const copyClassicScripts = {
     for (const fileName of classicScripts) {
       this.emitFile({ type: 'asset', fileName, source: readFileSync(resolve(fileName)) });
     }
+  },
+};
+
+// assets/lokal.js lässt die Seiten auch über Live Server und per Doppelklick laufen (siehe scripts/lokal.js).
+// Hier wird die Datei aktuell gehalten; in den von Vite ausgelieferten Seiten wird sie nicht gebraucht.
+const localLoader = {
+  name: 'local-loader',
+  buildStart() {
+    writeLocalLoader();
+  },
+  configureServer(server) {
+    const update = (file) => {
+      if (/[\\/]assets[\\/][^\\/]+\.js$/.test(file) && !file.endsWith('lokal.js')) writeLocalLoader();
+    };
+    server.watcher.on('add', update).on('change', update).on('unlink', update);
+  },
+  transformIndexHtml: {
+    order: 'pre',
+    handler: (html) => html.replace(/[ \t]*<script src="[./]*assets\/lokal\.js"><\/script>\r?\n?/, ''),
   },
 };
 
@@ -47,7 +67,7 @@ const demoAccounts = {
 };
 
 export default defineConfig({
-  plugins: [copyClassicScripts, demoAccounts],
+  plugins: [localLoader, copyClassicScripts, demoAccounts],
   // Fester Port: Supabase erlaubt Rücksprünge aus E-Mails nur auf localhost:5173.
   server: { port: 5173, strictPort: true },
   // Relative Pfade, damit der Build auch in einem Unterordner funktioniert.

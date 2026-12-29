@@ -2,6 +2,7 @@
 <html lang="de" data-guard>
 <head>
   <meta charset="UTF-8">
+  <script src="../assets/lokal.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
   <title>Verifizierung – TheraNow Admin</title>
@@ -110,7 +111,7 @@
     import { requireRole } from '../assets/auth.js';
     await requireRole('admin');
   </script>
-  <script type="module" src="../assets/admin-verifizierung.js"></script>
+  <script type="module">import '../assets/admin-verifizierung.js';</script>
 </head>
 <body>
   <header>
