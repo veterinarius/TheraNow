@@ -56,28 +56,6 @@
       justify-content: space-between;
     }
 
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 23px;
-      letter-spacing: -.7px;
-    }
-
-    .logo-mark {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: var(--primary);
-      color: white;
-      display: grid;
-      place-items: center;
-      font-weight: 900;
-      font-size: 20px;
-      box-shadow: 0 8px 20px color-mix(in srgb, var(--primary) 25%, transparent);
-    }
-
     .back {
       font-size: 14px;
       font-weight: 700;
@@ -284,7 +262,7 @@
 <body>
   <header>
     <div class="container nav">
-      <a class="logo" href="../index.html"><span class="logo-mark">T</span>TheraNow</a>
+      <a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="TheraNow" width="163" height="34"></a>
       <div class="nav-actions">
         <a class="back" href="../index.html">← Zur Startseite</a>
         <a class="auth-link" data-auth-link href="patient-login.html">Anmelden</a>
@@ -365,7 +343,7 @@
   <footer class="site-footer site-footer--full">
     <div class="container site-footer-grid">
       <div class="site-footer-brand">
-        <a class="logo" href="../index.html"><span class="logo-mark">T</span>TheraNow</a>
+        <a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="TheraNow" width="163" height="34"></a>
         <p>Freie Therapietermine finden und direkt online buchen.</p>
       </div>
       <nav class="site-footer-col" aria-labelledby="footer-patienten">

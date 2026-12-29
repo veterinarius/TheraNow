@@ -1,7 +1,27 @@
 /* TheraNow – gemeinsame Bausteine für alle Seiten.
    1. Footer: volle Variante (öffentliche Seiten) und kompakte Variante (Admin)
    2. Rechtsseiten (rechtliches/*.html)
-   3. Header im Buchungsablauf */
+   3. Header im Buchungsablauf
+
+   Logo: assets/logo.svg, Kopie von logo/final/theranow-logo-farbig.svg */
+
+.logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.logo img {
+  display: block;
+  width: auto;
+  height: 34px;
+}
+
+@media (max-width: 480px) {
+  .logo img {
+    height: 30px;
+  }
+}
 
 
 /* 1. Footer ---------------------------------------------------------------
@@ -81,7 +101,6 @@ body:has(> .site-footer) > main {
 
 .site-footer-brand .logo {
   display: inline-flex;
-  color: var(--text);
 }
 
 .site-footer-brand p {

@@ -50,7 +50,7 @@ Auffällig: Im Code kommen auch Gewichte 750–900 von General Sans vor, geladen
 - 29.12.2026: Noch keine Belege (Bewertungen, Zahlen, Stimmen). Die erfundene Bewertung „4,9“ auf der Startseite kommt weg.
 - 29.12.2026: Start mit Physiotherapie, offen für ganz Deutschland.
 - 29.12.2026: Ansprache „Sie“ statt „du“.
-- 29.12.2026: Neues Logo H1 „Schwung endet im Punkt“ gewählt (Runde 1: neun Konzepte, Runde 2: fünf Varianten von H). Einbau in Seitenkopf, Favicon und App-Symbol in Phase 5.
+- 29.12.2026: Neues Logo H1 „Schwung endet im Punkt“ gewählt (Runde 1: neun Konzepte, Runde 2: fünf Varianten von H). Am 29.12.2026 vorgezogen eingebaut: Kopf- und Fußzeile (`assets/logo.svg`), Favicon, App-Symbol.
 - Früher festgelegt: nur Nicht-Google-Schriften, selbst gehostet.
 
 ## Offene Fragen an die Person
