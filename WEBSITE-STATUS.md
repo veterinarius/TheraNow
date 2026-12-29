@@ -7,7 +7,7 @@ Status: ✅ erledigt · 🔄 läuft · ⬜ offen
 | Phase | Name | Status | Datum |
 |---|---|---|---|
 | 0 | Einrichten | ✅ | 29.12.2026 |
-| 1 | Fundament | 🔄 | 29.12.2026 |
+| 1 | Fundament | ✅ | 29.12.2026 |
 | 2 | Recherche | ⬜ | |
 | 3 | Texte | ⬜ | |
 | 4 | Design-Richtung | ⬜ | |
