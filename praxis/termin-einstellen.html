@@ -215,7 +215,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script type="module">
-    import { supabase, requireRole, showAlert, setBusy } from '../assets/auth.js';
+    import { supabase, requireRole, showAlert, setBusy, practiceStatusNotice } from '../assets/auth.js';
     import { el, berlinToday, price } from '../assets/format.js';
 
     const account = await requireRole('practice');
@@ -239,15 +239,15 @@
 
     // Eigene Praxis und Leistungen
     const { data: membership } = await supabase
-      .from('practice_members').select('practice_id, practices(name, status)').eq('user_id', account.user.id).limit(1).maybeSingle();
+      .from('practice_members').select('practice_id, practices(name, status, status_reason)').eq('user_id', account.user.id).limit(1).maybeSingle();
     const practice = membership?.practices;
     const practiceId = membership?.practice_id;
     if (!practiceId) {
       showAlert(formAlert, 'Zu deinem Konto ist keine Praxis hinterlegt. Bitte wende dich an den Support.');
       form.hidden = true;
-    } else if (practice.status !== 'verified') {
-      showAlert(document.getElementById('statusNotice'),
-        'Deine Praxis wird noch geprüft. Du kannst schon Termine einstellen; Patient:innen sehen sie, sobald wir deine Praxis freigeschaltet haben.', 'info');
+    } else {
+      const statusNotice = practiceStatusNotice(practice, 'einstellen');
+      if (statusNotice) showAlert(document.getElementById('statusNotice'), statusNotice.message, statusNotice.kind);
     }
 
     const { data: services } = await supabase

@@ -42,29 +42,77 @@
     h1{font-size:clamp(28px,4vw,38px);line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
     .page-head p{color:var(--muted);font-size:15px;margin-top:8px;max-width:60ch}
 
-    .placeholder{display:flex;align-items:flex-start;gap:18px;background:var(--surface);border:1px dashed var(--border-strong);border-radius:16px;padding:28px}
-    .ph-icon{width:48px;height:48px;border-radius:12px;background:var(--accent);color:var(--primary-dark);display:grid;place-items:center;flex-shrink:0}
-    .ph-icon svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-    .ph-text h2{font-family:var(--font-body);font-size:17px;letter-spacing:-.2px;margin-bottom:6px}
-    .ph-text p{font-size:14px;color:var(--muted);max-width:60ch}
-    .ph-actions{margin-top:18px}
-    .btn{display:inline-flex;align-items:center;border-radius:10px;padding:10px 18px;min-height:40px;font-size:14px;font-weight:700;background:var(--primary);color:#fff;transition:background .2s var(--ease)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid transparent;border-radius:10px;padding:9px 16px;min-height:40px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;background:var(--primary);color:#fff;transition:background .2s var(--ease),border-color .2s var(--ease)}
     .btn:hover{background:var(--primary-dark)}
+    .btn:disabled{opacity:.6;cursor:progress}
+    .btn-ghost{background:var(--surface);color:var(--text);border-color:var(--border-strong)}
+    .btn-ghost:hover{background:var(--bg);border-color:var(--text)}
+    .btn-danger{background:var(--surface);color:var(--danger);border-color:color-mix(in srgb,var(--danger) 40%,transparent)}
+    .btn-danger:hover{background:var(--danger-bg)}
+    .btn-danger.solid{background:var(--danger);color:#fff;border-color:var(--danger)}
+    .btn-danger.solid:hover{background:#8c271f}
+
+    .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+    .tab{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+    .tab:hover{border-color:var(--border-strong)}
+    .tab[aria-pressed="true"]{background:var(--text);border-color:var(--text);color:#fff}
+    .tab .count{font-variant-numeric:tabular-nums;font-size:12px;font-weight:800;border-radius:999px;padding:1px 8px;background:var(--bg);color:var(--muted)}
+    .tab[aria-pressed="true"] .count{background:rgba(255,255,255,.18);color:#fff}
+    .tab.has-pending .count{background:var(--warn-bg);color:var(--warn)}
+
+    .list{display:grid;gap:16px}
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px}
+    .card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:18px}
+    .card-head h2{font-family:var(--font-body);font-size:19px;letter-spacing:-.3px;line-height:1.25}
+    .card-head .meta{font-size:13px;color:var(--muted);margin-top:4px}
+    .pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;border-radius:999px;padding:5px 11px;flex-shrink:0;white-space:nowrap}
+    .pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+    .pill.pending{background:var(--warn-bg);color:var(--warn)}
+    .pill.verified{background:var(--accent);color:var(--primary-dark)}
+    .pill.rejected,.pill.suspended{background:var(--danger-bg);color:var(--danger)}
+
+    .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px}
+    .facts div{min-width:0}
+    .facts dt{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+    .facts dd{font-size:15px;overflow-wrap:anywhere}
+    .facts dd a{color:var(--primary-dark);text-decoration:underline;text-underline-offset:2px}
+    .facts .wide{grid-column:1/-1}
+    .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+    .chip{font-size:13px;background:var(--bg);border:1px solid var(--border);border-radius:999px;padding:3px 10px}
+    .muted{color:var(--muted)}
+    .warn-line{display:block;margin-top:6px;font-size:13px;color:var(--warn);background:var(--warn-bg);border-radius:8px;padding:6px 10px}
+    .reason{margin-top:18px;font-size:14px;background:var(--danger-bg);border-radius:10px;padding:10px 14px}
+    .reason strong{color:var(--danger)}
+
+    .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;padding-top:18px;border-top:1px solid var(--border)}
+    .confirm{margin-top:20px;padding-top:18px;border-top:1px solid var(--border);display:grid;gap:10px}
+    .confirm label{font-size:14px;font-weight:700}
+    .confirm .hint{font-size:13px;color:var(--muted);font-weight:500}
+    .confirm textarea{font:inherit;font-size:15px;border:1px solid var(--border-strong);border-radius:10px;padding:10px 12px;min-height:84px;resize:vertical;background:var(--surface);color:var(--text)}
+    .confirm textarea:focus-visible{outline:2px solid var(--primary);outline-offset:1px}
+    .confirm .row{display:flex;flex-wrap:wrap;gap:10px}
+
+    .empty{background:var(--surface);border:1px dashed var(--border-strong);border-radius:16px;padding:28px;color:var(--muted);font-size:15px}
+    .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--text);color:#fff;font-size:14px;font-weight:600;padding:12px 18px;border-radius:12px;box-shadow:var(--shadow);transition:opacity .25s var(--ease),transform .25s var(--ease);z-index:50}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    @media (prefers-reduced-motion:reduce){.toast{transition:none}}
 
     @media(max-width:650px){
       .container{width:min(100% - 24px,1080px)}
       main{padding:28px 0 64px}
       .nav-links{gap:14px}
-      .placeholder{flex-direction:column;padding:22px}
+      .card{padding:18px}
+      .card-head{flex-direction:column;gap:10px}
+      .facts{grid-template-columns:1fr}
     }
   </style>
   <script type="module">
     import { requireRole } from '../assets/auth.js';
     await requireRole('admin');
   </script>
+  <script type="module" src="../assets/admin-verifizierung.js"></script>
 </head>
 <body>
-  <!-- Platzhalterseite: Dieser Bereich ist noch nicht gebaut. -->
   <header>
     <div class="container nav">
       <a class="logo" href="../index.html"><span class="logo-mark">T</span>TheraNow</a>
@@ -81,17 +129,12 @@
       <a class="back" href="dashboard.html">← Admin-Dashboard</a>
       <div class="page-head">
         <h1>Verifizierung</h1>
-        <p>Neu registrierte Praxen prüfen und freischalten.</p>
+        <p>Neu registrierte Praxen prüfen und freischalten. Erst freigeschaltete Praxen erscheinen in der Terminsuche.</p>
       </div>
 
-      <section class="placeholder" aria-labelledby="phTitle">
-        <span class="ph-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
-        <div class="ph-text">
-          <h2 id="phTitle">Dieser Bereich ist in Vorbereitung</h2>
-          <p>Die Seite „Verifizierung“ ist noch nicht gebaut. Bis dahin findest du die wichtigsten Zahlen und offenen Aufgaben im Admin-Dashboard.</p>
-          <div class="ph-actions"><a class="btn" href="dashboard.html">Zum Admin-Dashboard</a></div>
-        </div>
-      </section>
+      <div class="form-alert" id="pageAlert" role="alert" hidden></div>
+      <div class="tabs" id="tabs" aria-label="Nach Status filtern"></div>
+      <div class="list" id="list" aria-live="polite"><p class="empty">Praxen werden geladen …</p></div>
     </div>
   </main>
 
@@ -104,5 +147,7 @@
       </nav>
     </div>
   </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

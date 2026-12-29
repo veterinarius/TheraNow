@@ -194,7 +194,7 @@
 
   <div class="form-alert form-alert--info" id="statusNotice" role="status" hidden></div>
   <script type="module">
-    import { supabase, requireRole, showAlert } from '../assets/auth.js';
+    import { supabase, requireRole, showAlert, practiceStatusNotice } from '../assets/auth.js';
     import { el, time, dayLabel, plural, berlinToday } from '../assets/format.js';
 
     const account = await requireRole('practice');
@@ -208,7 +208,7 @@
     }
 
     const { data: membership } = await supabase
-      .from('practice_members').select('practice_id, practices(name, status)').eq('user_id', account.user.id).limit(1).maybeSingle();
+      .from('practice_members').select('practice_id, practices(name, status, status_reason)').eq('user_id', account.user.id).limit(1).maybeSingle();
     const practice = membership?.practices;
     const practiceId = membership?.practice_id;
     const today = new Date().toLocaleDateString('de-DE', { timeZone: 'Europe/Berlin', weekday: 'long', day: '2-digit', month: 'long' });
@@ -217,9 +217,8 @@
     // Hinweis zur Freischaltung über der Seite
     const notice = document.getElementById('statusNotice');
     document.querySelector('main .page-head').after(notice);
-    if (practice && practice.status !== 'verified') {
-      showAlert(notice, 'Deine Praxis wird noch geprüft. Freie Termine sind erst nach der Freischaltung für Patient:innen sichtbar.', 'info');
-    }
+    const statusNotice = practiceStatusNotice(practice);
+    if (statusNotice) showAlert(notice, statusNotice.message, statusNotice.kind);
     if (new URLSearchParams(location.search).has('registriert')) showToast('Willkommen! Deine Praxis ist angelegt.');
 
     const startToday = new Date(`${berlinToday(0)}T00:00`).toISOString();

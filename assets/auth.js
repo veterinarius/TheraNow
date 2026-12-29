@@ -234,6 +234,33 @@ export function showAlert(el, message, kind = 'error') {
   el.classList.toggle('form-alert--info', kind === 'info');
 }
 
+/**
+ * Hinweis zum Freischaltungsstatus einer Praxis für die Praxis-Seiten.
+ * Liefert { message, kind } oder null, wenn die Praxis freigeschaltet ist.
+ * context 'einstellen': Formular zum Einstellen freier Termine.
+ */
+export function practiceStatusNotice(practice, context) {
+  if (!practice || practice.status === 'verified') return null;
+  const text = practice.status_reason?.trim();
+  const reason = text ? ` Begründung: ${text}${/[.!?]$/.test(text) ? '' : '.'}` : '';
+  const contact = ' Bei Fragen erreichst du uns über die Kontaktdaten im Impressum.';
+  switch (practice.status) {
+    case 'pending':
+      return {
+        kind: 'info',
+        message: context === 'einstellen'
+          ? 'Deine Praxis wird noch geprüft. Du kannst schon Termine einstellen; Patient:innen sehen sie, sobald wir deine Praxis freigeschaltet haben.'
+          : 'Deine Praxis wird noch geprüft. Freie Termine sind erst nach der Freischaltung für Patient:innen sichtbar.',
+      };
+    case 'rejected':
+      return { kind: 'error', message: `Deine Praxis wurde nicht freigeschaltet. Deine Termine sind für Patient:innen nicht sichtbar.${reason}${contact}` };
+    case 'suspended':
+      return { kind: 'error', message: `Deine Praxis ist derzeit gesperrt. Deine freien Termine sind für Patient:innen nicht sichtbar; bereits gebuchte Termine bleiben bestehen.${reason}${contact}` };
+    default:
+      return null;
+  }
+}
+
 /** Sperrt einen Button während einer Anfrage. */
 export function setBusy(button, busy, busyText) {
   if (!button) return;

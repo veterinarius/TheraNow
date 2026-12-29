@@ -19,6 +19,9 @@ export const dayMonth = (iso) => fmtDayMonth.format(new Date(iso));
 export const weekdayDate = (iso) => fmtWeekdayDate.format(new Date(iso));
 /** "Dienstag, 30.12.2026" */
 export const fullDate = (iso) => fmtFullDate.format(new Date(iso));
+/** "28.12.2026" */
+const fmtShortDate = fmt({ day: '2-digit', month: '2-digit', year: 'numeric' });
+export const shortDate = (iso) => fmtShortDate.format(new Date(iso));
 
 /** Kalendertag in Berlin als "2026-12-30". */
 export const dayKey = (iso) => fmtIsoDay.format(new Date(iso));

@@ -22,8 +22,9 @@ Die grafische Sitemap liegt in [`sitemap-theranow.svg`](./sitemap-theranow.svg).
 | Praxis | Praxis-Termine | `praxis/praxis-termine.html` | ✓ `availability`, `appointments`, `cancel_appointment` |
 | Praxis | Freien Termin einstellen | `praxis/termin-einstellen.html` | ✓ `services`, `availability` |
 | Admin | Admin-Login | `admin/admin-login.html` | ✓ Supabase Auth, nur Rolle `admin` |
-| Admin | Admin-Dashboard | `admin/dashboard.html` | alle Tabellen, Admin-Rolle |
-| Admin | Praxen, Verifizierung, Patienten, Termine, Buchungen, Stornierungen, Support | `admin/*.html` | Platzhalter, noch nicht gebaut |
+| Admin | Admin-Dashboard | `admin/dashboard.html` | ✓ wartende Praxen über `admin_practices('pending')`; übrige Kacheln und Support noch Beispielzahlen |
+| Admin | Verifizierung | `admin/verifizierung.html` | ✓ `admin_practices()`, `set_practice_status(id, status, grund)` |
+| Admin | Praxen, Patienten, Termine, Buchungen, Stornierungen, Support | `admin/*.html` | Platzhalter, noch nicht gebaut |
 | Konto | Neues Passwort (Link aus der E-Mail) | `passwort-neu.html` | ✓ Supabase Auth |
 | Rechtlich | Impressum | `rechtliches/impressum.html` | Angaben ausfüllen |
 | Rechtlich | Datenschutzerklärung | `rechtliches/datenschutz.html` | Anbieter (Hosting, E-Mail) und Fristen eintragen |
@@ -99,7 +100,7 @@ Schema: `supabase/migrations/20261228132521_grundschema.sql`, Demo-Daten: `supab
 | Meine Termine / Termin ansehen | `appointments` | `cancel_appointment(id, grund)` |
 | Praxis registrieren | `practices`, `practice_members`, `services` | `register_practice(...)` |
 | Praxis-Termine / Termin einstellen | `availability`, `appointments` | direkt per Insert/Update (RLS) |
-| Admin: Verifizierung | `practices` | `set_practice_status(id, status)` |
+| Admin: Verifizierung | `practices`, `practice_members`, `profiles`, `services`, `availability`, `appointments` (nur Zählungen) | `admin_practices(status)`, `set_practice_status(id, status, grund)`; Grund bei Ablehnung/Sperre ist für die Praxis sichtbar |
 
 **Rollen:** `patient`, `practice`, `admin`. Die Rolle kommt beim Registrieren aus `user_metadata.role` (nur `patient` oder `practice`). Admins werden ausschließlich in der Datenbank gesetzt.
 

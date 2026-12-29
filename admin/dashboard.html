@@ -93,7 +93,7 @@
     .status.open .led{background:#b03b31}
 
     .task-action{display:flex;align-items:center;gap:8px;flex-shrink:0}
-    .task-action button{border-radius:10px;padding:9px 16px;min-height:38px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .2s var(--ease),border-color .2s,color .2s;border:1px solid transparent}
+    .task-action button,.task-action a{display:inline-flex;align-items:center;border-radius:10px;padding:9px 16px;min-height:38px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .2s var(--ease),border-color .2s,color .2s;border:1px solid transparent}
     .btn-approve{background:var(--primary);color:#fff}
     .btn-approve:hover{background:var(--primary-dark)}
     .btn-reject{background:transparent;color:var(--danger);border-color:var(--border) !important}
@@ -141,6 +141,36 @@
   <script type="module">
     import { requireRole } from '../assets/auth.js';
     await requireRole('admin');
+  </script>
+  <script type="module">
+    import { supabase, requireRole } from '../assets/auth.js';
+    import { el, shortDate, plural } from '../assets/format.js';
+    await requireRole('admin');
+
+    // Ausstehende Verifizierungen: echte Daten, Prüfung auf der Verifizierungsseite.
+    const list = document.getElementById('verifyList');
+    const { data, error } = await supabase.rpc('admin_practices', { p_status: 'pending' });
+    const pending = data || [];
+    const badge = document.getElementById('verifyBadge');
+    badge.textContent = `${pending.length} wartend`;
+    badge.hidden = pending.length === 0;
+    document.getElementById('verifyCount').textContent = error ? '' : plural(pending.length, 'Praxis', 'Praxen');
+    if (error) {
+      list.replaceChildren(el('div', { class: 'empty-state' }, 'Die Verifizierungen konnten nicht geladen werden.'));
+    } else if (!pending.length) {
+      list.replaceChildren(el('div', { class: 'empty-state' }, 'Keine offenen Verifizierungen.'));
+    } else {
+      const city = (address) => (address.match(/\b\d{5}\s+([^,]+)/) || [])[1] || '';
+      list.replaceChildren(...pending.slice(0, 5).map(p => el('article', { class: 'task-item' },
+        el('div', { class: 'task-info' },
+          el('h3', {}, p.name),
+          el('p', {}, `Registriert am ${shortDate(p.created_at)}`, city(p.address) ? [el('span', { class: 'sep' }, '·'), city(p.address)] : null)),
+        el('span', { class: 'status pending' }, el('span', { class: 'led' }), 'Wartend'),
+        el('div', { class: 'task-action' }, el('a', { class: 'btn-approve', href: 'verifizierung.html' }, 'Prüfen')))));
+      if (pending.length > 5) {
+        list.append(el('div', { class: 'list-foot' }, el('span', { class: 'num' }, `5 von ${pending.length} angezeigt`), el('a', { href: 'verifizierung.html' }, 'Alle ansehen →')));
+      }
+    }
   </script>
 </head>
 <body>
@@ -233,7 +263,7 @@
           <a class="module" href="verifizierung.html">
             <span class="module-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
             <span class="module-text"><h3>Verifizierung</h3><p>Neu registrierte Praxen prüfen und freischalten.</p></span>
-            <span class="module-meta"><span class="module-badge warn num" id="verifyBadge">3 wartend</span><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>
+            <span class="module-meta"><span class="module-badge warn num" id="verifyBadge" hidden></span><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>
           </a>
 
           <a class="module" href="support.html">
@@ -247,42 +277,10 @@
       <section class="group">
         <div class="group-head">
           <h2>Ausstehende Verifizierungen</h2>
-          <span class="group-count num" id="verifyCount">3 Praxen</span>
+          <span class="group-count num" id="verifyCount"></span>
         </div>
         <div class="task-list" id="verifyList">
-          <article class="task-item" data-id="ver-1">
-            <div class="task-info">
-              <h3>Physiotherapie am Stadtpark</h3>
-              <p>Registriert am 23.08.<span class="sep">·</span>Berlin</p>
-            </div>
-            <span class="status pending"><span class="led"></span>Wartend</span>
-            <div class="task-action">
-              <button class="btn-reject" onclick="rejectVerification(this)">Ablehnen</button>
-              <button class="btn-approve" onclick="approveVerification(this)">Freischalten</button>
-            </div>
-          </article>
-          <article class="task-item" data-id="ver-2">
-            <div class="task-info">
-              <h3>Praxis Bewegungsraum</h3>
-              <p>Registriert am 22.08.<span class="sep">·</span>Hamburg</p>
-            </div>
-            <span class="status pending"><span class="led"></span>Wartend</span>
-            <div class="task-action">
-              <button class="btn-reject" onclick="rejectVerification(this)">Ablehnen</button>
-              <button class="btn-approve" onclick="approveVerification(this)">Freischalten</button>
-            </div>
-          </article>
-          <article class="task-item" data-id="ver-3">
-            <div class="task-info">
-              <h3>Physio Vital</h3>
-              <p>Registriert am 21.08.<span class="sep">·</span>Köln</p>
-            </div>
-            <span class="status pending"><span class="led"></span>Wartend</span>
-            <div class="task-action">
-              <button class="btn-reject" onclick="rejectVerification(this)">Ablehnen</button>
-              <button class="btn-approve" onclick="approveVerification(this)">Freischalten</button>
-            </div>
-          </article>
+          <div class="empty-state">Wird geladen …</div>
         </div>
       </section>
 
@@ -346,45 +344,6 @@
   <script>
     const todayLabel = document.getElementById('todayLabel');
     todayLabel.textContent = new Date().toLocaleDateString('de-DE', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' });
-
-    function updateVerifyCount(){
-      const remaining = document.querySelectorAll('#verifyList .task-item').length;
-      document.getElementById('verifyCount').textContent = `${remaining} ${remaining === 1 ? 'Praxis' : 'Praxen'}`;
-      const badge = document.getElementById('verifyBadge');
-      badge.textContent = `${remaining} wartend`;
-      badge.hidden = remaining === 0;
-      if (remaining === 0) {
-        document.getElementById('verifyList').innerHTML = '<div class="empty-state">Keine offenen Verifizierungen.</div>';
-      }
-    }
-
-    function approveVerification(btn){
-      const item = btn.closest('.task-item');
-      const name = item.querySelector('h3').textContent;
-      item.remove();
-      updateVerifyCount();
-      showToast(`„${name}“ wurde freigeschaltet`);
-    }
-
-    // Ablehnen ist destruktiv: zweiter Klick bestätigt, ohne modalen Dialog.
-    function rejectVerification(btn){
-      const item = btn.closest('.task-item');
-      const name = item.querySelector('h3').textContent;
-      if (!btn.classList.contains('confirming')) {
-        btn.classList.add('confirming');
-        btn.textContent = 'Wirklich ablehnen?';
-        clearTimeout(btn.resetTimer);
-        btn.resetTimer = setTimeout(() => {
-          btn.classList.remove('confirming');
-          btn.textContent = 'Ablehnen';
-        }, 4000);
-        return;
-      }
-      clearTimeout(btn.resetTimer);
-      item.remove();
-      updateVerifyCount();
-      showToast(`„${name}“ wurde abgelehnt`);
-    }
 
     function showToast(message){
       const toast = document.getElementById('toast');

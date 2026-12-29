@@ -169,7 +169,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script type="module">
-    import { supabase, requireRole, showAlert } from '../assets/auth.js';
+    import { supabase, requireRole, showAlert, practiceStatusNotice } from '../assets/auth.js';
     import { el, time, dayKey, dayLabel, price, plural, berlinToday } from '../assets/format.js';
 
     const account = await requireRole('practice');
@@ -183,12 +183,11 @@
     }
 
     const { data: membership } = await supabase
-      .from('practice_members').select('practice_id, practices(name, status)').eq('user_id', account.user.id).limit(1).maybeSingle();
+      .from('practice_members').select('practice_id, practices(name, status, status_reason)').eq('user_id', account.user.id).limit(1).maybeSingle();
     const practiceId = membership?.practice_id;
     const verified = membership?.practices?.status === 'verified';
-    if (practiceId && !verified) {
-      showAlert(document.getElementById('statusNotice'), 'Deine Praxis wird noch geprüft. Freie Termine sind erst nach der Freischaltung für Patient:innen sichtbar.', 'info');
-    }
+    const statusNotice = practiceId ? practiceStatusNotice(membership.practices) : null;
+    if (statusNotice) showAlert(document.getElementById('statusNotice'), statusNotice.message, statusNotice.kind);
 
     async function load() {
       const groupsEl = document.getElementById('groups');
