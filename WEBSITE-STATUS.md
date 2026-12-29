@@ -36,7 +36,7 @@ Gemessen am 29.12.2026 mit `marke_auslesen.py` auf Startseite und Terminsuche (l
 | Text | `#17302C` (Überschriften, dunkle Flächen), `#47615B` und `#5C6F6A` (Fließtext, gedämpft) |
 | Überschriften | Zodiak 700 (Fontshare, selbst gehostet); Zwischenüberschriften General Sans 600–700 |
 | Fließtext | General Sans 400 (Fontshare, selbst gehostet) |
-| Merkmale | ruhiges Grün auf fast weißem Grün-Grau, kräftige Serifen-Headline. Logo wird neu entworfen (bisher weißes „T“ im grünen Quadrat). Keine Google Fonts |
+| Merkmale | ruhiges Grün auf fast weißem Grün-Grau, kräftige Serifen-Headline. Logo: Konzept H1 „Schwung endet im Punkt“ (T, dessen Querbalken nach rechts in einen Punkt läuft), Familie in `logo/final/`. Keine Google Fonts |
 
 Auffällig: Im Code kommen auch Gewichte 750–900 von General Sans vor, geladen sind nur 400–700. Der Browser fälscht sie dann fett nach. In Phase 5 bereinigen.
 
@@ -49,7 +49,8 @@ Auffällig: Im Code kommen auch Gewichte 750–900 von General Sans vor, geladen
 - 29.12.2026: Patient:innen kommen vor allem über ihre Praxis oder Ärzt:in, nicht über Google. Startseite führt ohne Umweg zur Suche.
 - 29.12.2026: Noch keine Belege (Bewertungen, Zahlen, Stimmen). Die erfundene Bewertung „4,9“ auf der Startseite kommt weg.
 - 29.12.2026: Start mit Physiotherapie, offen für ganz Deutschland.
-- 29.12.2026: Ansprache „Sie“ statt „du“. Logo wird neu entworfen.
+- 29.12.2026: Ansprache „Sie“ statt „du“.
+- 29.12.2026: Neues Logo H1 „Schwung endet im Punkt“ gewählt (Runde 1: neun Konzepte, Runde 2: fünf Varianten von H). Einbau in Seitenkopf, Favicon und App-Symbol in Phase 5.
 - Früher festgelegt: nur Nicht-Google-Schriften, selbst gehostet.
 
 ## Offene Fragen an die Person
