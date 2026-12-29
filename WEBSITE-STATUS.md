@@ -7,7 +7,7 @@ Status: ✅ erledigt · 🔄 läuft · ⬜ offen
 | Phase | Name | Status | Datum |
 |---|---|---|---|
 | 0 | Einrichten | ✅ | 29.12.2026 |
-| 1 | Fundament | ⬜ | |
+| 1 | Fundament | 🔄 | 29.12.2026 |
 | 2 | Recherche | ⬜ | |
 | 3 | Texte | ⬜ | |
 | 4 | Design-Richtung | ⬜ | |
@@ -26,17 +26,19 @@ Status: ✅ erledigt · 🔄 läuft · ⬜ offen
 
 ## Marke
 
-Werte aus dem Code, in Phase 1 nachzumessen.
+Gemessen am 29.12.2026 mit `marke_auslesen.py` auf Startseite und Terminsuche (lokal). Rohdaten: `recherche/marke/`.
 
 | Rolle | Wert |
 |---|---|
-| Hauptfarbe | `#0c7f6d` (`--primary` in `assets/tokens.css`) |
-| Akzent | `#dff5ef` (`--accent`) |
-| helle Fläche | |
-| Text | |
-| Überschriften | Zodiak 700 (Fontshare, selbst gehostet) |
-| Fließtext | General Sans 400–700 (Fontshare, selbst gehostet) |
-| Merkmale | Logo-Zeichen: weißes „T“ in grünem, abgerundetem Quadrat; keine Google Fonts |
+| Hauptfarbe | `#0C7F6D` (alle Buttons und Linkflächen), dunkler Ton `#08705F` für Text-Links |
+| Akzent | `#DFF5EF` (helle Grün-Fläche), Rand `#C3E6DC` |
+| helle Fläche | `#F5F8F7` bzw. `#F7FAF8` (Seitenhintergrund), Karten `#FFFFFF` |
+| Text | `#17302C` (Überschriften, dunkle Flächen), `#47615B` und `#5C6F6A` (Fließtext, gedämpft) |
+| Überschriften | Zodiak 700 (Fontshare, selbst gehostet); Zwischenüberschriften General Sans 600–700 |
+| Fließtext | General Sans 400 (Fontshare, selbst gehostet) |
+| Merkmale | ruhiges Grün auf fast weißem Grün-Grau, kräftige Serifen-Headline. Logo wird neu entworfen (bisher weißes „T“ im grünen Quadrat). Keine Google Fonts |
+
+Auffällig: Im Code kommen auch Gewichte 750–900 von General Sans vor, geladen sind nur 400–700. Der Browser fälscht sie dann fett nach. In Phase 5 bereinigen.
 
 ## Entscheidungen
 
@@ -44,11 +46,16 @@ Werte aus dem Code, in Phase 1 nachzumessen.
 - 29.12.2026: Hauptziel der Startseite ist die Terminbuchung durch Patient:innen.
 - 29.12.2026: Hosting bei einem EU-Webspace.
 - 29.12.2026: Recherche ohne DataForSEO.
+- 29.12.2026: Patient:innen kommen vor allem über ihre Praxis oder Ärzt:in, nicht über Google. Startseite führt ohne Umweg zur Suche.
+- 29.12.2026: Noch keine Belege (Bewertungen, Zahlen, Stimmen). Die erfundene Bewertung „4,9“ auf der Startseite kommt weg.
+- 29.12.2026: Start mit Physiotherapie, offen für ganz Deutschland.
+- 29.12.2026: Ansprache „Sie“ statt „du“. Logo wird neu entworfen.
 - Früher festgelegt: nur Nicht-Google-Schriften, selbst gehostet.
 
 ## Offene Fragen an die Person
 
--
+- Preismodell für Praxen (AGB für Praxen enthält noch einen Platzhalter).
+- WCAG 2.1 AA als Ziel bestätigen.
 
 ## Update-Ablauf nach dem Livegang
 

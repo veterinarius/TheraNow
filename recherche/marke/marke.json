@@ -1,0 +1,91 @@
+{
+  "hintergrund": [
+    [
+      "#F5F8F7",
+      1289970.6015625
+    ],
+    [
+      "#FFFFFF",
+      692499.609375
+    ],
+    [
+      "#0C7F6D",
+      14642.8125
+    ],
+    [
+      "#DFF5EF",
+      4572.2890625
+    ],
+    [
+      "#DCE8E5",
+      2794.6875
+    ]
+  ],
+  "text": [
+    [
+      "#5C6F6A",
+      212
+    ],
+    [
+      "#47615B",
+      140
+    ],
+    [
+      "#17302C",
+      108
+    ],
+    [
+      "#08705F",
+      37
+    ],
+    [
+      "#FFFFFF",
+      16
+    ]
+  ],
+  "buttons": [
+    [
+      "#FFFFFF",
+      1
+    ],
+    [
+      "#0C7F6D",
+      1
+    ]
+  ],
+  "schriften": [
+    [
+      "Text | General Sans | 400",
+      312
+    ],
+    [
+      "Text | General Sans | 800",
+      68
+    ],
+    [
+      "Text | General Sans | 700",
+      40
+    ],
+    [
+      "Überschrift | Zodiak | 700",
+      37
+    ],
+    [
+      "Überschrift | General Sans | 600",
+      26
+    ],
+    [
+      "Text | General Sans | 850",
+      14
+    ],
+    [
+      "Text | General Sans | 600",
+      14
+    ],
+    [
+      "Text | General Sans | 900",
+      2
+    ]
+  ],
+  "titel": "Termine suchen – TheraNow"
+}
