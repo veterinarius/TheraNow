@@ -25,13 +25,22 @@ cp .env.example .env   # Werte aus dem Supabase-Dashboard eintragen
 
 Die Supabase-CLI läuft bewusst lokal aus `node_modules`, nicht global.
 
+## Lokal testen
+
+`start-server.command` doppelklicken oder im Terminal `open start-server.command`. Das startet den Entwicklungsserver und öffnet die Testübersicht `dev.html` mit Demo-Anmeldung, Testablauf und Links zu allen Seiten.
+
+- Die VS-Code-Erweiterung „Live Server“ und das Öffnen der HTML-Dateien per Doppelklick reichen nicht: Supabase-Paket und `.env` löst erst Vite auf. Vite lädt bei Änderungen ebenfalls automatisch neu.
+- Damit neue Testkonten sofort nutzbar sind, muss im Supabase-Dashboard unter Authentication → Sign In / Providers → Email die Option „Confirm email“ aus sein. Währenddessen kein `supabase config push`, das schaltet sie wieder ein.
+- Testdaten landen in der gehosteten Datenbank.
+- `dev.html` und die Demo-Zugangsdaten sind nicht Teil des Builds.
+
 ## Aufbau
 
 | Pfad | Inhalt |
 |---|---|
 | `index.html`, `patient/`, `praxis/`, `admin/`, `rechtliches/` | Seiten. Jede HTML-Datei wird automatisch Einstiegspunkt (siehe `vite.config.js`). |
 | `assets/` | Gemeinsame Styles (`tokens.css`, `site.css`), Schriften, `supabase.js` (Client). Wird von Vite gebündelt. |
-| `public/assets/` | Klassische Skripte, die unverändert ausgeliefert werden (Passwort-Button und Feldvergleich). |
+| `assets/password-toggle.js` | Klassisches Skript (Passwort-Button und Feldvergleich), lädt auch ohne Vite. Der Build kopiert es unverändert mit (siehe `vite.config.js`). |
 | `assets/auth.js` | Anmeldung, Rollen, Seitenschutz, deutsche Fehlermeldungen. |
 | `supabase/` | CLI-Konfiguration (`config.jsonc`, gleicht die Auth-Einstellungen des Projekts ab) und Migrationen (`supabase/migrations/`). |
 | `SITEMAP.md` | Seitenübersicht, Datenfluss, offene Punkte. |

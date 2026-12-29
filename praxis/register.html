@@ -179,7 +179,7 @@
           </div>
         </div>
 
-        <button class="button" type="submit">Praxis registrieren</button>
+        <button class="button" type="submit" disabled>Praxis registrieren</button>
         <p class="switch-hint">Bereits registriert? <a href="../praxis/praxis-login.html">Jetzt anmelden</a></p>
       </form>
     </div>
@@ -337,6 +337,10 @@
       // E-Mail-Bestätigung aktiv: weiter zum Login mit Hinweis.
       location.href = `praxis-login.html?${new URLSearchParams({ registriert: '1', email })}`;
     });
+
+    // Erst jetzt freigeben: Ohne Skript würde der Browser das Formular selbst absenden
+    // und das Passwort in die Adresszeile schreiben.
+    form.querySelector('button[type="submit"]').disabled = false;
   </script>
 </body>
 </html>

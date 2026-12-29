@@ -106,7 +106,7 @@
             <input class="control" id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Dein Passwort" required>
           </div>
           <button type="button" class="forgot" id="forgotBtn">Passwort vergessen?</button>
-          <button class="button" type="submit">Anmelden</button>
+          <button class="button" type="submit" disabled>Anmelden</button>
         </form>
 
         <form id="registerForm" role="tabpanel" aria-labelledby="tab-register" hidden>
@@ -150,7 +150,7 @@
           </label>
           <!-- Datenschutz ist eine Information, keine Zustimmung: deshalb Hinweis statt Checkbox. -->
           <p class="privacy-note">Wie wir deine Daten verarbeiten, steht in der <a href="../rechtliches/datenschutz.html#konto" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p>
-          <button class="button" type="submit">Konto erstellen</button>
+          <button class="button" type="submit" disabled>Konto erstellen</button>
         </form>
 
         <p class="switch-hint" data-hint="login">Neu bei TheraNow? <a href="#" data-switch-tab="register">Jetzt registrieren</a></p>
@@ -392,6 +392,11 @@
       showAlert(pageNotice, `Fast geschafft: Wir haben dir eine E-Mail an ${email} geschickt. Klicke auf den Link darin, um dein Konto zu bestätigen.`, 'info');
       pageNotice.scrollIntoView({ block: 'center', behavior: 'smooth' });
     });
+
+    // Erst jetzt freigeben: Ohne Skript würde der Browser das Formular selbst absenden
+    // und das Passwort in die Adresszeile schreiben.
+    loginForm.querySelector('button[type="submit"]').disabled = false;
+    registerForm.querySelector('button[type="submit"]').disabled = false;
   </script>
 </body>
 </html>

@@ -100,7 +100,7 @@
             <input class="control" id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Dein Passwort" required>
           </div>
           <button type="button" class="forgot" id="forgotBtn">Passwort vergessen?</button>
-          <button class="button" type="submit">Anmelden</button>
+          <button class="button" type="submit" disabled>Anmelden</button>
         </form>
 
         <p class="switch-hint" data-hint="login">Neu bei TheraNow? <a href="register.html">Jetzt registrieren</a></p>
@@ -278,6 +278,10 @@
       }
       if (!(await enter(account))) setBusy(button, false);
     });
+
+    // Erst jetzt freigeben: Ohne Skript würde der Browser das Formular selbst absenden
+    // und das Passwort in die Adresszeile schreiben.
+    loginForm.querySelector('button[type="submit"]').disabled = false;
   </script>
 </body>
 </html>

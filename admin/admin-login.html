@@ -81,7 +81,7 @@
             <input class="control" id="loginPassword" name="password" type="password" autocomplete="current-password" required>
           </div>
           <button type="button" class="forgot" id="forgotBtn">Passwort vergessen?</button>
-          <button class="button" type="submit">Anmelden</button>
+          <button class="button" type="submit" disabled>Anmelden</button>
         </form>
       </div>
     </div>
@@ -145,6 +145,10 @@
       }
       location.href = returnTo || 'dashboard.html';
     });
+
+    // Erst jetzt freigeben: Ohne Skript würde der Browser das Formular selbst absenden
+    // und das Passwort in die Adresszeile schreiben.
+    form.querySelector('button[type="submit"]').disabled = false;
   </script>
 </body>
 </html>

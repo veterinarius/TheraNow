@@ -58,6 +58,12 @@ Auffällig: Im Code kommen auch Gewichte 750–900 von General Sans vor, geladen
 - Preismodell für Praxen (AGB für Praxen enthält noch einen Platzhalter).
 - WCAG 2.1 AA als Ziel bestätigen.
 
+## Vor dem Livegang (Phase 7) nicht vergessen
+
+- Supabase: „Confirm email“ einschalten (Authentication → Sign In / Providers → Email). Für lokale Tests darf es vorübergehend aus sein.
+- Supabase: eigenes SMTP einrichten, der eingebaute Dienst stellt nur an Teammitglieder zu.
+- Testkonten, Testpraxen und Demo-Daten entfernen (Befehl für die Demo-Praxen am Ende von `supabase/seed.sql`).
+
 ## Update-Ablauf nach dem Livegang
 
 1. Änderung in der Seite und in `texte.md`

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>TheraNow Testübersicht</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/site.css">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    [hidden]{display:none !important}
+    body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.5;padding:40px 20px 72px}
+    main{max-width:920px;margin:0 auto}
+    h1{font-size:32px;line-height:1.15;margin-bottom:8px}
+    h2{font-size:22px;margin:40px 0 12px}
+    h3{font-size:15px;font-weight:600;margin:22px 0 8px}
+    a{color:var(--primary-dark)}
+    .hint{color:var(--muted);max-width:68ch}
+    .panel{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px;margin-top:24px}
+    .account{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+    .buttons{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+    button{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--primary);background:var(--primary);color:#fff;cursor:pointer}
+    button:hover{background:var(--primary-dark)}
+    button:disabled{background:var(--disabled);border-color:var(--disabled);color:var(--text);cursor:not-allowed}
+    button.quiet{background:transparent;color:var(--primary-dark)}
+    button.quiet:hover{background:var(--accent)}
+    button:focus-visible,a:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+    .steps{padding-left:24px;max-width:72ch}
+    .steps li{padding:5px 0 5px 4px}
+    .notes{padding-left:20px;max-width:72ch;color:var(--text-secondary)}
+    .notes li{padding:3px 0}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:10px}
+    .page{display:block;padding:12px 14px;border-radius:12px;text-decoration:none;background:var(--surface);border:1px solid var(--border);color:var(--text);overflow-wrap:anywhere}
+    .page:hover{border-color:var(--primary)}
+    .page small{display:block;color:var(--muted);font-size:13px}
+    noscript,.file-warn{display:block;background:var(--warn-bg);color:var(--warn);border-radius:12px;padding:14px;margin-top:20px}
+  </style>
+</head>
+<body>
+<main>
+  <h1>TheraNow Testübersicht</h1>
+  <p class="hint">Nur zum lokalen Testen, nicht Teil der veröffentlichten Website. Alles, was du hier anlegst, landet in der echten Supabase-Datenbank.</p>
+  <p class="file-warn" id="serverWarn" hidden>Diese Seite braucht den TheraNow-Server. Bitte <strong>start-server.command</strong> doppelklicken und <strong>http://localhost:5173/dev.html</strong> verwenden.</p>
+
+  <section class="panel" aria-label="Anmeldung">
+    <div class="account">
+      <p id="who" role="status">Anmeldung wird geprüft …</p>
+      <button class="quiet" id="logout" type="button" hidden>Abmelden</button>
+    </div>
+    <div class="buttons">
+      <button type="button" data-demo="patient" disabled>Als Demo-Patient:in</button>
+      <button type="button" data-demo="practice" disabled>Als Demo-Praxis</button>
+      <button type="button" data-demo="admin" disabled>Als Admin</button>
+    </div>
+    <p class="form-alert" id="alert" role="alert" hidden></p>
+    <p class="hint">Pro Browser ist immer nur ein Konto angemeldet. Für zwei Rollen gleichzeitig öffne ein privates Fenster.</p>
+  </section>
+
+  <h2>Testablauf</h2>
+  <ol class="steps">
+    <li><a href="praxis/register.html">Praxis registrieren</a>, z. B. „TEST Praxis 1“, mit vollständiger Adresse samt PLZ. Danach steht im Dashboard, dass die Praxis geprüft wird.</li>
+    <li>Oben „Als Admin“ anmelden, dann unter <a href="admin/verifizierung.html">Verifizierung</a> die Praxis freischalten.</li>
+    <li>Mit dem neuen Konto am <a href="praxis/praxis-login.html">Praxis-Login</a> anmelden und einen <a href="praxis/termin-einstellen.html">freien Termin einstellen</a>, am besten für morgen.</li>
+    <li><a href="patient/patient-login.html?tab=register">Patient:in registrieren</a>, mit einer anderen E-Mail-Adresse als die Praxis.</li>
+    <li><a href="patient/termin-suche.html">Termin suchen</a> mit der PLZ der Praxis und buchen.</li>
+    <li>Unter <a href="patient/meine-termine.html">Meine Termine</a> ansehen und absagen (bis 6 Stunden vor Beginn).</li>
+    <li>Wieder als Praxis anmelden und unter <a href="praxis/praxis-termine.html">Praxis-Termine</a> Buchung oder Absage prüfen.</li>
+  </ol>
+
+  <h3>Gut zu wissen</h3>
+  <ul class="notes">
+    <li>Neue Konten sind nur sofort nutzbar, wenn im Supabase-Dashboard „Confirm email“ ausgeschaltet ist (Authentication → Sign In / Providers → Email).</li>
+    <li>Erfundene E-Mail-Adressen funktionieren, z. B. praxis1@theranow-test.example und patient1@theranow-test.example.</li>
+    <li>Buchungen und Absagen verschicken noch keine E-Mails.</li>
+    <li>Buchen geht auch ohne Konto. Der Termin erscheint dann nicht unter „Meine Termine“.</li>
+  </ul>
+
+  <h2>Alle Seiten</h2>
+  <div id="pages"></div>
+</main>
+
+<script>
+  // Klassisches Skript, damit der Hinweis auch ohne Vite (Doppelklick, Live Server) erscheint.
+  if (location.port !== '5173') document.getElementById('serverWarn').hidden = false;
+
+  const GROUPS = [
+    ['Öffentlich', [['index', 'Startseite'], ['passwort-neu', 'Neues Passwort']]],
+    ['Patient:in', [['patient/patient-login', 'Anmelden / Registrieren'], ['patient/termin-suche', 'Termin suchen'], ['patient/meine-termine', 'Meine Termine']]],
+    ['Praxis', [['praxis/register', 'Registrieren'], ['praxis/praxis-login', 'Login'], ['praxis/dashboard', 'Dashboard'], ['praxis/praxis-termine', 'Termine'], ['praxis/termin-einstellen', 'Termin einstellen']]],
+    ['Admin', [['admin/admin-login', 'Login'], ['admin/dashboard', 'Dashboard (teils Beispielzahlen)'], ['admin/verifizierung', 'Verifizierung']]],
+    ['Admin: Platzhalter, noch nicht gebaut', [['admin/praxen', 'Praxen'], ['admin/patienten', 'Patienten'], ['admin/termine', 'Termine'], ['admin/buchungen', 'Buchungen'], ['admin/stornierungen', 'Stornierungen'], ['admin/support', 'Support']]],
+    ['Rechtliches', [['rechtliches/impressum', 'Impressum'], ['rechtliches/datenschutz', 'Datenschutz'], ['rechtliches/agb', 'AGB'], ['rechtliches/agb-praxen', 'AGB für Praxen'], ['rechtliches/stornierung', 'Stornierung'], ['rechtliches/barrierefreiheit', 'Barrierefreiheit']]]
+  ];
+  const root = document.getElementById('pages');
+  for (const [title, pages] of GROUPS) {
+    const h = document.createElement('h3');
+    h.textContent = title;
+    const grid = document.createElement('div');
+    grid.className = 'grid';
+    for (const [path, label] of pages) {
+      const a = document.createElement('a');
+      a.className = 'page';
+      a.href = path + '.html';
+      const small = document.createElement('small');
+      small.textContent = path + '.html';
+      a.append(label, small);
+      grid.append(a);
+    }
+    root.append(h, grid);
+  }
+</script>
+
+<script type="module">
+  import { supabase, getAccount, displayName, homeUrl, signOut, errorMessage, showAlert, setBusy } from './assets/auth.js';
+
+  const ROLE = { patient: 'Patient:in', practice: 'Praxis', admin: 'Admin' };
+  const who = document.getElementById('who');
+  const logout = document.getElementById('logout');
+  const alertEl = document.getElementById('alert');
+
+  async function showAccount() {
+    const account = await getAccount({ fresh: true });
+    who.textContent = account ? `Angemeldet: ${displayName(account)} (${ROLE[account.profile.role]})` : 'Niemand angemeldet';
+    logout.hidden = !account;
+  }
+
+  logout.addEventListener('click', async () => {
+    await signOut();
+    await showAccount();
+  });
+
+  const demo = await fetch('/__demo-konten').then(r => (r.ok ? r.json() : {})).catch(() => ({}));
+  const buttons = [...document.querySelectorAll('[data-demo]')];
+  for (const button of buttons) {
+    const login = demo[button.dataset.demo];
+    if (!login) continue;
+    button.disabled = false;
+    button.addEventListener('click', async () => {
+      showAlert(alertEl, '');
+      setBusy(button, true, 'Anmelden …');
+      const { error } = await supabase.auth.signInWithPassword(login);
+      if (error) {
+        setBusy(button, false);
+        showAlert(alertEl, errorMessage(error));
+        return;
+      }
+      location.href = homeUrl(button.dataset.demo);
+    });
+  }
+  if (buttons.some(b => b.disabled)) {
+    showAlert(alertEl, 'In .env.demo fehlen Zugangsdaten. Die ausgegrauten Knöpfe funktionieren erst, wenn sie eingetragen sind.', 'info');
+  }
+
+  await showAccount();
+  // Nach „Zurück“ im Browser zeigt die Seite sonst einen alten Stand.
+  addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
+</script>
+</body>
+</html>
