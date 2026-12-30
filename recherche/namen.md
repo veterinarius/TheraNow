@@ -48,3 +48,9 @@ Hinweis: Umlaute im Namen vermeiden (Domain mit ü macht Ärger in E-Mails und b
 Belegt (.de): therastart, theralink, theraslot, theraweg, therafix. Nicht empfohlen trotz freier Domain: TheraExpress (Praxx.me Express), TheraLotse (Therapielotse), TheraJetzt (wörtlich „TheraNow“, gleiche Verwechslung bei KI-Suchen).
 
 Hinweis: Viele „Thera…“-Namen sind im Markt (THEORG/TheraConnect, TheraKey, TheraPlus, Thera-Trainer). Ein Thera-Name braucht ein starkes zweites Wort, damit er nicht untergeht.
+
+### Sanovia (Vorschlag von außen, geprüft 30.12.2026)
+- sanovia.de: belegt, genutzt von Sanovia (Projektentwicklung und Sanierungskonzepte für Immobilieneigentümer). Andere Branche.
+- sanovia.com: registriert seit 2002. sanovia.eu: registriert (GoDaddy). Frei nur sano-via.de, sanovia-physio.de.
+- Websuche: kein Gesundheitsanbieter dieses Namens gefunden.
+- Einschätzung: „sano“ + „via“ = Weg zur Gesundheit. Klingt angenehm, sagt aber nichts über schnelle Termine, verliert das T-Logo, und „Sano-/Sana-/Vita“-Namen sind im Gesundheitsmarkt sehr häufig (z. B. Sana Kliniken). Ähnliche Marken in Klasse 44 sind wahrscheinlich. Ohne eigene Domain nicht empfohlen.
