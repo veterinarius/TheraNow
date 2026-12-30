@@ -154,7 +154,7 @@ img, svg { display: block; }
 .field select { cursor: pointer; padding-right: 22px;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2347615b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right center / 18px;
 }
-.field input::placeholder { color: #7b8d88; font-weight: 500; }
+.field input::placeholder { color: #5c6f6a; font-weight: 500; }
 .field input[type="date"] { font-size: 15px; margin-top: 6px; }
 .field [aria-invalid="true"] { color: var(--danger); }
 .search .btn { align-self: stretch; margin-left: 6px; min-height: 60px; border-radius: 12px; }
