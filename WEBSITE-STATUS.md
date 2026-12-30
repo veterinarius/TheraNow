@@ -9,7 +9,7 @@ Status: ✅ erledigt · 🔄 läuft · ⬜ offen
 | 0 | Einrichten | ✅ | 29.12.2026 |
 | 1 | Fundament | ✅ | 29.12.2026 |
 | 2 | Recherche | ✅ | 30.12.2026 |
-| 3 | Texte | ⬜ | |
+| 3 | Texte | 🔄 | 30.12.2026 |
 | 4 | Design-Richtung | ⬜ | |
 | 5 | Bauen | ⬜ | |
 | 6 | Prüfen und Feinschliff | ⬜ | |
