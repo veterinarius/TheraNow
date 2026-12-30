@@ -8,7 +8,7 @@ Status: ✅ erledigt · 🔄 läuft · ⬜ offen
 |---|---|---|---|
 | 0 | Einrichten | ✅ | 29.12.2026 |
 | 1 | Fundament | ✅ | 29.12.2026 |
-| 2 | Recherche | 🔄 | 30.12.2026 |
+| 2 | Recherche | ✅ | 30.12.2026 |
 | 3 | Texte | ⬜ | |
 | 4 | Design-Richtung | ⬜ | |
 | 5 | Bauen | ⬜ | |
@@ -36,7 +36,7 @@ Gemessen am 29.12.2026 mit `marke_auslesen.py` auf Startseite und Terminsuche (l
 | Text | `#17302C` (Überschriften, dunkle Flächen), `#47615B` und `#5C6F6A` (Fließtext, gedämpft) |
 | Überschriften | Zodiak 700 (Fontshare, selbst gehostet); Zwischenüberschriften General Sans 600–700 |
 | Fließtext | General Sans 400 (Fontshare, selbst gehostet) |
-| Merkmale | ruhiges Grün auf fast weißem Grün-Grau, kräftige Serifen-Headline. Logo: Konzept H1 „Schwung endet im Punkt“ (T, dessen Querbalken nach rechts in einen Punkt läuft), Familie in `logo/final/`. Keine Google Fonts |
+| Merkmale | ruhiges Grün auf fast weißem Grün-Grau, kräftige Serifen-Headline. Logo: Konzept H1 „Schwung endet im Punkt“ (T, dessen Querbalken nach rechts in einen Punkt läuft), Familie in `logo/final/` (Schriftzug TheraNah; alte TheraNow-Dateien in `logo/archiv/`). Keine Google Fonts |
 
 Auffällig: Im Code kommen auch Gewichte 750–900 von General Sans vor, geladen sind nur 400–700. Der Browser fälscht sie dann fett nach. In Phase 5 bereinigen.
 
@@ -51,7 +51,9 @@ Auffällig: Im Code kommen auch Gewichte 750–900 von General Sans vor, geladen
 - 29.12.2026: Start mit Physiotherapie, offen für ganz Deutschland.
 - 29.12.2026: Ansprache „Sie“ statt „du“.
 - 29.12.2026: Neues Logo H1 „Schwung endet im Punkt“ gewählt (Runde 1: neun Konzepte, Runde 2: fünf Varianten von H). Am 29.12.2026 vorgezogen eingebaut: Kopf- und Fußzeile (`assets/logo.svg`), Favicon, App-Symbol.
-- 30.12.2026: Design-Referenzen Ui (shadcn/ui) und ottonova, Notizen in `referenzen/notizen.md`.
+- 30.12.2026: Design-Referenzen Ui (shadcn/ui) und ottonova bestätigt, Notizen in `referenzen/notizen.md`.
+- 30.12.2026: **Neuer Name TheraNah** (statt TheraNow, wegen US-Anbieter theranow.com). Bedeutung: Termin in der Nähe und zeitlich nah. theranah.de, .com, .eu am 30.12.2026 frei. Prüfung aller Kandidaten in `recherche/namen.md`. Logo-Schriftzug neu erzeugt. Umbenennung der Seiten (36 HTML-Dateien, `assets/logo.svg`, Favicon-Titel, Datenbank-Texte, E-Mails) folgt mit Phase 3 und 5.
+- 30.12.2026: Phase 2 abgenommen.
 - 30.12.2026: TheraNow ist für Patient:innen kostenlos.
 - 30.12.2026: Zum Start nur privat Versicherte und Selbstzahler; gesetzlich Versicherte später. Die Startseite darf „gesetzlich & privat“ nicht mehr behaupten.
 - 30.12.2026: Heilpraktiker-Erlaubnis (Physiotherapie) laut Person vorhanden. Behandlung ohne Verordnung darf erwähnt werden, aber nur als Angabe der jeweiligen Praxis, nicht als Zusage für alle Termine.
@@ -59,7 +61,7 @@ Auffällig: Im Code kommen auch Gewichte 750–900 von General Sans vor, geladen
 
 ## Offene Fragen an die Person
 
-- **Name:** Es gibt ein US-Unternehmen „TheraNow“ (theranow.com) für digitale Physiotherapie. Markenlage prüfen (DPMA, EUIPO, WIPO) und entscheiden: Name behalten oder ändern. Gehört `theranow.de` dir?
+- **Name TheraNah:** Markenlage selbst prüfen (DPMA, EUIPO/TMview; Suchbegriffe `theranah`, `thera nah`, `thera*nah*`; Klassen 9, 35, 42, 44). Domains theranah.de (und .com/.eu) selbst sichern, am besten beim späteren EU-Hoster.
 
 - Preismodell für Praxen (AGB für Praxen enthält noch einen Platzhalter).
 - WCAG 2.1 AA als Ziel bestätigen.

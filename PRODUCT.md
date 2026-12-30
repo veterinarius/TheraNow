@@ -8,21 +8,21 @@ web
 
 ## Users
 
-**Patient:innen**, zum Start nur privat Versicherte und Selbstzahler (Entscheidung 30.12.2026; gesetzlich Versicherte später), die schnell einen freien Termin brauchen. Die meisten kommen nicht über Google, sondern weil ihre Praxis oder ihre Ärztin bzw. ihr Arzt TheraNow empfohlen oder verlinkt hat. Sie wissen also schon ungefähr, worum es geht, und wollen ohne Umweg zur Suche und zur Buchung. Oft am Handy, oft zwischendurch.
+**Patient:innen**, zum Start nur privat Versicherte und Selbstzahler (Entscheidung 30.12.2026; gesetzlich Versicherte später), die schnell einen freien Termin brauchen. Die meisten kommen nicht über Google, sondern weil ihre Praxis oder ihre Ärztin bzw. ihr Arzt TheraNah empfohlen oder verlinkt hat. Sie wissen also schon ungefähr, worum es geht, und wollen ohne Umweg zur Suche und zur Buchung. Oft am Handy, oft zwischendurch.
 
-**Praxen** (Physiotherapie), die kurzfristig frei gewordene oder offene Termine füllen wollen, ohne Telefon-Hin-und-Her. Sie registrieren sich selbst, werden von TheraNow geprüft und stellen dann freie Termine ein.
+**Praxen** (Physiotherapie), die kurzfristig frei gewordene oder offene Termine füllen wollen, ohne Telefon-Hin-und-Her. Sie registrieren sich selbst, werden von TheraNah geprüft und stellen dann freie Termine ein.
 
 **Admin** (Betreiber): prüft neue Praxen und schaltet sie frei.
 
 ## Product Purpose
 
-TheraNow bringt freie Physiotherapie-Termine und Menschen zusammen, die sie brauchen. Patient:innen suchen nach Behandlung, Ort, Umkreis, Tag und Tageszeit und buchen direkt online, mit oder ohne Konto. Praxen füllen Lücken im Kalender.
+TheraNah bringt freie Physiotherapie-Termine und Menschen zusammen, die sie brauchen. Patient:innen suchen nach Behandlung, Ort, Umkreis, Tag und Tageszeit und buchen direkt online, mit oder ohne Konto. Praxen füllen Lücken im Kalender.
 
 Erfolg heißt: Wer über eine Empfehlung kommt, hat in wenigen Minuten einen bestätigten Termin. Praxen sehen ihre Lücken gebucht.
 
 ## Positioning
 
-Ein Marktplatz nur für freie, kurzfristige Therapietermine: keine Praxissoftware, kein Bewertungsportal. Es erscheinen nur Praxen, die TheraNow vorher geprüft und freigeschaltet hat.
+Ein Marktplatz nur für freie, kurzfristige Therapietermine: keine Praxissoftware, kein Bewertungsportal. Es erscheinen nur Praxen, die TheraNah vorher geprüft und freigeschaltet hat.
 
 ## Operating Context
 
@@ -42,7 +42,7 @@ Ein Marktplatz nur für freie, kurzfristige Therapietermine: keine Praxissoftwar
 
 ## Brand Commitments
 
-- Name: TheraNow.
+- Name: TheraNah (seit 30.12.2026, vorher TheraNow). Bedeutung: freier Termin in der Nähe, zeitlich nah.
 - Ansprache: **Sie** (Entscheidung 29.12.2026; die bestehenden Texte nutzen noch „du“ und werden umgestellt).
 - Nur Schriften, die nicht von Google stammen, selbst gehostet (bisher Zodiak und General Sans von Fontshare).
 - Logo: Das bisherige „T“ im grünen Quadrat wird ersetzt (Entscheidung 29.12.2026).
