@@ -4,9 +4,10 @@
   <meta charset="UTF-8">
   <script src="../assets/lokal.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Anmelden – TheraNow</title>
-  <meta name="description" content="Melde dich bei TheraNow an oder erstelle ein kostenloses Konto, um kurzfristig freie Physiotherapie-Termine zu buchen.">
+  <title>Anmelden – TheraNah</title>
+  <meta name="description" content="Praxis-Login für TheraNah: freie Termine einstellen und Buchungen sehen.">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="stylesheet" href="../assets/tokens.css">
   <link rel="stylesheet" href="../assets/site.css">
@@ -30,26 +31,26 @@
     .auth-card{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:30px;box-shadow:var(--shadow)}
 
     .tabs{display:flex;background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:4px;gap:4px;margin-bottom:26px}
-    .tab{flex:1;text-align:center;padding:11px;border-radius:11px;font-weight:800;font-size:14px;color:var(--muted);cursor:pointer;border:0;background:transparent;transition:.2s}
+    .tab{flex:1;text-align:center;padding:11px;border-radius:11px;font-weight:700;font-size:14px;color:var(--muted);cursor:pointer;border:0;background:transparent;transition:.2s}
     .tab.active{background:var(--surface);color:var(--text);box-shadow:0 4px 14px rgba(23,48,44,.08)}
 
     form{display:flex;flex-direction:column;gap:18px}
     [hidden]{display:none !important}
     .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
     .field{display:flex;flex-direction:column;gap:9px}
-    .field label{font-size:14px;font-weight:800}
+    .field label{font-size:14px;font-weight:700}
     .control{height:52px;width:100%;border:1px solid var(--border);border-radius:13px;background:#fff;color:var(--text);padding:0 15px;outline:0}
     .control:focus{border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in srgb, var(--primary) 12%, transparent)}
     .forgot{align-self:flex-end;background:none;border:0;padding:4px 0;cursor:pointer;font-size:13px;font-weight:700;color:var(--primary-dark);margin-top:-8px}
     .forgot:hover{text-decoration:underline}
 
-    .button{border:0;border-radius:14px;background:var(--primary);color:#fff;height:52px;width:100%;font-weight:850;cursor:pointer;box-shadow:0 12px 26px color-mix(in srgb, var(--primary) 22%, transparent);transition:.2s}
+    .button{border:0;border-radius:14px;background:var(--primary);color:#fff;height:52px;width:100%;font-weight:700;cursor:pointer;box-shadow:0 12px 26px color-mix(in srgb, var(--primary) 22%, transparent);transition:.2s}
     .button:hover{background:var(--primary-dark);transform:translateY(-1px)}
 
 
 
     .switch-hint{text-align:center;font-size:14px;color:var(--muted);margin-top:24px}
-    .switch-hint a{color:var(--primary-dark);font-weight:800}
+    .switch-hint a{color:var(--primary-dark);font-weight:700}
     .switch-hint a:hover{text-decoration:underline}
 
     .toast{position:fixed;right:20px;bottom:20px;background:var(--text);color:#fff;padding:14px 17px;border-radius:13px;box-shadow:var(--shadow);opacity:0;transform:translateY(15px);pointer-events:none;transition:.25s;z-index:50;font-size:13px}
@@ -69,7 +70,7 @@
 <body>
   <header>
     <div class="container nav">
-      <a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="TheraNow" width="163" height="34"></a>
+      <a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="TheraNah" width="159" height="34"></a>
       <a class="back" href="../index.html">← Zur Startseite</a>
     </div>
   </header>
@@ -78,7 +79,7 @@
     <div class="container">
       <div class="intro">
         <h1 id="authHeading">Willkommen zurück.</h1>
-        <p id="authSubheading">Melde dich an, um deine Termine zu verwalten.</p>
+        <p id="authSubheading">Melden Sie sich an, um die Termine Ihrer Praxis zu verwalten.</p>
       </div>
 
       <div class="auth-card">
@@ -92,17 +93,17 @@
           <p class="form-alert" id="loginAlert" role="alert" hidden></p>
           <div class="field">
             <label for="loginEmail">E-Mail</label>
-            <input class="control" id="loginEmail" name="email" type="email" autocomplete="email" placeholder="du@beispiel.de" required>
+            <input class="control" id="loginEmail" name="email" type="email" autocomplete="email" placeholder="praxis@beispiel.de" required>
           </div>
           <div class="field">
             <label for="loginPassword">Passwort</label>
-            <input class="control" id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Dein Passwort" required>
+            <input class="control" id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Ihr Passwort" required>
           </div>
           <button type="button" class="forgot" id="forgotBtn">Passwort vergessen?</button>
           <button class="button" type="submit" disabled>Anmelden</button>
         </form>
 
-        <p class="switch-hint" data-hint="login">Neu bei TheraNow? <a href="register.html">Jetzt registrieren</a></p>
+        <p class="switch-hint" data-hint="login">Neu bei TheraNah? <a href="register.html">Jetzt registrieren</a></p>
       </div>
     </div>
   </main>
@@ -110,19 +111,20 @@
   <footer class="site-footer site-footer--full">
     <div class="container site-footer-grid">
       <div class="site-footer-brand">
-        <a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="TheraNow" width="163" height="34"></a>
-        <p>Freie Therapietermine finden und direkt online buchen.</p>
+        <a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="TheraNah" width="159" height="34"></a>
+        <p>Freie Physiotherapie-Termine in Ihrer Nähe.</p>
       </div>
       <nav class="site-footer-col" aria-labelledby="footer-patienten">
-        <h2 id="footer-patienten">Patienten</h2>
+        <h2 id="footer-patienten">Patient:innen</h2>
         <ul>
-          <li><a href="../patient/termin-suche.html">Termine finden</a></li>
-          <li><a href="../patient/patient-login.html">Login</a></li>
+          <li><a href="../patient/termin-suche.html">Freie Termine finden</a></li>
+          <li><a href="../patient/patient-login.html">Anmelden</a></li>
         </ul>
       </nav>
       <nav class="site-footer-col" aria-labelledby="footer-praxen">
         <h2 id="footer-praxen">Praxen</h2>
         <ul>
+          <li><a href="../praxen.html">Für Praxen</a></li>
           <li><a href="register.html">Praxis registrieren</a></li>
           <li><a href="praxis-login.html" aria-current="page">Praxis-Login</a></li>
         </ul>
@@ -140,7 +142,7 @@
       </nav>
     </div>
     <div class="container site-footer-bottom">
-      © <span id="year">2026</span> TheraNow
+      © <span id="year">2026</span> TheraNah
     </div>
   </footer>
 
@@ -156,7 +158,7 @@
     const hints = document.querySelectorAll('.switch-hint');
 
     const copy = {
-      login: { title: 'Willkommen zurück.', sub: 'Melde dich an, um die Termine deiner Praxis zu verwalten.', doc: 'Praxis-Login – TheraNow' }
+      login: { title: 'Willkommen zurück.', sub: 'Melden Sie sich an, um die Termine Ihrer Praxis zu verwalten.', doc: 'Praxis-Login – TheraNah' }
     };
 
     function setTab(tab){
@@ -212,20 +214,20 @@
 
     if (urlParams.get('email')) document.getElementById('loginEmail').value = urlParams.get('email');
     if (urlParams.has('registriert')) {
-      showAlert(pageNotice, 'Fast geschafft: Wir haben dir eine E-Mail geschickt. Bestätige darin deine Adresse und melde dich dann hier an. Nach unserer Prüfung schalten wir deine Praxis frei.', 'info');
+      showAlert(pageNotice, 'Fast geschafft: Wir haben Ihnen eine E-Mail geschickt. Bestätigen Sie darin Ihre Adresse und melden Sie sich dann hier an. Nach unserer Prüfung schalten wir Ihre Praxis frei.', 'info');
     } else if (urlParams.get('rolle') === 'falsch') {
-      showAlert(pageNotice, 'Für diesen Bereich brauchst du ein Praxis-Konto.', 'info');
+      showAlert(pageNotice, 'Für diesen Bereich brauchen Sie ein Praxis-Konto.', 'info');
     }
 
     // Nach der Anmeldung: Praxis ggf. aus den Registrierungsdaten anlegen, dann zum Dashboard.
     async function enter(account) {
       const outcome = await completePracticeRegistration(account);
       if (outcome.error) {
-        showAlert(loginAlert, 'Deine Praxisdaten konnten nicht gespeichert werden. Bitte versuche es erneut oder wende dich an den Support.');
+        showAlert(loginAlert, 'Ihre Praxisdaten konnten nicht gespeichert werden. Bitte versuchen Sie es erneut oder wenden Sie sich an den Support.');
         return false;
       }
       if (outcome.missing) {
-        showAlert(loginAlert, 'Zu diesem Konto ist keine Praxis hinterlegt. Bitte wende dich an den Support.');
+        showAlert(loginAlert, 'Zu diesem Konto ist keine Praxis hinterlegt. Bitte wenden Sie sich an den Support.');
         return false;
       }
       const target = outcome.created ? 'dashboard.html?registriert=1' : (returnTo || 'dashboard.html');
@@ -236,7 +238,7 @@
     // Schon angemeldet, z. B. nach Klick auf den Bestätigungslink: direkt weiter.
     const existing = await getAccount();
     if (existing?.profile.role === 'practice') {
-      if (urlParams.has('bestaetigt')) showAlert(pageNotice, 'Deine E-Mail-Adresse ist bestätigt. Einen Moment …', 'info');
+      if (urlParams.has('bestaetigt')) showAlert(pageNotice, 'Ihre E-Mail-Adresse ist bestätigt. Einen Moment …', 'info');
       await enter(existing);
     }
 
@@ -244,14 +246,14 @@
       const emailField = document.getElementById('loginEmail');
       if (!emailField.value || !emailField.checkValidity()) {
         emailField.focus();
-        showToast('Gib zuerst deine E-Mail-Adresse ein');
+        showToast('Geben Sie zuerst Ihre E-Mail-Adresse ein.');
         return;
       }
       setBusy(e.currentTarget, true);
       const { error } = await supabase.auth.resetPasswordForEmail(emailField.value.trim(), { redirectTo: pageUrl('passwort-neu.html') });
       setBusy(e.currentTarget, false);
       if (error) { showAlert(loginAlert, errorMessage(error)); return; }
-      showAlert(loginAlert, `Wenn es ein Konto für ${emailField.value.trim()} gibt, haben wir dir einen Link zum Zurücksetzen geschickt.`, 'info');
+      showAlert(loginAlert, `Wenn es ein Konto für ${emailField.value.trim()} gibt, haben wir Ihnen einen Link zum Zurücksetzen geschickt.`, 'info');
     });
 
     loginForm.addEventListener('submit', async e => {
@@ -271,7 +273,7 @@
         await signOut();
         setBusy(button, false);
         showAlert(loginAlert, role === 'patient'
-          ? 'Das ist ein Patient:innen-Konto. Bitte melde dich über den Patient:innen-Login an.'
+          ? 'Das ist ein Patient:innen-Konto. Bitte melden Sie sich über den Patient:innen-Login an.'
           : 'Mit diesem Konto ist hier keine Anmeldung möglich.');
         return;
       }

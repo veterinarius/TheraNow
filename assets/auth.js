@@ -1,4 +1,4 @@
-/* TheraNow: Anmeldung, Rollen und Seitenschutz über Supabase Auth.
+/* TheraNah: Anmeldung, Rollen und Seitenschutz über Supabase Auth.
 
    Einbinden in Seiten mit <script type="module">:
      import { requireRole, renderAuthUi } from '../assets/auth.js';
@@ -207,10 +207,10 @@ export function isExistingAccountSignup(data) {
 
 const MESSAGES = {
   invalid_credentials: 'E-Mail-Adresse oder Passwort ist falsch.',
-  email_not_confirmed: 'Bitte bestätige zuerst deine E-Mail-Adresse. Den Link dafür haben wir dir per E-Mail geschickt.',
-  user_already_exists: 'Für diese E-Mail-Adresse gibt es bereits ein Konto. Melde dich an oder setze dein Passwort zurück.',
-  email_exists: 'Für diese E-Mail-Adresse gibt es bereits ein Konto. Melde dich an oder setze dein Passwort zurück.',
-  weak_password: 'Das Passwort ist zu schwach. Nutze mindestens 8 Zeichen.',
+  email_not_confirmed: 'Bitte bestätigen Sie zuerst Ihre E-Mail-Adresse. Den Link dafür haben wir Ihnen per E-Mail geschickt.',
+  user_already_exists: 'Für diese E-Mail-Adresse gibt es bereits ein Konto. Melden Sie sich an oder setzen Sie Ihr Passwort zurück.',
+  email_exists: 'Für diese E-Mail-Adresse gibt es bereits ein Konto. Melden Sie sich an oder setzen Sie Ihr Passwort zurück.',
+  weak_password: 'Das Passwort ist zu schwach. Bitte nutzen Sie mindestens 8 Zeichen.',
   same_password: 'Das neue Passwort muss sich vom bisherigen unterscheiden.',
   email_address_invalid: 'Diese E-Mail-Adresse wird nicht akzeptiert.',
   over_email_send_rate_limit: 'Es wurden gerade zu viele E-Mails verschickt. Bitte versuche es in ein paar Minuten erneut.',
@@ -226,7 +226,7 @@ export function errorMessage(error) {
   if (/invalid login credentials/i.test(error.message)) return MESSAGES.invalid_credentials;
   if (/email not confirmed/i.test(error.message)) return MESSAGES.email_not_confirmed;
   if (/already registered/i.test(error.message)) return MESSAGES.user_already_exists;
-  if (/failed to fetch|network/i.test(error.message)) return 'Keine Verbindung zum Server. Bitte prüfe deine Internetverbindung.';
+  if (/failed to fetch|network/i.test(error.message)) return 'Keine Verbindung zum Server. Bitte prüfen Sie Ihre Internetverbindung.';
   return 'Das hat leider nicht geklappt. Bitte versuche es erneut.';
 }
 
@@ -247,7 +247,7 @@ export function practiceStatusNotice(practice, context) {
   if (!practice || practice.status === 'verified') return null;
   const text = practice.status_reason?.trim();
   const reason = text ? ` Begründung: ${text}${/[.!?]$/.test(text) ? '' : '.'}` : '';
-  const contact = ' Bei Fragen erreichst du uns über die Kontaktdaten im Impressum.';
+  const contact = ' Bei Fragen erreichen Sie uns über die Kontaktdaten im Impressum.';
   switch (practice.status) {
     case 'pending':
       // Schon einmal freigeschaltet: Name oder Adresse wurden geändert (Trigger practices_recheck_on_change).
@@ -255,20 +255,20 @@ export function practiceStatusNotice(practice, context) {
         return {
           kind: 'info',
           message: context === 'einstellen'
-            ? 'Du hast Name oder Adresse deiner Praxis geändert, deshalb prüfen wir sie erneut. Du kannst schon Termine einstellen; Patient:innen sehen sie, sobald wir die Änderung freigegeben haben.'
-            : 'Du hast Name oder Adresse deiner Praxis geändert, deshalb prüfen wir sie erneut. Bis zur Freigabe sind deine freien Termine für Patient:innen nicht sichtbar. Bereits gebuchte Termine bleiben bestehen.',
+            ? 'Sie haben Name oder Adresse Ihrer Praxis geändert, deshalb prüfen wir sie erneut. Sie können schon Termine einstellen. Patient:innen sehen sie, sobald wir die Änderung freigegeben haben.'
+            : 'Sie haben Name oder Adresse Ihrer Praxis geändert, deshalb prüfen wir sie erneut. Bis zur Freigabe sind Ihre freien Termine für Patient:innen nicht sichtbar. Bereits gebuchte Termine bleiben bestehen.',
         };
       }
       return {
         kind: 'info',
         message: context === 'einstellen'
-          ? 'Deine Praxis wird noch geprüft. Du kannst schon Termine einstellen; Patient:innen sehen sie, sobald wir deine Praxis freigeschaltet haben.'
-          : 'Deine Praxis wird noch geprüft. Freie Termine sind erst nach der Freischaltung für Patient:innen sichtbar.',
+          ? 'Ihre Praxis wird noch geprüft. Sie können schon Termine einstellen. Patient:innen sehen sie, sobald wir Ihre Praxis freigeschaltet haben.'
+          : 'Ihre Praxis wird noch geprüft. Freie Termine sind erst nach der Freischaltung für Patient:innen sichtbar.',
       };
     case 'rejected':
-      return { kind: 'error', message: `Deine Praxis wurde nicht freigeschaltet. Deine Termine sind für Patient:innen nicht sichtbar.${reason}${contact}` };
+      return { kind: 'error', message: `Ihre Praxis wurde nicht freigeschaltet. Ihre Termine sind für Patient:innen nicht sichtbar.${reason}${contact}` };
     case 'suspended':
-      return { kind: 'error', message: `Deine Praxis ist derzeit gesperrt. Deine freien Termine sind für Patient:innen nicht sichtbar; bereits gebuchte Termine bleiben bestehen.${reason}${contact}` };
+      return { kind: 'error', message: `Ihre Praxis ist derzeit gesperrt. Ihre freien Termine sind für Patient:innen nicht sichtbar. Bereits gebuchte Termine bleiben bestehen.${reason}${contact}` };
     default:
       return null;
   }

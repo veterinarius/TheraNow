@@ -4,9 +4,10 @@
   <meta charset="UTF-8">
   <script src="../assets/lokal.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Termine suchen – TheraNow</title>
-  <meta name="description" content="Finde kurzfristig freie Physiotherapie-Termine in deiner Nähe.">
+  <title>Termine suchen – TheraNah</title>
+  <meta name="description" content="Finden Sie kurzfristig freie Physiotherapie-Termine in Ihrer Nähe.">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="stylesheet" href="../assets/tokens.css">
   <link rel="stylesheet" href="../assets/site.css">
@@ -121,7 +122,7 @@
     .field label,
     .group-label {
       font-size: 14px;
-      font-weight: 800;
+      font-weight: 700;
     }
 
     .control {
@@ -193,7 +194,7 @@
       background: var(--primary);
       color: #fff;
       padding: 16px 22px;
-      font-weight: 850;
+      font-weight: 700;
       cursor: pointer;
       box-shadow: 0 12px 26px color-mix(in srgb, var(--primary) 22%, transparent);
       transition: .2s;
@@ -248,7 +249,7 @@
       }
     }
     /* Schrittanzeige im Buchungsablauf */
-    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:var(--accent);color:var(--primary-dark);font-size:13px;font-weight:800;margin-bottom:16px}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:var(--accent);color:var(--primary-dark);font-size:13px;font-weight:700;margin-bottom:16px}
     .dot{width:8px;height:8px;border-radius:50%;background:var(--primary)}
     .steps{display:flex;gap:6px;margin-bottom:26px}
     .steps span{flex:1;height:4px;border-radius:99px;background:var(--border)}
@@ -262,7 +263,7 @@
 <body>
   <header>
     <div class="container nav">
-      <a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="TheraNow" width="163" height="34"></a>
+      <a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="TheraNah" width="159" height="34"></a>
       <div class="nav-actions">
         <a class="back" href="../index.html">← Zur Startseite</a>
         <a class="auth-link" data-auth-link href="patient-login.html">Anmelden</a>
@@ -275,12 +276,12 @@
       <div class="eyebrow"><span class="dot"></span> Schritt 1 von 3</div>
       <div class="steps" aria-hidden="true"><span class="done"></span><span></span><span></span></div>
       <div class="intro">
-        <h1>Finde deinen Termin.</h1>
-        <p>Wähle aus, was du brauchst – wir zeigen dir passende freie Behandlungstermine in deiner Nähe.</p>
+        <h1>Freien Termin finden</h1>
+        <p>Wählen Sie aus, was Sie brauchen. Wir zeigen Ihnen passende freie Termine in Ihrer Nähe.</p>
       </div>
 
       <form class="search-card" id="appointment-search">
-        <h2>Wonach suchst du?</h2>
+        <h2>Wonach suchen Sie?</h2>
 
         <div class="grid">
           <div class="field">
@@ -292,6 +293,9 @@
               <option value="manuelle-therapie">Manuelle Therapie (MT)</option>
               <option value="lymphdrainage">Lymphdrainage</option>
               <option value="massage">Massage</option>
+              <option value="elektrotherapie">Elektrotherapie</option>
+              <option value="waermetherapie">Wärmetherapie</option>
+              <option value="kinesiotaping">Kinesiotaping</option>
             </select>
           </div>
 
@@ -308,7 +312,7 @@
           <div class="field">
             <label for="wo">Wo?</label>
             <input class="control" id="wo" name="wo" type="text" placeholder="PLZ oder Ort" autocomplete="postal-code" aria-describedby="woError" required>
-            <span class="field-error" id="woError" hidden>Diesen Ort kennen wir nicht. Gib eine Postleitzahl oder einen Ortsnamen ein.</span>
+            <span class="field-error" id="woError" hidden>Diesen Ort kennen wir nicht. Bitte prüfen Sie die Schreibweise oder geben Sie die Postleitzahl ein.</span>
           </div>
 
           <div class="field">
@@ -343,19 +347,20 @@
   <footer class="site-footer site-footer--full">
     <div class="container site-footer-grid">
       <div class="site-footer-brand">
-        <a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="TheraNow" width="163" height="34"></a>
-        <p>Freie Therapietermine finden und direkt online buchen.</p>
+        <a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="TheraNah" width="159" height="34"></a>
+        <p>Freie Physiotherapie-Termine in Ihrer Nähe.</p>
       </div>
       <nav class="site-footer-col" aria-labelledby="footer-patienten">
-        <h2 id="footer-patienten">Patienten</h2>
+        <h2 id="footer-patienten">Patient:innen</h2>
         <ul>
-          <li><a href="termin-suche.html" aria-current="page">Termine finden</a></li>
-          <li><a href="patient-login.html">Login</a></li>
+          <li><a href="termin-suche.html" aria-current="page">Freie Termine finden</a></li>
+          <li><a href="patient-login.html">Anmelden</a></li>
         </ul>
       </nav>
       <nav class="site-footer-col" aria-labelledby="footer-praxen">
         <h2 id="footer-praxen">Praxen</h2>
         <ul>
+          <li><a href="../praxen.html">Für Praxen</a></li>
           <li><a href="../praxis/register.html">Praxis registrieren</a></li>
           <li><a href="../praxis/praxis-login.html">Praxis-Login</a></li>
         </ul>
@@ -373,7 +378,7 @@
       </nav>
     </div>
     <div class="container site-footer-bottom">
-      © <span id="year">2026</span> TheraNow
+      © <span id="year">2026</span> TheraNah
     </div>
   </footer>
 

@@ -4,9 +4,10 @@
   <meta charset="UTF-8">
   <script src="../assets/lokal.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Termin ansehen – TheraNow</title>
-  <meta name="description" content="Details zu deinem ausgewählten Physiotherapie-Termin – Praxis, Uhrzeit, Preis und Stornierungsbedingungen im Überblick.">
+  <title>Termin ansehen – TheraNah</title>
+  <meta name="description" content="Details zu Ihrem ausgewählten Physiotherapie-Termin – Praxis, Uhrzeit, Preis und Stornierungsbedingungen im Überblick.">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="stylesheet" href="../assets/tokens.css">
   <link rel="stylesheet" href="../assets/site.css">
@@ -26,19 +27,19 @@
     .sep{margin:0 6px;color:var(--border)}
 
     .detail-card{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:32px 34px;box-shadow:var(--shadow);margin-bottom:20px}
-    .time-line{font-size:17px;font-weight:800;color:var(--primary-dark);margin:12px 0 22px}
+    .time-line{font-size:17px;font-weight:700;color:var(--primary-dark);margin:12px 0 22px}
 
     .practice-meta{display:flex;flex-direction:column;gap:6px;margin-bottom:24px;color:var(--muted);font-size:15px}
-    .practice-meta .practice-name{font-weight:800;color:var(--text);font-size:17px}
+    .practice-meta .practice-name{font-weight:700;color:var(--text);font-size:17px}
 
     .detail-list{border-top:1px solid var(--border);margin:6px 0}
     .detail-row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--border)}
     .detail-row:last-child{border-bottom:0}
     .detail-row .label{color:var(--muted);font-weight:700}
-    .detail-row .value{font-weight:800;text-align:right}
+    .detail-row .value{font-weight:700;text-align:right}
 
     .actions{display:flex;justify-content:flex-end;margin-top:26px}
-    .button{border:0;border-radius:14px;background:var(--primary);color:#fff;padding:16px 22px;font-weight:850;cursor:pointer;box-shadow:0 12px 26px color-mix(in srgb, var(--primary) 22%, transparent);transition:.2s}
+    .button{border:0;border-radius:14px;background:var(--primary);color:#fff;padding:16px 22px;font-weight:700;cursor:pointer;box-shadow:0 12px 26px color-mix(in srgb, var(--primary) 22%, transparent);transition:.2s}
     .button:hover{background:var(--primary-dark);transform:translateY(-1px)}
     .hint{font-size:13px;color:var(--muted);margin-top:18px;text-align:center}
     .actions{gap:10px;flex-wrap:wrap}
@@ -46,7 +47,7 @@
     .button.secondary:hover{background:var(--bg)}
     .button.danger{background:var(--danger-bg);color:var(--danger);box-shadow:none}
     .button.danger:hover{background:var(--danger);color:#fff}
-    .status-line{font-size:13px;font-weight:850;color:var(--primary-dark);margin-bottom:6px}
+    .status-line{font-size:13px;font-weight:700;color:var(--primary-dark);margin-bottom:6px}
     .status-line.cancelled{color:var(--danger)}
     .status-line.done{color:var(--muted)}
 
@@ -67,7 +68,7 @@
 
     .policy-list{list-style:none;display:flex;flex-direction:column;gap:10px}
     .policy-list li{position:relative;padding-left:22px;color:var(--muted);font-size:14px;line-height:1.5}
-    .policy-list li::before{content:'✓';position:absolute;left:0;color:var(--primary);font-weight:800}
+    .policy-list li::before{content:'✓';position:absolute;left:0;color:var(--primary);font-weight:700}
 
     .toast{position:fixed;right:20px;bottom:20px;background:var(--text);color:#fff;padding:14px 17px;border-radius:13px;box-shadow:var(--shadow);opacity:0;transform:translateY(15px);pointer-events:none;transition:.25s;z-index:50;font-size:13px}
     .toast.show{opacity:1;transform:none}
@@ -91,7 +92,7 @@
 <body>
   <header>
     <div class="container nav">
-      <a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="TheraNow" width="163" height="34"></a>
+      <a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="TheraNah" width="159" height="34"></a>
       <a class="back" href="meine-termine.html">← Zurück zur Übersicht</a>
     </div>
   </header>
@@ -136,19 +137,20 @@
   <footer class="site-footer site-footer--full">
     <div class="container site-footer-grid">
       <div class="site-footer-brand">
-        <a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="TheraNow" width="163" height="34"></a>
-        <p>Freie Therapietermine finden und direkt online buchen.</p>
+        <a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="TheraNah" width="159" height="34"></a>
+        <p>Freie Physiotherapie-Termine in Ihrer Nähe.</p>
       </div>
       <nav class="site-footer-col" aria-labelledby="footer-patienten">
-        <h2 id="footer-patienten">Patienten</h2>
+        <h2 id="footer-patienten">Patient:innen</h2>
         <ul>
-          <li><a href="termin-suche.html">Termine finden</a></li>
-          <li><a href="patient-login.html">Login</a></li>
+          <li><a href="termin-suche.html">Freie Termine finden</a></li>
+          <li><a href="patient-login.html">Anmelden</a></li>
         </ul>
       </nav>
       <nav class="site-footer-col" aria-labelledby="footer-praxen">
         <h2 id="footer-praxen">Praxen</h2>
         <ul>
+          <li><a href="../praxen.html">Für Praxen</a></li>
           <li><a href="../praxis/register.html">Praxis registrieren</a></li>
           <li><a href="../praxis/praxis-login.html">Praxis-Login</a></li>
         </ul>
@@ -166,7 +168,7 @@
       </nav>
     </div>
     <div class="container site-footer-bottom">
-      © <span id="year">2026</span> TheraNow
+      © <span id="year">2026</span> TheraNah
     </div>
   </footer>
 
@@ -202,7 +204,7 @@
       const { data } = await supabase.rpc('my_appointments');
       const a = data?.find(x => x.appointment_id === id);
       if (!a) {
-        alertEl.textContent = 'Diesen Termin gibt es nicht in deinem Konto.';
+        alertEl.textContent = 'Diesen Termin gibt es nicht in Ihrem Konto.';
         alertEl.hidden = false;
         return;
       }
@@ -220,26 +222,26 @@
       document.getElementById('detailDauer').textContent = `${minutesBetween(a.starts_at, a.ends_at)} Minuten`;
       document.getElementById('detailPreis').textContent = price(a.price_cents);
       document.getElementById('detailTelefon').textContent = a.phone || '–';
-      document.title = `${a.service_name} bei ${a.practice_name} – TheraNow`;
+      document.title = `${a.service_name} bei ${a.practice_name} – TheraNah`;
 
       const active = a.status === 'confirmed' && !past;
       document.getElementById('calendarBtn').hidden = !active;
       document.getElementById('cancelBtn').hidden = !a.can_cancel;
       document.getElementById('cancelHint').textContent = !active ? ''
         : a.can_cancel ? 'Kostenlose Absage online bis 6 Stunden vor dem Termin.'
-        : 'Die Frist für die Online-Absage ist vorbei. Bitte wende dich direkt an die Praxis.';
+        : 'Die Frist für die Online-Absage ist vorbei. Bitte wenden Sie sich direkt an die Praxis.';
       document.getElementById('detailCard').hidden = false;
 
       document.getElementById('calendarBtn').onclick = () => {
         downloadIcs({ id: a.appointment_id, startsAt: a.starts_at, endsAt: a.ends_at,
-          title: `${a.service_name} bei ${a.practice_name}`, location: a.address, description: 'Termin gebucht über TheraNow.' });
+          title: `${a.service_name} bei ${a.practice_name}`, location: a.address, description: 'Termin gebucht über TheraNah.' });
         showToast('Kalendereintrag wurde heruntergeladen');
       };
       document.getElementById('cancelBtn').onclick = async () => {
-        if (!confirm(`Möchtest du den Termin am ${fullDate(a.starts_at)} um ${time(a.starts_at)} Uhr wirklich absagen?`)) return;
+        if (!confirm(`Möchten Sie den Termin am ${fullDate(a.starts_at)} um ${time(a.starts_at)} Uhr wirklich absagen?`)) return;
         const { error } = await supabase.rpc('cancel_appointment', { p_appointment_id: a.appointment_id });
         showToast(error
-          ? (error.hint === 'cancel_deadline_passed' ? 'Absage online nicht mehr möglich. Bitte wende dich direkt an die Praxis.' : 'Die Absage hat nicht geklappt.')
+          ? (error.hint === 'cancel_deadline_passed' ? 'Absage online nicht mehr möglich. Bitte wenden Sie sich direkt an die Praxis.' : 'Die Absage hat nicht geklappt.')
           : 'Termin wurde abgesagt');
         await load();
       };

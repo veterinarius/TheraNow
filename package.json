@@ -2,7 +2,7 @@
   "name": "theranow",
   "version": "0.1.0",
   "private": true,
-  "description": "TheraNow – Terminbuchung für Therapiepraxen",
+  "description": "TheraNah – freie Physiotherapie-Termine online buchen",
   "type": "module",
   "scripts": {
     "dev": "vite",

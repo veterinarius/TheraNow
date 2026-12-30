@@ -163,7 +163,7 @@ async function change(p, status, reason, button, alert) {
   if (error) {
     setBusy(button, false);
     showAlert(alert, error.code === '42501'
-      ? 'Dafür fehlen dir die Admin-Rechte. Bitte melde dich neu an.'
+      ? 'Dafür fehlen Ihnen die Admin-Rechte. Bitte melden Sie sich neu an.'
       : errorMessage(error));
     return;
   }

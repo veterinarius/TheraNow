@@ -4,9 +4,10 @@
   <meta charset="UTF-8">
   <script src="../assets/lokal.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Praxisprofil – TheraNow</title>
-  <meta name="description" content="Die bei TheraNow gespeicherten Angaben deiner Praxis ansehen und ändern.">
+  <title>Praxisprofil – TheraNah</title>
+  <meta name="description" content="Die bei TheraNah gespeicherten Angaben Ihrer Praxis ansehen und ändern.">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="stylesheet" href="../assets/tokens.css">
   <link rel="stylesheet" href="../assets/site.css">
@@ -32,7 +33,7 @@
 <body>
   <header>
     <div class="container nav">
-      <a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="TheraNow" width="163" height="34"></a>
+      <a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="TheraNah" width="159" height="34"></a>
       <div class="nav-links">
         <a href="dashboard.html" class="active">Dashboard</a>
         <a href="praxis-login.html" data-logout>Abmelden</a>
@@ -45,7 +46,7 @@
     <div class="container">
       <div class="page-head">
         <h1>Praxisprofil</h1>
-        <p>Hier siehst du die gespeicherten Angaben deiner Praxis und kannst sie ändern.</p>
+        <p>Hier sehen Sie die gespeicherten Angaben Ihrer Praxis und können sie ändern.</p>
       </div>
       <p class="form-alert" id="pageAlert" role="alert" hidden></p>
       <p class="form-alert form-alert--info" id="statusNotice" role="status" hidden></p>
@@ -53,7 +54,7 @@
 
       <section class="profile-card" aria-labelledby="dataTitle">
         <h2 id="dataTitle">Praxis</h2>
-        <p class="card-hint">Mit diesen Angaben finden und erreichen dich Patient:innen. <span id="recheckHint" hidden>Wenn du Praxisname oder Adresse änderst, prüfen wir deine Praxis erneut.</span></p>
+        <p class="card-hint">Mit diesen Angaben finden und erreichen Sie Patient:innen. <span id="recheckHint" hidden>Wenn Sie Praxisname oder Adresse ändern, prüfen wir Ihre Praxis erneut.</span></p>
         <form id="dataForm">
           <p class="form-alert" role="alert" hidden></p>
           <div class="field">
@@ -67,7 +68,7 @@
           <div class="field">
             <label for="address">Adresse<span class="req" aria-hidden="true">*</span></label>
             <input class="control" id="address" type="text" maxlength="300" aria-describedby="addressHint" required>
-            <span class="field-hint" id="addressHint">Mit Postleitzahl, z. B. Musterstraße 12, 10115 Berlin. Sie bestimmt, wo deine Praxis in der Suche erscheint.</span>
+            <span class="field-hint" id="addressHint">Mit Postleitzahl, z. B. Musterstraße 12, 10115 Berlin. Sie bestimmt, wo Ihre Praxis in der Suche erscheint.</span>
           </div>
           <div class="field half">
             <label for="phone">Telefon<span class="req" aria-hidden="true">*</span></label>
@@ -81,14 +82,14 @@
             <label for="website">Website <span class="optional">(optional)</span></label>
             <input class="control" id="website" type="url" maxlength="300" pattern="https?://.+" title="Adresse mit https:// am Anfang" placeholder="https://www.beispiel-physio.de">
           </div>
-          <div role="status"><p class="recheck-warning" id="recheckWarning" hidden><strong>Diese Änderung wird erneut geprüft.</strong> Nach dem Speichern sind deine freien Termine für Patient:innen nicht sichtbar, bis wir die Änderung freigegeben haben. Bereits gebuchte Termine bleiben bestehen.</p></div>
+          <div role="status"><p class="recheck-warning" id="recheckWarning" hidden><strong>Diese Änderung wird erneut geprüft.</strong> Nach dem Speichern sind Ihre freien Termine für Patient:innen nicht sichtbar, bis wir die Änderung freigegeben haben. Bereits gebuchte Termine bleiben bestehen.</p></div>
           <button class="button" type="submit" disabled>Praxisdaten speichern</button>
         </form>
       </section>
 
       <section class="profile-card" aria-labelledby="servicesTitle">
         <h2 id="servicesTitle">Praxisleistungen<span class="req" aria-hidden="true">*</span></h2>
-        <p class="card-hint" id="servicesHint">Diese Leistungen stehen beim Einstellen neuer Termine zur Auswahl, mindestens eine. Bereits eingestellte Termine bleiben bestehen, auch wenn du eine Leistung abwählst.</p>
+        <p class="card-hint" id="servicesHint">Diese Leistungen stehen beim Einstellen neuer Termine zur Auswahl, mindestens eine. Bereits eingestellte Termine bleiben bestehen, auch wenn Sie eine Leistung abwählen.</p>
         <form id="servicesForm">
           <p class="form-alert" role="alert" hidden></p>
           <div class="service-grid" id="serviceGrid" role="group" aria-labelledby="servicesTitle" aria-describedby="servicesHint"></div>
@@ -102,7 +103,7 @@
 
       <section class="profile-card" aria-labelledby="accessTitle">
         <h2 id="accessTitle">Zugang</h2>
-        <p class="card-hint">Damit meldest du dich bei TheraNow an.</p>
+        <p class="card-hint">Damit melden Sie sich bei TheraNah an.</p>
         <form id="emailForm">
           <h3>Anmelde-E-Mail ändern</h3>
           <p class="form-alert" role="alert" hidden></p>
@@ -144,19 +145,20 @@
   <footer class="site-footer site-footer--full">
     <div class="container site-footer-grid">
       <div class="site-footer-brand">
-        <a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="TheraNow" width="163" height="34"></a>
-        <p>Freie Therapietermine finden und direkt online buchen.</p>
+        <a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="TheraNah" width="159" height="34"></a>
+        <p>Freie Physiotherapie-Termine in Ihrer Nähe.</p>
       </div>
       <nav class="site-footer-col" aria-labelledby="footer-patienten">
-        <h2 id="footer-patienten">Patienten</h2>
+        <h2 id="footer-patienten">Patient:innen</h2>
         <ul>
-          <li><a href="../patient/termin-suche.html">Termine finden</a></li>
-          <li><a href="../patient/patient-login.html">Login</a></li>
+          <li><a href="../patient/termin-suche.html">Freie Termine finden</a></li>
+          <li><a href="../patient/patient-login.html">Anmelden</a></li>
         </ul>
       </nav>
       <nav class="site-footer-col" aria-labelledby="footer-praxen">
         <h2 id="footer-praxen">Praxen</h2>
         <ul>
+          <li><a href="../praxen.html">Für Praxen</a></li>
           <li><a href="register.html">Praxis registrieren</a></li>
           <li><a href="praxis-login.html">Praxis-Login</a></li>
         </ul>
@@ -174,7 +176,7 @@
       </nav>
     </div>
     <div class="container site-footer-bottom">
-      © <span id="year">2026</span> TheraNow
+      © <span id="year">2026</span> TheraNah
     </div>
   </footer>
 
@@ -205,12 +207,12 @@
         await loadServices();
         bindForm(field('servicesForm'), saveServices);
       } catch {
-        showAlert(field('servicesForm').querySelector('.form-alert'), 'Deine Leistungen konnten nicht geladen werden. Bitte lade die Seite neu.');
+        showAlert(field('servicesForm').querySelector('.form-alert'), 'Ihre Leistungen konnten nicht geladen werden. Bitte laden Sie die Seite neu.');
       }
     } else {
       showAlert(field('pageAlert'), loadError
-        ? 'Deine Praxisdaten konnten nicht geladen werden. Bitte lade die Seite neu.'
-        : 'Zu diesem Konto ist noch keine Praxis gespeichert. Bitte melde dich ab und erneut an, dann versuchen wir es noch einmal.');
+        ? 'Ihre Praxisdaten konnten nicht geladen werden. Bitte laden Sie die Seite neu.'
+        : 'Zu diesem Konto ist noch keine Praxis gespeichert. Bitte melden Sie sich ab und erneut an, dann versuchen wir es noch einmal.');
     }
 
     // --- Praxisdaten ---
@@ -267,8 +269,8 @@
       practice = saved;
       fill();
       return recheck
-        ? 'Deine Praxisdaten sind gespeichert. Wir prüfen die Änderung; bis zur Freigabe sind deine freien Termine nicht sichtbar.'
-        : 'Deine Praxisdaten sind gespeichert.';
+        ? 'Ihre Praxisdaten sind gespeichert. Wir prüfen die Änderung. Bis zur Freigabe sind Ihre freien Termine nicht sichtbar.'
+        : 'Ihre Praxisdaten sind gespeichert.';
     }
 
     // --- Leistungen ---
@@ -311,7 +313,7 @@
       if (on.length) unwrap(await supabase.from('services').update({ active: true }).in('id', on));
       if (off.length) unwrap(await supabase.from('services').update({ active: false }).in('id', off));
       await loadServices();
-      return 'Deine Leistungen sind gespeichert.';
+      return 'Ihre Leistungen sind gespeichert.';
     }
   </script>
 </body>

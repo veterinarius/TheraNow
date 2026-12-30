@@ -5,9 +5,10 @@
   <script src="../assets/lokal.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Admin-Profil – TheraNow Admin</title>
+  <title>Admin-Profil – TheraNah Admin</title>
   <meta name="description" content="Angaben und Zugang des Admin-Kontos ansehen und ändern.">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="stylesheet" href="../assets/tokens.css">
   <link rel="stylesheet" href="../assets/site.css">
@@ -33,7 +34,7 @@
 <body>
   <header>
     <div class="container nav">
-      <a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="TheraNow" width="163" height="34"></a>
+      <a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="TheraNah" width="159" height="34"></a>
       <nav class="nav-links" aria-label="Hauptnavigation">
         <a href="dashboard.html" class="active">Admin-Dashboard</a>
         <a href="admin-login.html" data-logout>Abmelden</a>
@@ -46,14 +47,14 @@
     <div class="container">
       <div class="page-head">
         <h1>Admin-Profil</h1>
-        <p>Hier siehst du deine gespeicherten Angaben und kannst sie ändern.</p>
+        <p>Hier sehen Sie Ihre gespeicherten Angaben und können sie ändern.</p>
       </div>
       <p class="form-alert" id="pageAlert" role="alert" hidden></p>
       <p class="required-legend">Alle mit <span class="req">*</span> markierten Felder sind Pflichtfelder.</p>
 
       <section class="profile-card" aria-labelledby="dataTitle">
         <h2 id="dataTitle">Persönliche Daten</h2>
-        <p class="card-hint">Diese Angaben gehören zu deinem Admin-Konto. Praxen und Patient:innen sehen sie nicht.</p>
+        <p class="card-hint">Diese Angaben gehören zu Ihrem Admin-Konto. Praxen und Patient:innen sehen sie nicht.</p>
         <form id="dataForm">
           <p class="form-alert" role="alert" hidden></p>
           <div class="field half">
@@ -74,7 +75,7 @@
 
       <section class="profile-card" aria-labelledby="accessTitle">
         <h2 id="accessTitle">Zugang</h2>
-        <p class="card-hint">Damit meldest du dich bei TheraNow an.</p>
+        <p class="card-hint">Damit melden Sie sich bei TheraNah an.</p>
         <form id="emailForm">
           <h3>Anmelde-E-Mail ändern</h3>
           <p class="form-alert" role="alert" hidden></p>
@@ -115,7 +116,7 @@
 
   <footer class="site-footer">
     <div class="container site-footer-row">
-      <span>© TheraNow</span>
+      <span>© TheraNah</span>
       <nav aria-label="Rechtliches">
         <a href="../rechtliches/impressum.html">Impressum</a>
         <a href="../rechtliches/datenschutz.html">Datenschutz</a>
@@ -142,7 +143,7 @@
       if (!data.first_name || !data.last_name) throw new ProfileError('Bitte fülle alle Pflichtfelder aus.');
       fill(unwrap(await supabase.from('profiles').update(data).eq('id', account.user.id).select('first_name, last_name, phone').single()));
       await renderAuthUi(await getAccount({ fresh: true }));
-      return 'Deine Daten sind gespeichert.';
+      return 'Ihre Daten sind gespeichert.';
     });
 
     setupAccess(account, 'admin/profil.html');

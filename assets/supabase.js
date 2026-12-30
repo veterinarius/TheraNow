@@ -1,4 +1,4 @@
-/* TheraNow: gemeinsamer Supabase-Client.
+/* TheraNah: gemeinsamer Supabase-Client.
    Einbinden in Seiten mit <script type="module">:
      import { supabase } from '../assets/supabase.js';
    URL und öffentlicher Schlüssel kommen aus .env (siehe .env.example).

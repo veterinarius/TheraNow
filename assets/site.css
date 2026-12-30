@@ -1,9 +1,9 @@
-/* TheraNow – gemeinsame Bausteine für alle Seiten.
+/* TheraNah – gemeinsame Bausteine für alle Seiten.
    1. Footer: volle Variante (öffentliche Seiten) und kompakte Variante (Admin)
    2. Rechtsseiten (rechtliches/*.html)
    3. Header im Buchungsablauf
 
-   Logo: assets/logo.svg, Kopie von logo/final/theranow-logo-farbig.svg */
+   Logo: assets/logo.svg, Kopie von logo/final/theranah-logo-farbig.svg */
 
 .logo {
   display: flex;
@@ -175,6 +175,8 @@ body:has(> .site-footer) > main {
   font-size: clamp(30px, 4.4vw, 42px);
   line-height: 1.08;
   letter-spacing: -.02em;
+  hyphens: auto;
+  overflow-wrap: break-word;
 }
 
 .legal .stand {
@@ -306,7 +308,7 @@ body:has(> .site-footer) > main {
 
 .auth-link {
   font-size: 14px;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--primary-dark);
   padding: 8px 14px;
   border: 1px solid var(--border);

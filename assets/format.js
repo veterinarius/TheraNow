@@ -1,4 +1,4 @@
-/* TheraNow: Anzeige-Helfer für Datum, Uhrzeit, Preis und Entfernung (immer in Europe/Berlin)
+/* TheraNah: Anzeige-Helfer für Datum, Uhrzeit, Preis und Entfernung (immer in Europe/Berlin)
    und sicheres Erzeugen von HTML-Elementen. Daten aus der Datenbank nie per innerHTML einsetzen,
    sondern mit el(), das Texte als Text behandelt. */
 
@@ -82,7 +82,7 @@ export function downloadIcs({ id, startsAt, endsAt, title, location, description
   const ics = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//TheraNow//Terminbuchung//DE',
+    'PRODID:-//TheraNah//Terminbuchung//DE',
     'CALSCALE:GREGORIAN',
     'BEGIN:VEVENT',
     `UID:${id}@theranow`,

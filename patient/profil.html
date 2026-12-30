@@ -4,9 +4,10 @@
   <meta charset="UTF-8">
   <script src="../assets/lokal.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mein Profil – TheraNow</title>
-  <meta name="description" content="Deine bei TheraNow gespeicherten Angaben ansehen und ändern.">
+  <title>Mein Profil – TheraNah</title>
+  <meta name="description" content="Ihre bei TheraNah gespeicherten Angaben ansehen und ändern.">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="stylesheet" href="../assets/tokens.css">
   <link rel="stylesheet" href="../assets/site.css">
@@ -32,7 +33,7 @@
 <body>
   <header>
     <div class="container nav">
-      <a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="TheraNow" width="163" height="34"></a>
+      <a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="TheraNah" width="159" height="34"></a>
       <div class="nav-links">
         <a href="meine-termine.html" class="active">Meine Termine</a>
         <a href="termin-suche.html">Termin suchen</a>
@@ -46,14 +47,14 @@
     <div class="container">
       <div class="page-head">
         <h1>Mein Profil</h1>
-        <p>Hier siehst du deine gespeicherten Angaben und kannst sie ändern.</p>
+        <p>Hier sehen Sie Ihre gespeicherten Angaben und können sie ändern.</p>
       </div>
       <p class="form-alert" id="pageAlert" role="alert" hidden></p>
       <p class="required-legend">Alle mit <span class="req">*</span> markierten Felder sind Pflichtfelder.</p>
 
       <section class="profile-card" aria-labelledby="dataTitle">
         <h2 id="dataTitle">Persönliche Daten</h2>
-        <p class="card-hint">Wir übernehmen diese Angaben bei deiner nächsten Buchung. Bereits gebuchte Termine behalten die bisherigen Kontaktdaten.</p>
+        <p class="card-hint">Wir übernehmen diese Angaben bei Ihrer nächsten Buchung. Bereits gebuchte Termine behalten die bisherigen Kontaktdaten.</p>
         <form id="dataForm">
           <p class="form-alert" role="alert" hidden></p>
           <div class="field half">
@@ -74,7 +75,7 @@
 
       <section class="profile-card" aria-labelledby="accessTitle">
         <h2 id="accessTitle">Zugang</h2>
-        <p class="card-hint">Damit meldest du dich bei TheraNow an.</p>
+        <p class="card-hint">Damit melden Sie sich bei TheraNah an.</p>
         <form id="emailForm">
           <h3>Anmelde-E-Mail ändern</h3>
           <p class="form-alert" role="alert" hidden></p>
@@ -116,19 +117,20 @@
   <footer class="site-footer site-footer--full">
     <div class="container site-footer-grid">
       <div class="site-footer-brand">
-        <a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="TheraNow" width="163" height="34"></a>
-        <p>Freie Therapietermine finden und direkt online buchen.</p>
+        <a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="TheraNah" width="159" height="34"></a>
+        <p>Freie Physiotherapie-Termine in Ihrer Nähe.</p>
       </div>
       <nav class="site-footer-col" aria-labelledby="footer-patienten">
-        <h2 id="footer-patienten">Patienten</h2>
+        <h2 id="footer-patienten">Patient:innen</h2>
         <ul>
-          <li><a href="termin-suche.html">Termine finden</a></li>
-          <li><a href="patient-login.html">Login</a></li>
+          <li><a href="termin-suche.html">Freie Termine finden</a></li>
+          <li><a href="patient-login.html">Anmelden</a></li>
         </ul>
       </nav>
       <nav class="site-footer-col" aria-labelledby="footer-praxen">
         <h2 id="footer-praxen">Praxen</h2>
         <ul>
+          <li><a href="../praxen.html">Für Praxen</a></li>
           <li><a href="../praxis/register.html">Praxis registrieren</a></li>
           <li><a href="../praxis/praxis-login.html">Praxis-Login</a></li>
         </ul>
@@ -146,7 +148,7 @@
       </nav>
     </div>
     <div class="container site-footer-bottom">
-      © <span id="year">2026</span> TheraNow
+      © <span id="year">2026</span> TheraNah
     </div>
   </footer>
 
@@ -172,7 +174,7 @@
       if (!data.first_name || !data.last_name || !data.phone) throw new ProfileError('Bitte fülle alle Pflichtfelder aus.');
       fill(unwrap(await supabase.from('profiles').update(data).eq('id', account.user.id).select('first_name, last_name, phone').single()));
       await renderAuthUi(await getAccount({ fresh: true }));
-      return 'Deine Daten sind gespeichert.';
+      return 'Ihre Daten sind gespeichert.';
     });
 
     setupAccess(account, 'patient/profil.html');

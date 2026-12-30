@@ -1,4 +1,4 @@
--- TheraNow: Demo-Daten (fiktive Praxen in Hamburg, aus dem Prototyp)
+-- TheraNah: Demo-Daten (fiktive Praxen in Hamburg, aus dem Prototyp)
 -- Läuft lokal bei `supabase db reset` und remote mit `supabase db push --include-seed`.
 -- Mehrfaches Ausführen ist unschädlich. Vor dem Livegang entfernen: siehe Abschnitt unten.
 

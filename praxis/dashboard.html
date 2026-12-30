@@ -4,9 +4,10 @@
   <meta charset="UTF-8">
   <script src="../assets/lokal.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Praxis-Dashboard – TheraNow</title>
-  <meta name="description" content="Behalte deine freien Termine und aktuellen Buchungen auf einen Blick im Überblick.">
+  <title>Praxis-Dashboard – TheraNah</title>
+  <meta name="description" content="Ihre freien Termine und aktuellen Buchungen auf einen Blick.">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="stylesheet" href="../assets/tokens.css">
   <link rel="stylesheet" href="../assets/site.css">
@@ -37,14 +38,14 @@
     .card{background:var(--surface);border:1px solid var(--border);border-radius:20px;overflow:hidden}
 
     table{width:100%;border-collapse:collapse}
-    thead th{text-align:left;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);padding:14px 18px;border-bottom:1px solid var(--border)}
+    thead th{text-align:left;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);padding:14px 18px;border-bottom:1px solid var(--border)}
     tbody td{padding:15px 18px;font-size:15px;border-bottom:1px solid var(--border)}
     tbody tr:last-child td{border-bottom:0}
     tbody tr.slot-new{animation:pop .35s ease}
     @keyframes pop{from{background:var(--accent)}to{background:transparent}}
-    td.time{font-weight:800;letter-spacing:-.2px;white-space:nowrap}
+    td.time{font-weight:700;letter-spacing:-.2px;white-space:nowrap}
     td.leistung{color:var(--muted);font-weight:600}
-    .pill{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:800}
+    .pill{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700}
     .pill .led{width:8px;height:8px;border-radius:50%}
     .pill.frei{color:var(--primary-dark)}
     .pill.frei .led{background:var(--primary)}
@@ -52,31 +53,31 @@
     .pill.markt .led{background:var(--warn)}
 
     .muted-cell{color:var(--muted);font-size:14px;padding:10px 0}
-    .btn-gap{text-decoration:none;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;border-radius:16px;background:var(--primary);color:#fff;height:60px;font-weight:850;font-size:16px;letter-spacing:.2px;cursor:pointer;box-shadow:0 14px 30px color-mix(in srgb, var(--primary) 24%, transparent);transition:.2s;margin-bottom:36px}
+    .btn-gap{text-decoration:none;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;border-radius:16px;background:var(--primary);color:#fff;height:60px;font-weight:700;font-size:16px;letter-spacing:.2px;cursor:pointer;box-shadow:0 14px 30px color-mix(in srgb, var(--primary) 24%, transparent);transition:.2s;margin-bottom:36px}
     .btn-gap:hover{background:var(--primary-dark);transform:translateY(-1px)}
-    .btn-gap .plus{font-size:20px;font-weight:900;line-height:1}
+    .btn-gap .plus{font-size:20px;font-weight:700;line-height:1}
 
     .gap-form{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:20px;box-shadow:var(--shadow);margin-bottom:36px;display:none}
     .gap-form.show{display:block}
     .gap-form h3{font-size:16px;letter-spacing:-.3px;margin-bottom:14px}
     .gap-form .row{display:flex;gap:12px;margin-bottom:14px}
     .gap-form .field{display:flex;flex-direction:column;gap:7px;flex:1}
-    .gap-form label{font-size:13px;font-weight:800;color:var(--muted)}
+    .gap-form label{font-size:13px;font-weight:700;color:var(--muted)}
     .gap-form .control{height:48px;width:100%;border:1px solid var(--border);border-radius:12px;background:#fff;color:var(--text);padding:0 14px;outline:0}
     .gap-form .control:focus{border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in srgb, var(--primary) 12%, transparent)}
     .gap-form .actions{display:flex;gap:10px;justify-content:flex-end}
-    .gap-form .actions button{border-radius:11px;padding:11px 18px;font-size:13px;font-weight:800;cursor:pointer;border:0}
+    .gap-form .actions button{border-radius:11px;padding:11px 18px;font-size:13px;font-weight:700;cursor:pointer;border:0}
     .gap-form .btn-save{background:var(--text);color:#fff}
     .gap-form .btn-save:hover{background:var(--primary-dark)}
     .gap-form .btn-cancel{background:var(--bg);color:var(--text);border:1px solid var(--border)}
 
     .book-list{display:flex;flex-direction:column;gap:12px}
     .book-item{display:flex;align-items:center;gap:18px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:16px 18px}
-    .book-when{min-width:64px;font-size:19px;font-weight:900;letter-spacing:-.4px}
+    .book-when{min-width:64px;font-size:19px;font-weight:700;letter-spacing:-.4px}
     .book-info{flex:1;min-width:0}
     .book-info h3{font-size:16px;letter-spacing:-.3px;margin-bottom:4px}
     .book-info p{font-size:13px;color:var(--muted)}
-    .book-status{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:850;color:var(--primary-dark);background:var(--accent);padding:6px 11px;border-radius:999px;flex-shrink:0}
+    .book-status{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--primary-dark);background:var(--accent);padding:6px 11px;border-radius:999px;flex-shrink:0}
     .book-status .led{width:7px;height:7px;border-radius:50%;background:var(--primary)}
 
     .empty-state{background:var(--surface);border:1px dashed var(--border);border-radius:20px;padding:30px 18px;text-align:center;color:var(--muted);font-size:14px}
@@ -105,7 +106,7 @@
 <body>
   <header>
     <div class="container nav">
-      <a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="TheraNow" width="163" height="34"></a>
+      <a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="TheraNah" width="159" height="34"></a>
       <div class="nav-links">
         <a href="dashboard.html" class="active">Dashboard</a>
         <a href="praxis-termine.html">Praxis-Termine</a>
@@ -124,7 +125,7 @@
 
       <section class="group">
         <div class="group-head">
-          <h2>Deine freien Termine</h2>
+          <h2>Ihre freien Termine</h2>
           <span class="group-count" id="freeCount"></span>
         </div>
         <div class="card">
@@ -152,19 +153,20 @@
   <footer class="site-footer site-footer--full">
     <div class="container site-footer-grid">
       <div class="site-footer-brand">
-        <a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="TheraNow" width="163" height="34"></a>
-        <p>Freie Therapietermine finden und direkt online buchen.</p>
+        <a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="TheraNah" width="159" height="34"></a>
+        <p>Freie Physiotherapie-Termine in Ihrer Nähe.</p>
       </div>
       <nav class="site-footer-col" aria-labelledby="footer-patienten">
-        <h2 id="footer-patienten">Patienten</h2>
+        <h2 id="footer-patienten">Patient:innen</h2>
         <ul>
-          <li><a href="../patient/termin-suche.html">Termine finden</a></li>
-          <li><a href="../patient/patient-login.html">Login</a></li>
+          <li><a href="../patient/termin-suche.html">Freie Termine finden</a></li>
+          <li><a href="../patient/patient-login.html">Anmelden</a></li>
         </ul>
       </nav>
       <nav class="site-footer-col" aria-labelledby="footer-praxen">
         <h2 id="footer-praxen">Praxen</h2>
         <ul>
+          <li><a href="../praxen.html">Für Praxen</a></li>
           <li><a href="register.html">Praxis registrieren</a></li>
           <li><a href="praxis-login.html">Praxis-Login</a></li>
         </ul>
@@ -182,7 +184,7 @@
       </nav>
     </div>
     <div class="container site-footer-bottom">
-      © <span id="year">2026</span> TheraNow
+      © <span id="year">2026</span> TheraNah
     </div>
   </footer>
 
@@ -217,7 +219,7 @@
     document.querySelector('main .page-head').after(notice);
     const statusNotice = practiceStatusNotice(practice);
     if (statusNotice) showAlert(notice, statusNotice.message, statusNotice.kind);
-    if (new URLSearchParams(location.search).has('registriert')) showToast('Willkommen! Deine Praxis ist angelegt.');
+    if (new URLSearchParams(location.search).has('registriert')) showToast('Willkommen! Ihre Praxis ist angelegt.');
 
     // Freie Termine (ab jetzt, alle Tage)
     const { data: free, error: freeError } = await supabase

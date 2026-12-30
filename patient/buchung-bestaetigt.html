@@ -4,9 +4,10 @@
   <meta charset="UTF-8">
   <script src="../assets/lokal.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Termin gebucht – TheraNow</title>
-  <meta name="description" content="Dein Termin wurde erfolgreich gebucht. Füge ihn zum Kalender hinzu oder lass dir die Route zur Praxis anzeigen.">
+  <title>Termin gebucht – TheraNah</title>
+  <meta name="description" content="Ihr Termin ist gebucht. Fügen Sie ihn zum Kalender hinzu oder lassen Sie sich die Route zur Praxis anzeigen.">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="stylesheet" href="../assets/tokens.css">
   <link rel="stylesheet" href="../assets/site.css">
@@ -26,16 +27,16 @@
     .hero{text-align:center;margin-bottom:32px}
     .badge{width:92px;height:92px;border-radius:50%;background:var(--accent);color:var(--primary-dark);display:grid;place-items:center;font-size:44px;margin:0 auto 24px;box-shadow:0 16px 40px color-mix(in srgb, var(--primary) 18%, transparent)}
     .hero h1{font-size:clamp(30px,5vw,42px);line-height:1.1;letter-spacing: -.02em;margin-bottom:14px}
-    .hero .time-line{font-size:19px;font-weight:800;color:var(--primary-dark)}
+    .hero .time-line{font-size:19px;font-weight:700;color:var(--primary-dark)}
 
     .card{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:30px 32px;box-shadow:var(--shadow);margin-bottom:20px}
     .practice{display:flex;align-items:center;gap:14px;padding-bottom:22px;margin-bottom:22px;border-bottom:1px solid var(--border)}
     .practice .p-icon{width:48px;height:48px;border-radius:14px;background:var(--accent);color:var(--primary-dark);display:grid;place-items:center;font-size:22px;flex-shrink:0}
-    .practice .p-name{font-size:18px;font-weight:850;letter-spacing:-.3px}
+    .practice .p-name{font-size:18px;font-weight:700;letter-spacing:-.3px}
     .practice .p-address{font-size:14px;color:var(--muted);margin-top:2px}
 
     .actions{display:flex;gap:12px}
-    .button{flex:1;border:0;border-radius:14px;padding:16px 18px;font-weight:850;font-size:14px;cursor:pointer;transition:.2s;display:flex;align-items:center;justify-content:center;gap:8px}
+    .button{flex:1;border:0;border-radius:14px;padding:16px 18px;font-weight:700;font-size:14px;cursor:pointer;transition:.2s;display:flex;align-items:center;justify-content:center;gap:8px}
     .button.primary{background:var(--primary);color:#fff;box-shadow:0 12px 26px color-mix(in srgb, var(--primary) 22%, transparent)}
     .button.primary:hover{background:var(--primary-dark);transform:translateY(-1px)}
     .button.secondary{background:var(--bg);color:var(--text);border:1px solid var(--border)}
@@ -46,7 +47,7 @@
     .account-card{display:flex;align-items:center;gap:18px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:22px 24px;margin:28px 0 20px}
     .account-card .a-icon{width:44px;height:44px;border-radius:13px;background:var(--accent);color:var(--primary-dark);display:grid;place-items:center;font-size:20px;flex-shrink:0}
     .account-card .a-text{flex:1;min-width:0}
-    .account-card .a-title{font-weight:850;font-size:16px;letter-spacing:-.2px}
+    .account-card .a-title{font-weight:700;font-size:16px;letter-spacing:-.2px}
     .account-card .a-sub{font-size:14px;color:var(--muted);margin-top:2px}
     .account-card .button{flex:0 0 auto;padding:13px 18px}
 
@@ -71,7 +72,7 @@
 <body>
   <header>
     <div class="container nav">
-      <a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="TheraNow" width="163" height="34"></a>
+      <a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="TheraNah" width="159" height="34"></a>
       <a class="back" href="../index.html">Zur Startseite</a>
     </div>
   </header>
@@ -99,13 +100,13 @@
         </div>
       </div>
 
-      <p class="email-hint"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> <span id="emailHint">Dein Termin ist gespeichert.</span></p>
+      <p class="email-hint"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> <span id="emailHint">Ihr Termin ist gespeichert.</span></p>
 
       <section class="account-card" aria-labelledby="accountTitle">
         <span class="a-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg></span>
         <div class="a-text">
           <h2 class="a-title" id="accountTitle">Konto erstellen</h2>
-          <p class="a-sub">Konto erstellen, um deine Termine künftig einfacher zu verwalten.</p>
+          <p class="a-sub">Konto erstellen, um Ihre Termine künftig einfacher zu verwalten.</p>
         </div>
         <a class="button secondary" id="registerLink" href="patient-login.html?tab=register">Kostenlos registrieren</a>
       </section>
@@ -119,19 +120,20 @@
   <footer class="site-footer site-footer--full">
     <div class="container site-footer-grid">
       <div class="site-footer-brand">
-        <a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="TheraNow" width="163" height="34"></a>
-        <p>Freie Therapietermine finden und direkt online buchen.</p>
+        <a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="TheraNah" width="159" height="34"></a>
+        <p>Freie Physiotherapie-Termine in Ihrer Nähe.</p>
       </div>
       <nav class="site-footer-col" aria-labelledby="footer-patienten">
-        <h2 id="footer-patienten">Patienten</h2>
+        <h2 id="footer-patienten">Patient:innen</h2>
         <ul>
-          <li><a href="termin-suche.html">Termine finden</a></li>
-          <li><a href="patient-login.html">Login</a></li>
+          <li><a href="termin-suche.html">Freie Termine finden</a></li>
+          <li><a href="patient-login.html">Anmelden</a></li>
         </ul>
       </nav>
       <nav class="site-footer-col" aria-labelledby="footer-praxen">
         <h2 id="footer-praxen">Praxen</h2>
         <ul>
+          <li><a href="../praxen.html">Für Praxen</a></li>
           <li><a href="../praxis/register.html">Praxis registrieren</a></li>
           <li><a href="../praxis/praxis-login.html">Praxis-Login</a></li>
         </ul>
@@ -149,7 +151,7 @@
       </nav>
     </div>
     <div class="container site-footer-bottom">
-      © <span id="year">2026</span> TheraNow
+      © <span id="year">2026</span> TheraNah
     </div>
   </footer>
 
@@ -188,9 +190,9 @@
       document.getElementById('timeLine').textContent = `${fullDate(apt.starts_at)} · ${time(apt.starts_at)} Uhr`;
       document.getElementById('practiceName').textContent = apt.practice_name;
       document.getElementById('practiceAddress').textContent = `${apt.service_name} · ${apt.address}`;
-      document.title = `Termin gebucht bei ${apt.practice_name} – TheraNow`;
+      document.title = `Termin gebucht bei ${apt.practice_name} – TheraNah`;
       document.getElementById('emailHint').textContent =
-        `Dein Termin ist gespeichert. Die Praxis erreicht dich bei Rückfragen unter ${apt.contact_email}.`;
+        `Ihr Termin ist gespeichert. Die Praxis erreicht Sie bei Rückfragen unter ${apt.contact_email}.`;
       document.getElementById('registerLink').href = `patient-login.html?tab=register&email=${encodeURIComponent(apt.contact_email)}`;
 
       document.getElementById('calendarBtn').addEventListener('click', () => {
@@ -200,7 +202,7 @@
           endsAt: apt.ends_at,
           title: `${apt.service_name} bei ${apt.practice_name}`,
           location: apt.address,
-          description: 'Termin gebucht über TheraNow.'
+          description: 'Termin gebucht über TheraNah.'
         });
         showToast('Kalendereintrag wurde heruntergeladen');
       });
@@ -212,8 +214,8 @@
     // Mit Konto gebucht: statt "Konto erstellen" auf die eigenen Termine verweisen.
     const account = await getAccount();
     if (account?.profile.role === 'patient') {
-      document.getElementById('accountTitle').textContent = 'In deinem Konto gespeichert';
-      document.querySelector('.account-card .a-sub').textContent = 'Du findest den Termin jederzeit unter „Meine Termine“.';
+      document.getElementById('accountTitle').textContent = 'In Ihrem Konto gespeichert';
+      document.querySelector('.account-card .a-sub').textContent = 'Sie finden den Termin jederzeit unter „Meine Termine“.';
       const link = document.getElementById('registerLink');
       link.textContent = 'Meine Termine';
       link.href = 'meine-termine.html';

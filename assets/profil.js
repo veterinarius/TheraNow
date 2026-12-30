@@ -1,4 +1,4 @@
-/* TheraNow: gemeinsame Logik der Profilseiten (patient/profil.html, praxis/profil.html):
+/* TheraNah: gemeinsame Logik der Profilseiten (patient/profil.html, praxis/profil.html):
    Speichern mit Rückmeldung sowie die Karte „Zugang“ (Anmelde-E-Mail und Passwort). */
 import { supabase, errorMessage, showAlert, setBusy, pageUrl } from './auth.js';
 
@@ -38,7 +38,7 @@ export function unwrap({ data, error }) {
 
 async function checkPassword(email, password) {
   const { error } = await supabase.auth.signInWithPassword({ email, password });
-  if (error?.code === 'invalid_credentials') throw new ProfileError('Dein aktuelles Passwort ist falsch.');
+  if (error?.code === 'invalid_credentials') throw new ProfileError('Ihr aktuelles Passwort ist falsch.');
   if (error) throw error;
 }
 
@@ -52,13 +52,13 @@ export function setupAccess(account, page) {
 
   bindForm(emailForm, async () => {
     const email = emailField.value.trim().toLowerCase();
-    if (email === currentEmail.toLowerCase()) throw new ProfileError('Das ist bereits deine Anmelde-E-Mail.');
+    if (email === currentEmail.toLowerCase()) throw new ProfileError('Das ist bereits Ihre Anmelde-E-Mail.');
     await checkPassword(currentEmail, document.getElementById('emailPassword').value);
     const { user } = unwrap(await supabase.auth.updateUser({ email }, { emailRedirectTo: pageUrl(page) }));
     document.getElementById('emailPassword').value = '';
     if (user.email?.toLowerCase() === email) {
       currentEmail = user.email;
-      return 'Deine Anmelde-E-Mail ist geändert.';
+      return 'Ihre Anmelde-E-Mail ist geändert.';
     }
     emailField.value = currentEmail;
     return pendingText(email);
@@ -69,7 +69,7 @@ export function setupAccess(account, page) {
     await checkPassword(currentEmail, current);
     unwrap(await supabase.auth.updateUser({ password: document.getElementById('newPassword').value, current_password: current }));
     passwordForm.reset();
-    return 'Dein Passwort ist geändert.';
+    return 'Ihr Passwort ist geändert.';
   });
 
   const alertEl = emailForm.querySelector('.form-alert');
@@ -78,9 +78,9 @@ export function setupAccess(account, page) {
   } else if (account.user.new_email) {
     showAlert(alertEl, pendingText(account.user.new_email), 'info');
   } else if (linkResult.get('type') === 'email_change') {
-    showAlert(alertEl, 'Deine Anmelde-E-Mail ist geändert.', 'info');
+    showAlert(alertEl, 'Ihre Anmelde-E-Mail ist geändert.', 'info');
   }
 }
 
 const pendingText = email =>
-  `Die Änderung auf ${email} ist noch nicht bestätigt. Klicke auf die Links in den E-Mails an deine bisherige und deine neue Adresse. Bis dahin meldest du dich mit der bisherigen Adresse an.`;
+  `Die Änderung auf ${email} ist noch nicht bestätigt. Klicken Sie auf die Links in den E-Mails an Ihre bisherige und Ihre neue Adresse. Bis dahin melden Sie sich mit der bisherigen Adresse an.`;

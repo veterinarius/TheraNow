@@ -4,9 +4,10 @@
   <meta charset="UTF-8">
   <script src="../assets/lokal.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Praxis registrieren – TheraNow</title>
-  <meta name="description" content="Registriere deine Praxis bei TheraNow und erreiche Patient:innen, die kurzfristig freie Physiotherapie-Termine suchen.">
+  <title>Praxis registrieren – TheraNah</title>
+  <meta name="description" content="Registrieren Sie Ihre Praxis bei TheraNah. Nach unserer Prüfung können Sie freie Termine einstellen.">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="stylesheet" href="../assets/tokens.css">
   <link rel="stylesheet" href="../assets/site.css">
@@ -36,7 +37,7 @@
     .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
     .field{display:flex;flex-direction:column;gap:9px}
     .field.full{grid-column:1/-1}
-    .field label{font-size:14px;font-weight:800}
+    .field label{font-size:14px;font-weight:700}
     .control{height:52px;width:100%;border:1px solid var(--border);border-radius:13px;background:#fff;color:var(--text);padding:0 15px;outline:0}
     textarea.control{height:auto;min-height:84px;padding:13px 15px;resize:vertical}
     .control:focus{border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in srgb, var(--primary) 12%, transparent)}
@@ -62,11 +63,11 @@
     .privacy-note a{color:var(--primary-dark);font-weight:700}
     .privacy-note a:hover{text-decoration:underline}
 
-    .button{border:0;border-radius:14px;background:var(--primary);color:#fff;height:54px;width:100%;font-weight:850;font-size:15px;cursor:pointer;box-shadow:0 12px 26px color-mix(in srgb, var(--primary) 22%, transparent);transition:.2s}
+    .button{border:0;border-radius:14px;background:var(--primary);color:#fff;height:54px;width:100%;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 12px 26px color-mix(in srgb, var(--primary) 22%, transparent);transition:.2s}
     .button:hover{background:var(--primary-dark);transform:translateY(-1px)}
 
     .switch-hint{text-align:center;font-size:14px;color:var(--muted)}
-    .switch-hint a{color:var(--primary-dark);font-weight:800}
+    .switch-hint a{color:var(--primary-dark);font-weight:700}
     .switch-hint a:hover{text-decoration:underline}
 
     .toast{position:fixed;right:20px;bottom:20px;background:var(--text);color:#fff;padding:14px 17px;border-radius:13px;box-shadow:var(--shadow);opacity:0;transform:translateY(15px);pointer-events:none;transition:.25s;z-index:50;font-size:13px;max-width:320px}
@@ -83,7 +84,7 @@
 <body>
   <header>
     <div class="container nav">
-      <a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="TheraNow" width="163" height="34"></a>
+      <a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="TheraNah" width="159" height="34"></a>
       <a class="back" href="../index.html">← Zur Startseite</a>
     </div>
   </header>
@@ -92,7 +93,7 @@
     <div class="container">
       <div class="intro">
         <h1>Praxis registrieren.</h1>
-        <p>Trage deine Praxis in den TheraNow-Marktplatz ein und erreiche Patient:innen, die kurzfristig einen freien Termin suchen.</p>
+        <p>Tragen Sie Ihre Praxis ein. Nach unserer Prüfung können Sie freie Termine einstellen.</p>
       </div>
 
       <form id="registerForm">
@@ -100,7 +101,7 @@
         <p class="required-legend">Alle mit <span class="req">*</span> markierten Felder sind Pflichtfelder.</p>
         <div class="card">
           <h2>Praxis</h2>
-          <p class="card-hint">Diese Angaben werden auf deinem Praxisprofil angezeigt.</p>
+          <p class="card-hint">Diese Angaben stehen später im Praxisprofil.</p>
           <div class="field-group">
             <div class="grid">
               <div class="field full">
@@ -133,7 +134,7 @@
 
         <div class="card">
           <h2 id="leistungenTitle">Praxisleistungen<span class="req" aria-hidden="true">*</span></h2>
-          <p class="card-hint" id="leistungenHint">Wähle alle Leistungen aus, die deine Praxis anbietet, mindestens eine.</p>
+          <p class="card-hint" id="leistungenHint">Wählen Sie mindestens eine Behandlung aus, die Ihre Praxis anbietet.</p>
           <div class="service-grid" role="group" aria-labelledby="leistungenTitle" aria-describedby="leistungenHint leistungenError">
             <label class="choice"><input type="checkbox" name="leistung" value="Physiotherapie" id="leistungErste"><span>Physiotherapie</span></label>
             <label class="choice"><input type="checkbox" name="leistung" value="Krankengymnastik (KG)"><span>Krankengymnastik (KG)</span></label>
@@ -153,7 +154,7 @@
 
         <div class="card">
           <h2>Zugang</h2>
-          <p class="card-hint">Damit meldest du dich künftig im Praxisportal an.</p>
+          <p class="card-hint">Damit melden Sie sich im Praxisportal an.</p>
           <div class="field-group">
             <div class="field">
               <label for="zugangEmail">E-Mail<span class="req" aria-hidden="true">*</span></label>
@@ -174,7 +175,7 @@
               <span>Ich akzeptiere die <a href="../rechtliches/agb-praxen.html" target="_blank" rel="noopener">AGB für Praxen</a>.<span class="req" aria-hidden="true">*</span></span>
             </label>
             <!-- Datenschutz ist eine Information, keine Zustimmung: deshalb Hinweis statt Checkbox. -->
-            <p class="privacy-note">Wie wir die Daten deiner Praxis verarbeiten, steht in der <a href="../rechtliches/datenschutz.html#praxen" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p>
+            <p class="privacy-note">Wie wir die Daten Ihrer Praxis verarbeiten, steht in der <a href="../rechtliches/datenschutz.html#praxen" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p>
           </div>
         </div>
 
@@ -187,19 +188,20 @@
   <footer class="site-footer site-footer--full">
     <div class="container site-footer-grid">
       <div class="site-footer-brand">
-        <a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="TheraNow" width="163" height="34"></a>
-        <p>Freie Therapietermine finden und direkt online buchen.</p>
+        <a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="TheraNah" width="159" height="34"></a>
+        <p>Freie Physiotherapie-Termine in Ihrer Nähe.</p>
       </div>
       <nav class="site-footer-col" aria-labelledby="footer-patienten">
-        <h2 id="footer-patienten">Patienten</h2>
+        <h2 id="footer-patienten">Patient:innen</h2>
         <ul>
-          <li><a href="../patient/termin-suche.html">Termine finden</a></li>
-          <li><a href="../patient/patient-login.html">Login</a></li>
+          <li><a href="../patient/termin-suche.html">Freie Termine finden</a></li>
+          <li><a href="../patient/patient-login.html">Anmelden</a></li>
         </ul>
       </nav>
       <nav class="site-footer-col" aria-labelledby="footer-praxen">
         <h2 id="footer-praxen">Praxen</h2>
         <ul>
+          <li><a href="../praxen.html">Für Praxen</a></li>
           <li><a href="register.html" aria-current="page">Praxis registrieren</a></li>
           <li><a href="praxis-login.html">Praxis-Login</a></li>
         </ul>
@@ -217,7 +219,7 @@
       </nav>
     </div>
     <div class="container site-footer-bottom">
-      © <span id="year">2026</span> TheraNow
+      © <span id="year">2026</span> TheraNah
     </div>
   </footer>
 
@@ -327,7 +329,7 @@
         const outcome = await completePracticeRegistration(await getAccount({ fresh: true }));
         if (outcome.error) {
           setBusy(button, false);
-          showAlert(alertEl, 'Dein Konto ist angelegt, aber die Praxis konnte nicht gespeichert werden. Bitte melde dich an, wir versuchen es dann erneut.');
+          showAlert(alertEl, 'Ihr Konto ist angelegt, aber die Praxis konnte nicht gespeichert werden. Bitte melden Sie sich an, wir versuchen es dann erneut.');
           return;
         }
         location.href = 'dashboard.html?registriert=1';

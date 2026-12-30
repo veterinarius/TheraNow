@@ -4,9 +4,10 @@
   <meta charset="UTF-8">
   <script src="../assets/lokal.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Meine Termine – TheraNow</title>
-  <meta name="description" content="Übersicht deiner kommenden und vergangenen Physiotherapie-Termine bei TheraNow.">
+  <title>Meine Termine – TheraNah</title>
+  <meta name="description" content="Übersicht Ihrer kommenden und vergangenen Physiotherapie-Termine bei TheraNah.">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="stylesheet" href="../assets/tokens.css">
   <link rel="stylesheet" href="../assets/site.css">
@@ -39,14 +40,14 @@
     .apt-item:hover{border-color:var(--border-strong);box-shadow:0 10px 26px rgba(23,48,44,.06)}
     .apt-item.past{opacity:.75}
     .apt-when{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:128px}
-    .status{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:850}
+    .status{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700}
     .status .led{width:8px;height:8px;border-radius:50%;background:var(--primary)}
     .status.confirmed{color:var(--primary-dark)}
     .status.done{color:var(--muted)}
     .status.done .led{background:var(--muted)}
     .status.cancelled{color:var(--danger)}
     .status.cancelled .led{background:var(--danger)}
-    .apt-when .date-big{font-size:22px;font-weight:900;color:var(--text);letter-spacing:-.4px}
+    .apt-when .date-big{font-size:22px;font-weight:700;color:var(--text);letter-spacing:-.4px}
     .apt-when .date-big small{font-size:12px;font-weight:700;color:var(--muted);margin-left:2px}
 
     .apt-info{flex:1;min-width:0}
@@ -55,7 +56,7 @@
     .apt-info p .sep{margin:0 6px;color:var(--border)}
 
     .apt-action{display:flex;align-items:center;gap:8px;flex-shrink:0}
-    .apt-action a,.apt-action button{border-radius:11px;padding:10px 16px;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap;transition:.2s}
+    .apt-action a,.apt-action button{border-radius:11px;padding:10px 16px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;transition:.2s}
     .apt-action .btn-details{background:var(--bg);color:var(--text);border:1px solid var(--border)}
     .apt-action .btn-details:hover{border-color:var(--border-strong)}
     .apt-action .btn-cancel{background:transparent;color:var(--danger);border:1px solid transparent}
@@ -88,7 +89,7 @@
 <body>
   <header>
     <div class="container nav">
-      <a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="TheraNow" width="163" height="34"></a>
+      <a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="TheraNah" width="159" height="34"></a>
       <div class="nav-links">
         <a href="meine-termine.html" class="active">Meine Termine</a>
         <a href="termin-suche.html">Termin suchen</a>
@@ -102,7 +103,7 @@
     <div class="container">
       <div class="page-head">
         <h1>Meine Termine</h1>
-        <p>Hier findest du alle kommenden und vergangenen Behandlungstermine im Überblick.</p>
+        <p>Hier finden Sie alle kommenden und vergangenen Behandlungstermine im Überblick.</p>
       </div>
 
       <section class="group">
@@ -126,19 +127,20 @@
   <footer class="site-footer site-footer--full">
     <div class="container site-footer-grid">
       <div class="site-footer-brand">
-        <a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="TheraNow" width="163" height="34"></a>
-        <p>Freie Therapietermine finden und direkt online buchen.</p>
+        <a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="TheraNah" width="159" height="34"></a>
+        <p>Freie Physiotherapie-Termine in Ihrer Nähe.</p>
       </div>
       <nav class="site-footer-col" aria-labelledby="footer-patienten">
-        <h2 id="footer-patienten">Patienten</h2>
+        <h2 id="footer-patienten">Patient:innen</h2>
         <ul>
-          <li><a href="termin-suche.html">Termine finden</a></li>
-          <li><a href="patient-login.html">Login</a></li>
+          <li><a href="termin-suche.html">Freie Termine finden</a></li>
+          <li><a href="patient-login.html">Anmelden</a></li>
         </ul>
       </nav>
       <nav class="site-footer-col" aria-labelledby="footer-praxen">
         <h2 id="footer-praxen">Praxen</h2>
         <ul>
+          <li><a href="../praxen.html">Für Praxen</a></li>
           <li><a href="../praxis/register.html">Praxis registrieren</a></li>
           <li><a href="../praxis/praxis-login.html">Praxis-Login</a></li>
         </ul>
@@ -156,7 +158,7 @@
       </nav>
     </div>
     <div class="container site-footer-bottom">
-      © <span id="year">2026</span> TheraNow
+      © <span id="year">2026</span> TheraNah
     </div>
   </footer>
 
@@ -190,7 +192,7 @@
     async function load() {
       const { data, error } = await supabase.rpc('my_appointments');
       if (error) {
-        document.getElementById('upcomingList').replaceChildren(el('div', { class: 'empty-state' }, 'Deine Termine konnten gerade nicht geladen werden. Bitte lade die Seite neu.'));
+        document.getElementById('upcomingList').replaceChildren(el('div', { class: 'empty-state' }, 'Ihre Termine konnten gerade nicht geladen werden. Bitte laden Sie die Seite neu.'));
         return;
       }
       const now = Date.now();
@@ -205,7 +207,7 @@
       const list = document.getElementById(listId);
       if (!items.length) {
         list.replaceChildren(el('div', { class: 'empty-state' },
-          isPast ? 'Noch keine vergangenen Termine.' : ['Du hast aktuell keine anstehenden Termine. ', el('a', { href: 'termin-suche.html' }, 'Jetzt Termin finden')]));
+          isPast ? 'Noch keine vergangenen Termine.' : ['Sie haben aktuell keine anstehenden Termine. ', el('a', { href: 'termin-suche.html' }, 'Jetzt Termin finden')]));
         return;
       }
       list.replaceChildren(...items.map(a => item(a, isPast)));
@@ -239,10 +241,10 @@
     }
 
     async function cancel(a) {
-      if (!confirm(`Möchtest du den Termin „${a.service_name}“ am ${dayMonth(a.starts_at)} um ${time(a.starts_at)} Uhr wirklich absagen?`)) return;
+      if (!confirm(`Möchten Sie den Termin „${a.service_name}“ am ${dayMonth(a.starts_at)} um ${time(a.starts_at)} Uhr wirklich absagen?`)) return;
       const { error } = await supabase.rpc('cancel_appointment', { p_appointment_id: a.appointment_id });
       if (error) {
-        showToast(error.hint === 'cancel_deadline_passed' ? 'Absage online nicht mehr möglich. Bitte wende dich direkt an die Praxis.' : 'Die Absage hat nicht geklappt. Bitte versuche es erneut.');
+        showToast(error.hint === 'cancel_deadline_passed' ? 'Absage online nicht mehr möglich. Bitte wenden Sie sich direkt an die Praxis.' : 'Die Absage hat nicht geklappt. Bitte versuchen Sie es erneut.');
       } else {
         showToast('Termin wurde abgesagt');
       }
@@ -252,7 +254,7 @@
     await load();
 
     if (new URLSearchParams(location.search).has('willkommen')) {
-      showToast('Dein Konto ist erstellt. Willkommen bei TheraNow!');
+      showToast('Ihr Konto ist erstellt. Willkommen bei TheraNah!');
     }
   </script>
 </body>

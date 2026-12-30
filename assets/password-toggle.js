@@ -1,4 +1,4 @@
-/* TheraNow: Augen-Button für Passwortfelder.
+/* TheraNah: Augen-Button für Passwortfelder.
    Setzt neben jedes <input type="password"> einen Button, der das Passwort in Klarschrift zeigt oder wieder verbirgt.
    Außerdem: Felder mit data-match="<id>" (z. B. „Passwort wiederholen“, „E-Mail wiederholen“) müssen dem Feld mit dieser id gleichen,
    sonst blockiert der Browser das Absenden und unter dem Feld erscheint ein Hinweis (Text über data-match-message anpassbar).

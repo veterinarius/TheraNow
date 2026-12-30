@@ -5,9 +5,10 @@
   <script src="assets/lokal.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Neues Passwort – TheraNow</title>
-  <meta name="description" content="Neues Passwort für dein TheraNow-Konto festlegen.">
+  <title>Neues Passwort – TheraNah</title>
+  <meta name="description" content="Neues Passwort für Ihr TheraNah-Konto festlegen.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="assets/tokens.css">
   <link rel="stylesheet" href="assets/site.css">
@@ -34,13 +35,13 @@
     form{display:flex;flex-direction:column;gap:18px}
     [hidden]{display:none !important}
     .field{display:flex;flex-direction:column;gap:9px}
-    .field label{font-size:14px;font-weight:800}
+    .field label{font-size:14px;font-weight:700}
     .control{height:52px;width:100%;border:1px solid var(--border);border-radius:13px;background:#fff;color:var(--text);padding:0 15px;outline:0}
     .control:focus{border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in srgb, var(--primary) 12%, transparent)}
     .forgot{align-self:flex-end;background:none;border:0;padding:4px 0;cursor:pointer;font-size:13px;font-weight:700;color:var(--primary-dark);margin-top:-8px}
     .forgot:hover{text-decoration:underline}
 
-    .button{border:0;border-radius:14px;background:var(--primary);color:#fff;height:52px;width:100%;font-weight:850;cursor:pointer;box-shadow:0 12px 26px color-mix(in srgb, var(--primary) 22%, transparent);transition:.2s}
+    .button{border:0;border-radius:14px;background:var(--primary);color:#fff;height:52px;width:100%;font-weight:700;cursor:pointer;box-shadow:0 12px 26px color-mix(in srgb, var(--primary) 22%, transparent);transition:.2s}
     .button:hover{background:var(--primary-dark);transform:translateY(-1px)}
 
 
@@ -55,7 +56,7 @@
 <body>
   <header>
     <div class="container nav">
-      <a class="logo" href="index.html"><img src="assets/logo.svg" alt="TheraNow" width="163" height="34"></a>
+      <a class="logo" href="index.html"><img src="assets/logo.svg" alt="TheraNah" width="159" height="34"></a>
       <a class="back" href="index.html">← Zur Startseite</a>
     </div>
   </header>
@@ -64,7 +65,7 @@
     <div class="container">
       <div class="intro">
         <h1>Neues Passwort</h1>
-        <p>Lege ein neues Passwort für dein TheraNow-Konto fest.</p>
+        <p>Legen Sie ein neues Passwort für Ihr TheraNah-Konto fest.</p>
       </div>
 
       <div class="auth-card">
@@ -88,7 +89,7 @@
 
   <footer class="site-footer">
     <div class="container site-footer-row" style="width:min(1080px,calc(100% - 40px))">
-      <span>© TheraNow</span>
+      <span>© TheraNah</span>
       <nav aria-label="Rechtliches">
         <a href="rechtliches/impressum.html">Impressum</a>
         <a href="rechtliches/datenschutz.html">Datenschutz</a>
@@ -124,7 +125,7 @@
       if (error) { setBusy(button, false); showAlert(alertEl, errorMessage(error)); return; }
       const account = await getAccount({ fresh: true });
       form.hidden = true;
-      showAlert(alertEl, 'Dein Passwort ist geändert. Du wirst weitergeleitet …', 'info');
+      showAlert(alertEl, 'Ihr Passwort ist geändert. Sie werden weitergeleitet …', 'info');
       setTimeout(() => { location.href = homeUrl(account?.profile.role); }, 1500);
     });
 

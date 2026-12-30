@@ -4,9 +4,10 @@
   <meta charset="UTF-8">
   <script src="../assets/lokal.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Freie Termine in deiner Nähe – TheraNow</title>
-  <meta name="description" content="Alle kurzfristig freien Physiotherapie-Termine in deiner Nähe – sortiert nach Verfügbarkeit, Entfernung oder Preis.">
+  <title>Freie Termine in Ihrer Nähe – TheraNah</title>
+  <meta name="description" content="Alle kurzfristig freien Physiotherapie-Termine in Ihrer Nähe – sortiert nach Verfügbarkeit, Entfernung oder Preis.">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="stylesheet" href="../assets/tokens.css">
   <link rel="stylesheet" href="../assets/site.css">
@@ -45,12 +46,12 @@
     .result-item{display:flex;align-items:center;gap:18px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:16px 18px;transition:.2s}
     .result-item:hover{border-color:var(--border-strong);box-shadow:0 10px 26px rgba(23,48,44,.06)}
     .ri-time{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:118px}
-    .status{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:850}
+    .status{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700}
     .status .led{width:8px;height:8px;border-radius:50%;background:var(--primary)}
     .status.limited .led{background:var(--warn)}
     .status.limited{color:var(--warn)}
     .status.open{color:var(--primary-dark)}
-    .ri-time .time-big{font-size:22px;font-weight:900;color:var(--text);letter-spacing:-.5px}
+    .ri-time .time-big{font-size:22px;font-weight:700;color:var(--text);letter-spacing:-.5px}
     .ri-time .time-big small{font-size:12px;font-weight:700;color:var(--muted);margin-left:2px}
 
     .ri-info{flex:1;min-width:0}
@@ -59,16 +60,16 @@
     .ri-info p .sep{margin:0 6px;color:var(--border)}
 
     .ri-action{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
-    .price{font-size:17px;font-weight:850}
-    .ri-action button,.ri-action .book-link{border:0;background:var(--text);color:#fff;border-radius:11px;padding:10px 16px;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap;transition:.2s}
+    .price{font-size:17px;font-weight:700}
+    .ri-action button,.ri-action .book-link{border:0;background:var(--text);color:#fff;border-radius:11px;padding:10px 16px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;transition:.2s}
     .ri-action button:hover,.ri-action .book-link:hover{background:var(--primary-dark)}
 
     .results-note{color:var(--muted);font-size:15px;padding:24px 2px}
     .empty-state{background:var(--surface);border:1px dashed var(--border-strong);border-radius:20px;padding:30px 22px;text-align:center;color:var(--muted);font-size:15px;line-height:1.5}
-    .empty-state a{color:var(--primary-dark);font-weight:800}
+    .empty-state a{color:var(--primary-dark);font-weight:700}
     .empty-state a:hover{text-decoration:underline}
-    .ri-info .tag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:var(--warn-bg);color:var(--warn);font-size:11px;font-weight:800;vertical-align:1px}
-    .load-more{display:block;margin:8px auto 0;background:#fff;border:1px solid var(--border);border-radius:13px;padding:13px 20px;font-weight:800;color:var(--text);cursor:pointer}
+    .ri-info .tag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:var(--warn-bg);color:var(--warn);font-size:11px;font-weight:700;vertical-align:1px}
+    .load-more{display:block;margin:8px auto 0;background:#fff;border:1px solid var(--border);border-radius:13px;padding:13px 20px;font-weight:700;color:var(--text);cursor:pointer}
     .load-more:hover{border-color:var(--border-strong)}
 
     .toast{position:fixed;right:20px;bottom:20px;background:var(--text);color:#fff;padding:14px 17px;border-radius:13px;box-shadow:var(--shadow);opacity:0;transform:translateY(15px);pointer-events:none;transition:.25s;z-index:50;font-size:13px}
@@ -84,7 +85,7 @@
       .ri-action{flex-direction:row;align-items:center;justify-content:space-between;width:100%;margin-top:8px}
     }
     /* Schrittanzeige im Buchungsablauf */
-    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:var(--accent);color:var(--primary-dark);font-size:13px;font-weight:800;margin-bottom:16px}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:var(--accent);color:var(--primary-dark);font-size:13px;font-weight:700;margin-bottom:16px}
     .dot{width:8px;height:8px;border-radius:50%;background:var(--primary)}
     .steps{display:flex;gap:6px;margin-bottom:26px}
     .steps span{flex:1;height:4px;border-radius:99px;background:var(--border)}
@@ -98,7 +99,7 @@
 <body>
   <header>
     <div class="container nav">
-      <a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="TheraNow" width="163" height="34"></a>
+      <a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="TheraNah" width="159" height="34"></a>
       <div class="nav-actions">
         <a class="back" href="termin-suche.html">← Zur Suche</a>
         <a class="auth-link" data-auth-link href="patient-login.html">Anmelden</a>
@@ -111,7 +112,7 @@
       <div class="eyebrow"><span class="dot"></span> Schritt 2 von 3</div>
       <div class="steps" aria-hidden="true"><span class="done"></span><span class="done"></span><span></span></div>
       <div class="results-head">
-        <h1 id="resultCount">Freie Termine <span>in deiner Nähe</span></h1>
+        <h1 id="resultCount">Freie Termine <span>in Ihrer Nähe</span></h1>
         <p class="search-summary" id="searchSummary"><a class="edit-search" href="termin-suche.html">Suche ändern</a></p>
       </div>
 
@@ -139,19 +140,20 @@
   <footer class="site-footer site-footer--full">
     <div class="container site-footer-grid">
       <div class="site-footer-brand">
-        <a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="TheraNow" width="163" height="34"></a>
-        <p>Freie Therapietermine finden und direkt online buchen.</p>
+        <a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="TheraNah" width="159" height="34"></a>
+        <p>Freie Physiotherapie-Termine in Ihrer Nähe.</p>
       </div>
       <nav class="site-footer-col" aria-labelledby="footer-patienten">
-        <h2 id="footer-patienten">Patienten</h2>
+        <h2 id="footer-patienten">Patient:innen</h2>
         <ul>
-          <li><a href="termin-suche.html">Termine finden</a></li>
-          <li><a href="patient-login.html">Login</a></li>
+          <li><a href="termin-suche.html">Freie Termine finden</a></li>
+          <li><a href="patient-login.html">Anmelden</a></li>
         </ul>
       </nav>
       <nav class="site-footer-col" aria-labelledby="footer-praxen">
         <h2 id="footer-praxen">Praxen</h2>
         <ul>
+          <li><a href="../praxen.html">Für Praxen</a></li>
           <li><a href="../praxis/register.html">Praxis registrieren</a></li>
           <li><a href="../praxis/praxis-login.html">Praxis-Login</a></li>
         </ul>
@@ -169,7 +171,7 @@
       </nav>
     </div>
     <div class="container site-footer-bottom">
-      © <span id="year">2026</span> TheraNow
+      © <span id="year">2026</span> TheraNah
     </div>
   </footer>
 
@@ -231,7 +233,7 @@
 
     if (!place) {
       heading.replaceChildren('Ort nicht gefunden');
-      message('Zu deiner Ortsangabe haben wir keinen Ort gefunden. Gib eine Postleitzahl oder einen Ortsnamen ein.');
+      message('Zu Ihrer Ortsangabe haben wir keinen Ort gefunden. Bitte geben Sie eine Postleitzahl oder einen Ortsnamen ein.');
     } else {
       const { data: slots, error } = await supabase.rpc('search_slots', {
         p_lat: place.lat, p_lng: place.lng, p_radius_km: radius, p_treatment: slug,
@@ -239,11 +241,11 @@
       });
       if (error) {
         heading.replaceChildren('Freie Termine');
-        message('Die Termine konnten gerade nicht geladen werden. Bitte versuche es gleich noch einmal.', false);
+        message('Die Termine konnten gerade nicht geladen werden. Bitte versuchen Sie es gleich noch einmal.', false);
       } else {
         heading.replaceChildren(slots.length === 1 ? '1 freier Termin ' : `${slots.length} freie Termine `, el('span', {}, `in der Nähe von ${place.label}`));
         if (!slots.length) {
-          message('Keine freien Termine gefunden. Vergrößere den Umkreis oder wähle einen anderen Tag.');
+          message('Für diese Suche gibt es gerade keine freien Termine. Vergrößern Sie den Umkreis oder wählen Sie einen anderen Tag.');
         } else {
           render(slots, place);
         }
