@@ -140,7 +140,7 @@
 
     bindForm(field('dataForm'), async () => {
       const data = { first_name: value('firstName'), last_name: value('lastName'), phone: value('phone') || null };
-      if (!data.first_name || !data.last_name) throw new ProfileError('Bitte fülle alle Pflichtfelder aus.');
+      if (!data.first_name || !data.last_name) throw new ProfileError('Bitte füllen Sie alle Pflichtfelder aus.');
       fill(unwrap(await supabase.from('profiles').update(data).eq('id', account.user.id).select('first_name, last_name, phone').single()));
       await renderAuthUi(await getAccount({ fresh: true }));
       return 'Ihre Daten sind gespeichert.';

@@ -113,8 +113,16 @@
                 <input class="control" id="ansprechpartner" name="ansprechpartner" type="text" placeholder="Anna Beispiel" required>
               </div>
               <div class="field full">
-                <label for="adresse">Adresse<span class="req" aria-hidden="true">*</span></label>
-                <input class="control" id="adresse" name="adresse" type="text" placeholder="Musterstraße 12, 10115 Berlin" required>
+                <label for="strasse">Straße und Hausnummer<span class="req" aria-hidden="true">*</span></label>
+                <input class="control" id="strasse" name="strasse" type="text" autocomplete="address-line1" maxlength="200" placeholder="Musterstraße 12" required>
+              </div>
+              <div class="field">
+                <label for="plz">Postleitzahl<span class="req" aria-hidden="true">*</span></label>
+                <input class="control" id="plz" name="plz" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" pattern="[0-9]{5}" title="Fünfstellige Postleitzahl" placeholder="10115" required>
+              </div>
+              <div class="field">
+                <label for="stadt">Stadt<span class="req" aria-hidden="true">*</span></label>
+                <input class="control" id="stadt" name="stadt" type="text" autocomplete="address-level2" maxlength="100" placeholder="Berlin" required>
               </div>
               <div class="field">
                 <label for="telefon">Telefon<span class="req" aria-hidden="true">*</span></label>
@@ -145,7 +153,7 @@
             <label class="choice"><input type="checkbox" name="leistung" value="Wärmetherapie"><span>Wärmetherapie</span></label>
             <label class="choice"><input type="checkbox" name="leistung" value="Kinesiotaping"><span>Kinesiotaping</span></label>
           </div>
-          <p class="field-error" id="leistungenError" role="alert" hidden>Bitte wähle mindestens eine Leistung aus.</p>
+          <p class="field-error" id="leistungenError" role="alert" hidden>Bitte wählen Sie mindestens eine Leistung aus.</p>
           <div class="field service-other">
             <label for="leistungSonstige">Weitere Leistungen <span style="font-weight:600;color:var(--muted)">(optional)</span></label>
             <input class="control" id="leistungSonstige" name="leistungSonstige" type="text" placeholder="z. B. Osteopathie, Beckenbodentraining">
@@ -237,7 +245,7 @@
     const leistungenError = document.getElementById('leistungenError');
     function checkLeistungen(){
       const ok = leistungen.some(box => box.checked);
-      leistungErste.setCustomValidity(ok ? '' : 'Bitte wähle mindestens eine Leistung aus.');
+      leistungErste.setCustomValidity(ok ? '' : 'Bitte wählen Sie mindestens eine Leistung aus.');
       if (ok) leistungenError.hidden = true;
     }
     leistungen.forEach(box => box.addEventListener('change', checkLeistungen));
@@ -260,7 +268,7 @@
   </script>
 
   <script type="module">
-    import { supabase, getAccount, completePracticeRegistration, isExistingAccountSignup, pageUrl, errorMessage, showAlert, setBusy, TERMS_VERSION } from '../assets/auth.js';
+    import { supabase, getAccount, completePracticeRegistration, wirePostalCode, checkPostalCode, isExistingAccountSignup, pageUrl, errorMessage, showAlert, setBusy, TERMS_VERSION } from '../assets/auth.js';
 
     // Kästchen-Werte entsprechen den Namen im Behandlungskatalog (Tabelle treatments).
     const TREATMENT_SLUGS = {
@@ -275,9 +283,13 @@
     };
     const alertEl = document.getElementById('registerAlert');
 
+    const plzInput = document.getElementById('plz');
+    wirePostalCode(plzInput, document.getElementById('stadt'));
+
     form.addEventListener('submit', async event => {
       event.preventDefault();
       showAlert(alertEl, '');
+      if (!await checkPostalCode(plzInput, document.getElementById('stadt'))) { plzInput.reportValidity(); return; }
       const data = new FormData(form);
       const value = name => (data.get(name) || '').toString().trim();
       const contact = value('ansprechpartner');
@@ -288,7 +300,9 @@
       const pendingPractice = {
         name: value('praxisname'),
         contact_person: contact,
-        address: value('adresse'),
+        street: value('strasse'),
+        postal_code: value('plz'),
+        city: value('stadt'),
         phone: value('telefon'),
         email: value('praxisEmail'),
         website: value('website'),
@@ -319,7 +333,7 @@
 
       if (isExistingAccountSignup(result)) {
         setBusy(button, false);
-        showAlert(alertEl, 'Für diese E-Mail-Adresse gibt es bereits ein Konto. Ein Konto kann nur eine Rolle haben: Nutze für den Praxiszugang bitte eine andere E-Mail-Adresse.');
+        showAlert(alertEl, 'Für diese E-Mail-Adresse gibt es bereits ein Konto. Ein Konto kann nur eine Rolle haben. Bitte nutzen Sie für den Praxiszugang eine andere E-Mail-Adresse.');
         alertEl.scrollIntoView({ block: 'center', behavior: 'smooth' });
         document.getElementById('zugangEmail').focus({ preventScroll: true });
         return;

@@ -60,7 +60,7 @@ async function loadAccount() {
   if (!session) return null;
   const { data: profile, error } = await supabase
     .from('profiles')
-    .select('id, role, first_name, last_name, phone')
+    .select('id, role, first_name, last_name, phone, postal_code')
     .eq('id', session.user.id)
     .single();
   if (error || !profile) return null;
@@ -162,6 +162,46 @@ export async function renderAuthUi(account) {
   });
 }
 
+// --- Postleitzahl ---------------------------------------------------------------
+
+/** Orte zu einer fünfstelligen PLZ aus der PLZ-Tabelle (leer, wenn es die PLZ nicht gibt).
+    Wirft bei Netzwerkfehlern, damit eine fehlende Verbindung nicht als „unbekannte PLZ“ gemeldet wird. */
+export async function placesForPostalCode(plz) {
+  if (!/^\d{5}$/.test(plz)) return [];
+  const { data, error } = await supabase.from('postal_codes').select('place_name').eq('postal_code', plz);
+  if (error) throw error;
+  return [...new Set((data || []).map(r => r.place_name))];
+}
+
+/** PLZ-Feld prüfen; ist ein Stadtfeld angegeben und leer, wird es mit dem Ort zur PLZ gefüllt.
+    Gibt true zurück, wenn die PLZ gültig ist. Meldung erscheint als Browser-Hinweis am Feld. */
+export async function checkPostalCode(plzInput, cityInput = null) {
+  const plz = plzInput.value.trim();
+  plzInput.setCustomValidity('');
+  if (!plz) return false;
+  if (!/^\d{5}$/.test(plz)) {
+    plzInput.setCustomValidity('Bitte geben Sie eine fünfstellige Postleitzahl ein.');
+    return false;
+  }
+  let places;
+  try { places = await placesForPostalCode(plz); } catch { return true; } // offline: Server prüft beim Speichern
+  if (!places.length) {
+    plzInput.setCustomValidity('Diese Postleitzahl kennen wir nicht. Bitte prüfen Sie die Eingabe.');
+    return false;
+  }
+  // Große Städte führen Stadtteile als eigene Orte ("Hamburg", "Hamburg Rotherbaum"): dann den Stadtnamen nehmen.
+  const [shortest] = [...places].sort((x, y) => x.length - y.length);
+  const city = places.every(p => p === shortest || p.startsWith(shortest + ' ')) ? shortest : null;
+  if (cityInput && !cityInput.value.trim() && city) cityInput.value = city;
+  return true;
+}
+
+/** Verknüpft PLZ- und Stadtfeld: prüft beim Verlassen des Feldes und füllt die Stadt vor. */
+export function wirePostalCode(plzInput, cityInput = null) {
+  plzInput.addEventListener('input', () => plzInput.setCustomValidity(''));
+  plzInput.addEventListener('change', () => checkPostalCode(plzInput, cityInput));
+}
+
 // --- Praxis-Registrierung abschließen ----------------------------------------
 
 /** Legt die Praxis an, deren Daten bei der Registrierung in user_metadata.pending_practice gespeichert wurden.
@@ -177,18 +217,25 @@ export async function completePracticeRegistration(account) {
   const pending = account.user.user_metadata?.pending_practice;
   if (!pending) return { done: false, missing: true };
 
+  // Registrierungen von vor dem 30.12.2026 haben nur eine einzeilige Adresse ("Straße, PLZ Stadt").
+  let { street, postal_code: postalCode, city } = pending;
+  if (!street && pending.address) {
+    const m = pending.address.trim().match(/^(.+?),?\s+(\d{5})\s+(.+)$/);
+    if (m) [, street, postalCode, city] = m;
+  }
+
   const { error } = await supabase.rpc('register_practice', {
     p_name: pending.name,
     p_contact_person: pending.contact_person,
-    p_address: pending.address,
+    p_street: street || '',
+    p_postal_code: postalCode || '',
+    p_city: city || '',
     p_phone: pending.phone,
     p_email: pending.email,
     p_website: pending.website || null,
     p_treatments: pending.treatments || [],
     p_other_service: pending.other_service || null,
     p_terms_version: pending.terms_version || TERMS_VERSION,
-    p_lat: null,
-    p_lng: null,
   });
   if (error) return { done: false, error };
   await supabase.auth.updateUser({ data: { pending_practice: null } });
@@ -213,8 +260,8 @@ const MESSAGES = {
   weak_password: 'Das Passwort ist zu schwach. Bitte nutzen Sie mindestens 8 Zeichen.',
   same_password: 'Das neue Passwort muss sich vom bisherigen unterscheiden.',
   email_address_invalid: 'Diese E-Mail-Adresse wird nicht akzeptiert.',
-  over_email_send_rate_limit: 'Es wurden gerade zu viele E-Mails verschickt. Bitte versuche es in ein paar Minuten erneut.',
-  over_request_rate_limit: 'Zu viele Versuche. Bitte warte kurz und versuche es dann erneut.',
+  over_email_send_rate_limit: 'Es wurden gerade zu viele E-Mails verschickt. Bitte versuchen Sie es in ein paar Minuten erneut.',
+  over_request_rate_limit: 'Zu viele Versuche. Bitte warten Sie kurz und versuchen Sie es dann erneut.',
   signup_disabled: 'Die Registrierung ist gerade nicht möglich.',
   otp_expired: 'Der Link ist abgelaufen. Bitte fordere einen neuen an.',
 };
@@ -223,11 +270,12 @@ const MESSAGES = {
 export function errorMessage(error) {
   if (!error) return '';
   if (error.code && MESSAGES[error.code]) return MESSAGES[error.code];
+  if (error.hint === 'unknown_postal_code') return 'Diese Postleitzahl kennen wir nicht. Bitte prüfen Sie die Adresse.';
   if (/invalid login credentials/i.test(error.message)) return MESSAGES.invalid_credentials;
   if (/email not confirmed/i.test(error.message)) return MESSAGES.email_not_confirmed;
   if (/already registered/i.test(error.message)) return MESSAGES.user_already_exists;
   if (/failed to fetch|network/i.test(error.message)) return 'Keine Verbindung zum Server. Bitte prüfen Sie Ihre Internetverbindung.';
-  return 'Das hat leider nicht geklappt. Bitte versuche es erneut.';
+  return 'Das hat leider nicht geklappt. Bitte versuchen Sie es erneut.';
 }
 
 /** Zeigt eine Meldung in einem .form-alert-Element (oder blendet es aus, wenn message leer ist). */

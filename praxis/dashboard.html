@@ -234,7 +234,7 @@
         el('td', { class: 'leistung' }, slot.services?.name || ''),
         el('td', {}, el('span', { class: `pill ${practice?.status === 'verified' ? 'markt' : 'frei'}` }, el('span', { class: 'led' }),
           practice?.status === 'verified' ? 'Marktplatz' : 'Frei'))
-      )) : [el('tr', {}, el('td', { colspan: 3, class: 'muted-cell' }, freeError ? 'Die freien Termine konnten nicht geladen werden. Bitte lade die Seite neu.' : 'Keine kommenden freien Termine.'))]));
+      )) : [el('tr', {}, el('td', { colspan: 3, class: 'muted-cell' }, freeError ? 'Die freien Termine konnten nicht geladen werden. Bitte laden Sie die Seite neu.' : 'Keine kommenden freien Termine.'))]));
 
     // Nächste Buchungen (ab jetzt)
     const { data: booked } = await supabase

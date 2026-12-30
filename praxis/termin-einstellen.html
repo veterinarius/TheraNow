@@ -324,7 +324,7 @@
       setBusy(button, false);
       if (error) {
         showAlert(formAlert, error.code === '23P01'
-          ? `${data.get('therapeut')} hat zu dieser Zeit schon einen Termin. Bitte wähle eine andere Zeit.`
+          ? `${data.get('therapeut')} hat zu dieser Zeit schon einen Termin. Bitte wählen Sie eine andere Zeit.`
           : 'Der Termin konnte nicht gespeichert werden. Bitte prüfen Sie Ihre Angaben.');
         formAlert.scrollIntoView({ block: 'center', behavior: 'smooth' });
         return;

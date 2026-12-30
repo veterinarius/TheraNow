@@ -66,9 +66,17 @@
             <input class="control" id="contact" type="text" autocomplete="name" maxlength="150" required>
           </div>
           <div class="field">
-            <label for="address">Adresse<span class="req" aria-hidden="true">*</span></label>
-            <input class="control" id="address" type="text" maxlength="300" aria-describedby="addressHint" required>
-            <span class="field-hint" id="addressHint">Mit Postleitzahl, z. B. Musterstraße 12, 10115 Berlin. Sie bestimmt, wo Ihre Praxis in der Suche erscheint.</span>
+            <label for="street">Straße und Hausnummer<span class="req" aria-hidden="true">*</span></label>
+            <input class="control" id="street" type="text" autocomplete="address-line1" minlength="2" maxlength="200" required>
+          </div>
+          <div class="field half">
+            <label for="postalCode">Postleitzahl<span class="req" aria-hidden="true">*</span></label>
+            <input class="control" id="postalCode" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" pattern="[0-9]{5}" title="Fünfstellige Postleitzahl" aria-describedby="postalHint" required>
+            <span class="field-hint" id="postalHint">Sie bestimmt, wo Ihre Praxis in der Suche erscheint.</span>
+          </div>
+          <div class="field half">
+            <label for="city">Stadt<span class="req" aria-hidden="true">*</span></label>
+            <input class="control" id="city" type="text" autocomplete="address-level2" minlength="2" maxlength="100" required>
           </div>
           <div class="field half">
             <label for="phone">Telefon<span class="req" aria-hidden="true">*</span></label>
@@ -183,14 +191,14 @@
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 
   <script type="module">
-    import { supabase, requireRole, getAccount, renderAuthUi, showAlert, practiceStatusNotice } from '../assets/auth.js';
+    import { supabase, requireRole, getAccount, renderAuthUi, showAlert, practiceStatusNotice, wirePostalCode, checkPostalCode } from '../assets/auth.js';
     import { bindForm, setupAccess, unwrap, ProfileError } from '../assets/profil.js';
     import { el } from '../assets/format.js';
 
     const account = await requireRole('practice');
     const field = id => document.getElementById(id);
     const value = id => field(id).value.trim();
-    const COLUMNS = 'id, name, contact_person, address, phone, email, website, status, status_reason, verified_at';
+    const COLUMNS = 'id, name, contact_person, address, street, postal_code, city, phone, email, website, status, status_reason, verified_at';
 
     setupAccess(account, 'praxis/profil.html');
 
@@ -201,7 +209,8 @@
     if (practice) {
       fill();
       field('name').addEventListener('input', warnRecheck);
-      field('address').addEventListener('input', warnRecheck);
+      for (const id of ['street', 'postalCode', 'city']) field(id).addEventListener('input', warnRecheck);
+      wirePostalCode(field('postalCode'));
       bindForm(field('dataForm'), savePractice);
       try {
         await loadServices();
@@ -220,7 +229,9 @@
     function fill() {
       field('name').value = practice.name || '';
       field('contact').value = practice.contact_person || '';
-      field('address').value = practice.address || '';
+      field('street').value = practice.street || '';
+      field('postalCode').value = practice.postal_code || '';
+      field('city').value = practice.city || '';
       field('phone').value = practice.phone || '';
       field('email').value = practice.email || '';
       field('website').value = practice.website || '';
@@ -233,25 +244,27 @@
     // Warnung schon vor dem Speichern. Die Regel selbst setzt die Datenbank durch (practices_recheck_on_change).
     function warnRecheck() {
       const norm = text => (text || '').trim().replace(/\s+/g, ' ');
-      const changed = norm(field('name').value) !== norm(practice.name) || norm(field('address').value) !== norm(practice.address);
+      const changed = norm(field('name').value) !== norm(practice.name)
+        || norm(field('street').value) !== norm(practice.street)
+        || norm(field('postalCode').value) !== norm(practice.postal_code)
+        || norm(field('city').value) !== norm(practice.city);
       field('recheckWarning').hidden = !(practice.status === 'verified' && changed);
     }
 
     async function savePractice() {
       const data = {
-        name: value('name'), contact_person: value('contact'), address: value('address'),
+        name: value('name'), contact_person: value('contact'),
+        street: value('street'), postal_code: value('postalCode'), city: value('city'),
         phone: value('phone'), email: value('email').toLowerCase(), website: value('website') || null
       };
-      if (data.name.length < 2 || !data.contact_person || !data.address || !data.phone) throw new ProfileError('Bitte fülle alle Pflichtfelder aus.');
+      if (data.name.length < 2 || !data.contact_person || !data.street || !data.postal_code || !data.city || !data.phone) {
+        throw new ProfileError('Bitte füllen Sie alle Pflichtfelder aus.');
+      }
 
       // Die Datenbank leitet den Standort für die Umkreissuche aus der PLZ ab. Ohne gültige PLZ bliebe der alte Standort stehen.
-      if (data.address !== practice.address) {
-        const plz = data.address.match(/(?<![0-9A-Za-z])[0-9]{5}(?![0-9A-Za-z])/)?.[0];
-        const known = plz && unwrap(await supabase.from('postal_codes').select('postal_code').eq('postal_code', plz).limit(1)).length;
-        if (!known) {
-          field('address').focus();
-          throw new ProfileError('Bitte gib die Adresse mit einer gültigen Postleitzahl an, z. B. Musterstraße 12, 10115 Berlin.');
-        }
+      if (data.postal_code !== practice.postal_code && !await checkPostalCode(field('postalCode'))) {
+        field('postalCode').focus();
+        throw new ProfileError('Diese Postleitzahl kennen wir nicht. Bitte prüfen Sie die Eingabe.');
       }
 
       const saved = unwrap(await supabase.from('practices').update(data).eq('id', practice.id).select(COLUMNS).single());
@@ -296,7 +309,7 @@
       // Schon vorhandene Leistung nicht doppelt anlegen, sondern auswählen.
       const same = extra && boxes.find(b => b.dataset.name.toLowerCase() === extra.toLowerCase());
       if (same) same.checked = true;
-      if (!extra && !boxes.some(b => b.checked)) throw new ProfileError('Bitte wähle mindestens eine Leistung aus.');
+      if (!extra && !boxes.some(b => b.checked)) throw new ProfileError('Bitte wählen Sie mindestens eine Leistung aus.');
 
       const services = unwrap(await supabase.from('services').select('id, treatment_slug, active').eq('practice_id', practice.id));
       const on = [], off = [], add = [];

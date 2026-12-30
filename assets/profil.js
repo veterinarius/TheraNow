@@ -74,7 +74,7 @@ export function setupAccess(account, page) {
 
   const alertEl = emailForm.querySelector('.form-alert');
   if (linkResult.has('error_code')) {
-    showAlert(alertEl, 'Der Bestätigungslink ist ungültig oder abgelaufen. Bitte ändere die E-Mail-Adresse erneut.');
+    showAlert(alertEl, 'Der Bestätigungslink ist ungültig oder abgelaufen. Bitte ändern Sie die E-Mail-Adresse erneut.');
   } else if (account.user.new_email) {
     showAlert(alertEl, pendingText(account.user.new_email), 'info');
   } else if (linkResult.get('type') === 'email_change') {

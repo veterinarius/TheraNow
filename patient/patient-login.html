@@ -136,6 +136,10 @@
             <input class="control" id="mobile" name="mobile" type="tel" autocomplete="tel" placeholder="+49 151 23456789" required>
           </div>
           <div class="field">
+            <label for="postalCode">Postleitzahl<span class="req" aria-hidden="true">*</span></label>
+            <input class="control" id="postalCode" name="postalCode" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" pattern="[0-9]{5}" title="Fünfstellige Postleitzahl" placeholder="20146" required>
+          </div>
+          <div class="field">
             <label for="registerPassword">Passwort<span class="req" aria-hidden="true">*</span></label>
             <input class="control" id="registerPassword" name="password" type="password" autocomplete="new-password" placeholder="Mindestens 8 Zeichen" minlength="8" required>
           </div>
@@ -245,7 +249,7 @@
 
   <script type="module">
     import {
-      supabase, getAccount, signOut, homeUrl, pageUrl, safeReturn, errorMessage, showAlert, setBusy, isExistingAccountSignup, TERMS_VERSION
+      supabase, getAccount, signOut, homeUrl, pageUrl, safeReturn, errorMessage, showAlert, setBusy, isExistingAccountSignup, wirePostalCode, checkPostalCode, TERMS_VERSION
     } from '../assets/auth.js';
 
     const urlParams = new URLSearchParams(location.search);
@@ -349,9 +353,13 @@
     });
 
     // Die AGB-Zustimmung wird mit Version und Zeitpunkt gespeichert (Trigger in der Datenbank).
+    const postalInput = document.getElementById('postalCode');
+    wirePostalCode(postalInput);
+
     registerForm.addEventListener('submit', async e => {
       e.preventDefault();
       showAlert(registerAlert, '');
+      if (!await checkPostalCode(postalInput)) { postalInput.reportValidity(); return; }
       const button = registerForm.querySelector('button[type="submit"]');
       const email = document.getElementById('registerEmail').value.trim();
 
@@ -370,6 +378,7 @@
             first_name: document.getElementById('firstName').value.trim(),
             last_name: document.getElementById('lastName').value.trim(),
             phone: document.getElementById('mobile').value.trim(),
+            postal_code: postalInput.value.trim(),
             terms_version: TERMS_VERSION
           }
         }
