@@ -11,18 +11,29 @@ def mark(c1, c2):
             f'<circle cx="{DOT[0]}" cy="{DOT[1]}" r="{DOT[2]}" fill="{c2}"/>')
 # Schriftzug: Versalhöhe 25 Einheiten (Zeichen ca. 1,8-mal so hoch), Grundlinie mittig zum Zeichen
 cap = 25; s = cap / wm["capHeight"]; base = 46.25; tx = 75.5
-def word(c):
-    return f'<path transform="translate({tx} {base}) scale({s:.6f})" d="{wm["d"]}" fill="{c}"/>'
-right = tx + wm['advance'] * s
+# Optionaler zweiter Teil (wm2.json): eigene Schrift und Farbe, z. B. „Nah“ in Telma
+wm2 = json.load(open(f'{S}/wm2.json')) if os.path.exists(f'{S}/wm2.json') else None
+REL = 1.05   # Schriftgröße des zweiten Teils relativ zum ersten (em zu em)
+GAP = 0.012  # Abstand in em des ersten Teils
+if wm2:
+    em1 = wm['upm'] * s
+    s2 = REL * em1 / wm2['upm']
+    tx2 = tx + wm['advance'] * s + GAP * em1
+def word(c, c2=None):
+    out = f'<path transform="translate({tx} {base}) scale({s:.6f})" d="{wm["d"]}" fill="{c}"/>'
+    if wm2:
+        out += f'<path transform="translate({tx2:.3f} {base}) scale({s2:.6f})" d="{wm2["d"]}" fill="{c2 or c}"/>'
+    return out
+right = (tx2 + wm2['advance'] * s2) if wm2 else (tx + wm['advance'] * s)
 pad = 4
 vb_lock = f'{7-pad} {11.5-pad} {right-7+2*pad:.2f} {56-11.5+2*pad}'
 vb_mark = f'{7-pad} {11.5-pad} {57.5-7+2*pad} {56-11.5+2*pad}'
 def svg(vb, inner, title):
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}" role="img" aria-label="{title}"><title>{title}</title>{inner}</svg>\n'
 G, D, N, W = '#0c7f6d', '#17302c', '#5fd3b8', '#ffffff'
-var = {'farbig':(G,D,D), 'negativ':(N,W,W), 'mono-dunkel':(D,D,D), 'mono-hell':(W,W,W)}
-for k,(c1,c2,ct) in var.items():
-    open(f'{OUT}/{SLUG}-logo-{k}.svg','w').write(svg(vb_lock, mark(c1,c2)+word(ct), NAME))
+var = {'farbig':(G,D,D,G), 'negativ':(N,W,W,N), 'mono-dunkel':(D,D,D,D), 'mono-hell':(W,W,W,W)}
+for k,(c1,c2,ct,ct2) in var.items():
+    open(f'{OUT}/{SLUG}-logo-{k}.svg','w').write(svg(vb_lock, mark(c1,c2)+word(ct,ct2), NAME))
     open(f'{OUT}/{SLUG}-zeichen-{k}.svg','w').write(svg(vb_mark, mark(c1,c2), NAME))
 # Favicon: eigenes, vereinfachtes Badge (dickere Spitze, kräftigerer Stamm, Punkt verschmilzt)
 fav = (f'<rect width="64" height="64" rx="14" fill="{G}"/>'
