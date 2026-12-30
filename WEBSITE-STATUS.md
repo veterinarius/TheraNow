@@ -10,7 +10,7 @@ Status: ✅ erledigt · 🔄 läuft · ⬜ offen
 | 1 | Fundament | ✅ | 29.12.2026 |
 | 2 | Recherche | ✅ | 30.12.2026 |
 | 3 | Texte | ✅ | 30.12.2026 |
-| 4 | Design-Richtung | 🔄 | 30.12.2026 |
+| 4 | Design-Richtung | ✅ | 30.12.2026 |
 | 5 | Bauen | ⬜ | |
 | 6 | Prüfen und Feinschliff | ⬜ | |
 | 7 | Livegang | ⬜ | |
@@ -56,6 +56,8 @@ Auffällig: Im Code kommen auch Gewichte 750–900 von General Sans vor, geladen
 - 30.12.2026: Phase 2 abgenommen.
 - 30.12.2026: Phase 3 abgenommen („Texte passen“), offene Fragen in `texte.md` G bleiben offen.
 - 30.12.2026: Vorgaben für Phase 4 (angeregt von terminzauber.de): zwei gleichwertige, gefüllte Rollen-Buttons oben rechts, „Patient:innen“ (dunkel, führt zur Anmeldung) und „Praxen“ (grün, führt zu „Für Praxen“). Zweiter Teil des Namens in eigener Schrift: „Nah“ in Telma 500 (Fontshare), grün. Auswahl in `logo/entwuerfe/runde-3/vorschau.html`.
+- 30.12.2026: **Design-Richtung gewählt: „The usual“**, der klare Kategorie-Standard (ausgelost und gezeigt waren außerdem „Bewegungszeichen“ und „Terminkarte“). Fast weißer Grund mit Grünstich, weiße Flächen mit Haarlinien, Grün nur für Handlungen, Zodiak-Überschrift mittig, Suchleiste mit drei Feldern, Häkchenzeile, drei Schritt-Karten, Rollen-Buttons oben rechts. Messlatte für die Verarbeitung: ottonova. Richtungsvertrag in `.impeccable/surfaces/index-html.md` (lokal, nicht im Repository), Entwurf des ersten Bildschirms in `.impeccable/mocks/decision/canon.html`.
+- 30.12.2026: Phase 4 abgenommen.
 - 30.12.2026: TheraNow ist für Patient:innen kostenlos.
 - 30.12.2026: Zum Start nur privat Versicherte und Selbstzahler; gesetzlich Versicherte später. Die Startseite darf „gesetzlich & privat“ nicht mehr behaupten.
 - 30.12.2026: Heilpraktiker-Erlaubnis (Physiotherapie) laut Person vorhanden. Behandlung ohne Verordnung darf erwähnt werden, aber nur als Angabe der jeweiligen Praxis, nicht als Zusage für alle Termine.
