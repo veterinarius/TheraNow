@@ -139,7 +139,7 @@
     <!-- So funktioniert's -->
     <section class="section section--white" id="so-funktionierts" aria-labelledby="ablauf-titel">
       <div class="container split">
-        <div class="reveal">
+        <div>
           <h2 id="ablauf-titel">So buchen Sie einen freien Termin</h2>
           <ol class="path path--v">
             <li><span class="num" aria-hidden="true">1</span><h3>Suchen</h3><p>Wählen Sie Behandlung, Ort und Tag. Angezeigt werden nur Termine, die noch frei sind.</p></li>
@@ -151,20 +151,20 @@
           </div>
         </div>
 
-        <figure class="slot-demo reveal" aria-label="Beispiel für freie Termine in der Suche">
+        <figure class="slot-demo" aria-label="Beispiel für freie Termine in der Suche">
           <div class="slot">
             <time>16:30</time>
-            <div class="slot-main"><b>Krankengymnastik</b><span>Praxis am Hafen · Therapeutin A. Berg · 1,4 km</span></div>
+            <div class="slot-main"><b>Krankengymnastik</b><span>Praxis am Hafen · Therapeutin A.&nbsp;Berg · 1,4&nbsp;km</span></div>
             <div class="slot-price"><b>52 €</b><span>30 Min.</span></div>
           </div>
           <div class="slot">
             <time>17:15</time>
-            <div class="slot-main"><b>Manuelle Therapie</b><span>Physio im Viertel · Therapeut J. Roth · 2,1 km</span></div>
+            <div class="slot-main"><b>Manuelle Therapie</b><span>Physio im Viertel · Therapeut J.&nbsp;Roth · 2,1&nbsp;km</span></div>
             <div class="slot-price"><b>68 €</b><span>30 Min.</span></div>
           </div>
           <div class="slot">
             <time>18:00</time>
-            <div class="slot-main"><b>Lymphdrainage</b><span>Praxis Nordpark · Therapeutin L. Kaya · 2,8 km</span></div>
+            <div class="slot-main"><b>Lymphdrainage</b><span>Praxis Nordpark · Therapeutin L.&nbsp;Kaya · 2,8&nbsp;km</span></div>
             <div class="slot-price"><b>61 €</b><span>45 Min.</span></div>
           </div>
           <figcaption class="demo-note">Beispiel: So sieht ein freier Termin in der Suche aus. Keine echten Praxen.</figcaption>
@@ -174,24 +174,23 @@
 
     <!-- Geprüfte Praxen -->
     <section class="section section--mint" aria-labelledby="pruefung-titel">
-      <div class="container verify reveal">
-        <div class="seal" aria-hidden="true"><svg><use href="#i-shield"/></svg></div>
+      <div class="container verify">
         <div class="verify-text">
           <h2 id="pruefung-titel">Nur geprüfte Praxen</h2>
           <p>Jede Praxis registriert sich bei TheraNah. Wir prüfen sie, bevor ihre Termine in der Suche erscheinen. Ändert eine Praxis später ihren Namen oder ihre Adresse, prüfen wir erneut.</p>
           <p>Die Termine stellen die Praxen selbst ein. Sobald ein Termin gebucht ist, verschwindet er aus der Suche.</p>
-          <ul class="states" aria-label="Weg einer Praxis in die Suche">
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Registriert</li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Von uns geprüft</li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Termine in der Suche</li>
-          </ul>
         </div>
+        <ol class="states" aria-label="Weg einer Praxis in die Suche">
+          <li><span class="dot" aria-hidden="true"><svg><use href="#i-praxis"/></svg></span><div><b>Registriert</b><span class="note">Die Praxis trägt Adresse und Behandlungen ein.</span></div></li>
+          <li><span class="dot" aria-hidden="true"><svg><use href="#i-shield"/></svg></span><div><b>Von uns geprüft</b><span class="note">Erst danach ist sie für Patient:innen sichtbar.</span></div></li>
+          <li><span class="dot" aria-hidden="true"><svg><use href="#i-check"/></svg></span><div><b>Termine in der Suche</b><span class="note">Freie Termine erscheinen, gebuchte verschwinden.</span></div></li>
+        </ol>
       </div>
     </section>
 
     <!-- Behandlungen -->
     <section class="section" aria-labelledby="behandlungen-titel">
-      <div class="container reveal">
+      <div class="container">
         <h2 id="behandlungen-titel">Behandlungen mit freien Terminen</h2>
         <ul class="treatments">
           <li><a href="patient/termin-suche.html?behandlung=physiotherapie">Physiotherapie<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
@@ -210,11 +209,11 @@
     <!-- Häufige Fragen -->
     <section class="section section--white" id="fragen" aria-labelledby="fragen-titel">
       <div class="container faq-grid">
-        <div class="reveal">
+        <div>
           <h2 id="fragen-titel">Häufige Fragen</h2>
           <p class="lead">Kurze Antworten zu Kosten, Verordnung, Absage und Ihren Daten.</p>
         </div>
-        <div class="faq reveal">
+        <div class="faq">
           <details><summary>Was kostet TheraNah für mich?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Nichts. Für Patient:innen ist TheraNah kostenlos. Sie bezahlen nur die Behandlung, und zwar bei der Praxis. Den Preis sehen Sie vor dem Buchen am Termin.</p></details>
           <details><summary>Wer kann über TheraNah buchen?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Das Angebot ist für Privatversicherte und Selbstzahler gedacht. Gesetzlich Versicherte können buchen, wenn sie die Behandlung selbst bezahlen.</p></details>
           <details><summary>Brauche ich eine ärztliche Verordnung?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Mit Verordnung, etwa einem Privatrezept, bringen Sie diese zum Termin mit. Ohne Verordnung dürfen nur Therapeut:innen behandeln, die eine Heilpraktiker-Erlaubnis für Physiotherapie haben. Ob das bei Ihrer Praxis so ist, fragen Sie bitte vor dem Termin dort nach.</p></details>
@@ -230,7 +229,7 @@
 
     <!-- Hinweis für Praxen -->
     <section class="section section--deep" id="fuer-praxen" aria-labelledby="praxen-titel">
-      <div class="container cta reveal">
+      <div class="container cta">
         <div>
           <h2 id="praxen-titel">Freie Termine in Ihrer Praxis?</h2>
           <p>Stellen Sie kurzfristig frei gewordene Termine bei TheraNah ein. Privatversicherte und Selbstzahler aus Ihrer Umgebung buchen sie direkt.</p>

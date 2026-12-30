@@ -51,6 +51,8 @@ Zeile unter der Suche: Für Patient:innen kostenlos. Buchen mit oder ohne Konto.
 
 Button: **Freie Termine anzeigen** (springt zur Suche)
 
+Daneben drei Beispiel-Termine (Krankengymnastik 16:30, Manuelle Therapie 17:15, Lymphdrainage 18:00, erfundene Praxen) mit der Unterzeile: „Beispiel: So sieht ein freier Termin in der Suche aus. Keine echten Praxen.“
+
 ### 3. Geprüfte Praxen
 
 **H2:** Nur geprüfte Praxen
@@ -58,6 +60,11 @@ Button: **Freie Termine anzeigen** (springt zur Suche)
 Jede Praxis registriert sich bei TheraNah. Wir prüfen sie, bevor ihre Termine in der Suche erscheinen. Ändert eine Praxis später ihren Namen oder ihre Adresse, prüfen wir erneut.
 
 Die Termine stellen die Praxen selbst ein. Sobald ein Termin gebucht ist, verschwindet er aus der Suche.
+
+Weg einer Praxis in die Suche (Phase 6 ergänzt):
+1. **Registriert.** Die Praxis trägt Adresse und Behandlungen ein.
+2. **Von uns geprüft.** Erst danach ist sie für Patient:innen sichtbar.
+3. **Termine in der Suche.** Freie Termine erscheinen, gebuchte verschwinden.
 
 ### 4. Behandlungen
 
@@ -143,6 +150,8 @@ Buttons: **Praxis registrieren** · **Zum Praxis-Login**
 
 Patient:innen können bis 6 Stunden vor Beginn online absagen. Der Termin ist dann sofort wieder frei und in der Suche zu sehen. Spätere Absagen laufen direkt über Ihre Praxis.
 
+Zeitstrahl darunter (Phase 6 ergänzt): **Online absagen:** ab Buchung bis 6 Std. vorher · **Über die Praxis:** danach bis zum Termin
+
 ### 4. Wer mitmachen kann
 
 **H2:** Für welche Praxen TheraNah gedacht ist
@@ -161,7 +170,7 @@ Buttons: **Praxis registrieren** · **Zum Praxis-Login**
 
 ## C. Kopf und Fußzeile (alle Seiten)
 
-Kopf: Logo TheraNah · So funktioniert's · Fragen · Für Praxen · Anmelden · Button **Termin finden**
+Kopf (umgesetzt): Logo TheraNah · So funktioniert's · Fragen · Buttons **Patient:innen** (zum Anmelden) und **Praxen** (zu „Für Praxen“). Auf „Für Praxen“: Ablauf · Termin finden.
 
 Fußzeile:
 - Zeile unter dem Logo: Freie Physiotherapie-Termine in Ihrer Nähe.
@@ -200,7 +209,7 @@ Ort unbekannt: „Diesen Ort kennen wir nicht. Bitte prüfen Sie die Schreibweis
 
 - H1: Praxis registrieren
 - Unterzeile: Tragen Sie Ihre Praxis ein. Nach unserer Prüfung können Sie freie Termine einstellen.
-- Abschnitt Praxis: „Diese Angaben stehen später im Praxisprofil.“
+- Abschnitt Praxis: „Diese Angaben stehen später im Praxisprofil.“ Adresse in drei Feldern: Straße und Hausnummer · Postleitzahl · Stadt (Stadt wird aus der PLZ vorgeschlagen).
 - Abschnitt Leistungen: „Wählen Sie mindestens eine Behandlung aus, die Ihre Praxis anbietet.“
 - Abschnitt Zugang: „Damit melden Sie sich im Praxisportal an.“
 - Bestätigung nach dem Absenden: „Danke, Ihre Praxis ist registriert. Wir prüfen Ihre Angaben. Bis zur Freischaltung erscheinen Ihre Termine nicht in der Suche.“

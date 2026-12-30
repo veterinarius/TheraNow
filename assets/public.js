@@ -7,7 +7,7 @@
 document.documentElement.classList.add('js');
 
 // 1. Einblenden ---------------------------------------------------------------
-const revealTargets = document.querySelectorAll('.reveal, .path');
+const revealTargets = document.querySelectorAll('.path');
 if ('IntersectionObserver' in window) {
   const io = new IntersectionObserver(entries => {
     for (const entry of entries) {
