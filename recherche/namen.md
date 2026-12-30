@@ -23,3 +23,28 @@ Branchenprüfung: Websuche nach den Namen im Zusammenhang mit Physiotherapie, ke
 Belegt (nicht verfügbar): theraspot, therapunkt, terminluecke, gleichdran, physioheute, freistunde, kurzfrist, morgenfrei, physiozeit, physiotakt, physioslot, therafix, behandelbar.
 
 Hinweis: Umlaute im Namen vermeiden (Domain mit ü macht Ärger in E-Mails und beim Diktieren).
+
+## Runde 2 (30.12.2026): Vorschläge der Person und Richtung „direkt“
+
+### TheraPlus, TheraFit, TheraDirekt, Theravio
+- TheraPlus: .de vergeben. Physiotherapie-Praxis „Theraplus“ in München (Koppstraße), iPad-App „TheraPlus“. Nicht geeignet.
+- TheraFit: .de vergeben. Fitnessstudio „therafit“ Bremen, US-Praxis TheraFit, viele „PhysioFit“. Nicht geeignet.
+- Theravio: .de mit Warteseite belegt, .com seit 2023 registriert. Frei: thera-vio.de, theravio.eu.
+- **TheraDirekt: nicht geeignet.** theradirekt.de leitet auf sovdwaer.de weiter. SOVDWAER GmbH (Ludwigsburg) stellt THEORG her, eine verbreitete Praxis-Software für Physio, Ergo und Logopädie, und führt eine Patienten-App „TheraConnect“. Der Name liegt also bei einem großen Anbieter derselben Branche, der „Thera…“-Produktnamen nutzt. Frei wären thera-direkt.de, theradirekt.com/.net/.org/.info/.online/.app/.eu – das ändert nichts am Konflikt.
+- Markenabfrage über die TMview-Schnittstelle lieferte keine Antwort; Markenprüfung bleibt bei der Person.
+
+### Neue Kandidaten Richtung „direkt“ (.de, .com, .eu frei laut DENIC, Verisign, EURid; keine gleichnamigen Anbieter in der Websuche)
+| Name | Bedeutung | Einschätzung |
+|---|---|---|
+| TheraSofort | Behandlung sofort | trifft das Versprechen am genauesten, „sofort“ stimmt nicht immer |
+| TheraFlink | flink, ohne Warten | eigenständig, freundlich, gut merkbar |
+| TheraNah | Termin in der Nähe, zeitlich nah | kurz, doppelte Bedeutung, ruhig |
+| TheraHeute | Termin heute | klar, verspricht „heute“ |
+| TheraPronto | pronto = sofort | griffig, leicht italienisch-locker |
+| TheraKlar | klare Termine, klare Regeln | passt zu Transparenz, weniger zu Tempo |
+| TheraEins | Termin mit einem Klick | wenig Bedeutung |
+| Therazeit, Therabald | aus Runde 1 | .com und .eu ebenfalls frei |
+
+Belegt (.de): therastart, theralink, theraslot, theraweg, therafix. Nicht empfohlen trotz freier Domain: TheraExpress (Praxx.me Express), TheraLotse (Therapielotse), TheraJetzt (wörtlich „TheraNow“, gleiche Verwechslung bei KI-Suchen).
+
+Hinweis: Viele „Thera…“-Namen sind im Markt (THEORG/TheraConnect, TheraKey, TheraPlus, Thera-Trainer). Ein Thera-Name braucht ein starkes zweites Wort, damit er nicht untergeht.
