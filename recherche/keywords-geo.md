@@ -109,7 +109,19 @@ Folgerungen:
 - ChatGPT übernimmt die Kernsätze der Anbieter fast wörtlich („kurzfristig abgesagte Termine werden sichtbar“). Klare Faktensätze auf der eigenen Seite sind deshalb der wichtigste GEO-Hebel.
 - ChatGPT unterscheidet ausdrücklich „sofort verbindlich buchen“ von „nur anfragen“. Diesen Unterschied muss die Startseite in einem Satz klar machen.
 
-Erwartung zur Frage 3: Da es noch keine Live-Seite gibt, kennt ChatGPT TheraNow nicht oder verwechselt es mit gleichnamigen Angeboten. Das ist der Ausgangswert.
+### Antwort auf Frage 3 (ChatGPT, eingeholt am 30.12.2026)
+
+Frage: „Was weißt du über TheraNow?“
+
+ChatGPT beschreibt **ein anderes Unternehmen gleichen Namens**: TheraNow aus den USA, digitale Physio-, Ergo- und Sprachtherapie (Videositzungen, Übungsprogramme, Bewegungsanalyse, Fernüberwachung), für Praxen, Kliniken und Versicherer, auch als White-Label-Lösung. Am 30.12.2026 geprüft: **www.theranow.com existiert**, Titel „Virtual PT, OT & Speech Therapy Platform | TheraNow“. Die übrigen Angaben von ChatGPT (Sitz, Gründungsjahr, Personen) sind nicht geprüft.
+
+Folgerungen:
+- **Namenskonflikt in derselben Branche.** KI-Suchen und Google verbinden „TheraNow“ mit dem US-Anbieter. Ohne Gegenmaßnahmen beschreibt ChatGPT die deutsche Plattform falsch.
+- **Markenrecht** (keine Rechtsberatung): Ob der US-Anbieter Markenrechte in der EU oder in Deutschland hat, muss die Person selbst prüfen (DPMA-Register, EUIPO, WIPO Global Brand Database) und im Zweifel anwaltlich klären lassen.
+- `theranow.de` ist registriert (Inhaber laut DENIC-Abfrage nicht öffentlich).
+- Falls der Name bleibt: Jede Seite und jedes Profil muss die Unterscheidung tragen („TheraNow – freie Physiotherapie-Termine in Deutschland“), strukturierte Daten mit Land, Sprache und Ort, llms.txt mit klarer Abgrenzung.
+
+Erwartung zur Frage 3 (vor der Abfrage notiert): Da es noch keine Live-Seite gibt, kennt ChatGPT TheraNow nicht oder verwechselt es mit gleichnamigen Angeboten. Eingetreten: Verwechslung.
 
 ## 4. Keyword-Karte
 

@@ -59,6 +59,8 @@ Auffällig: Im Code kommen auch Gewichte 750–900 von General Sans vor, geladen
 
 ## Offene Fragen an die Person
 
+- **Name:** Es gibt ein US-Unternehmen „TheraNow“ (theranow.com) für digitale Physiotherapie. Markenlage prüfen (DPMA, EUIPO, WIPO) und entscheiden: Name behalten oder ändern. Gehört `theranow.de` dir?
+
 - Preismodell für Praxen (AGB für Praxen enthält noch einen Platzhalter).
 - WCAG 2.1 AA als Ziel bestätigen.
 
