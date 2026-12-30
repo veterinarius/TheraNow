@@ -376,3 +376,6 @@ figure { margin: 0; }
   .role svg { display: none; }
   .roles { gap: 8px; }
 }
+
+/* Keine einzelnen Wörter in der letzten Zeile */
+p, li, dd, figcaption { text-wrap: pretty; }
