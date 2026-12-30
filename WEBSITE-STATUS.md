@@ -51,6 +51,9 @@ Auffällig: Im Code kommen auch Gewichte 750–900 von General Sans vor, geladen
 - 29.12.2026: Start mit Physiotherapie, offen für ganz Deutschland.
 - 29.12.2026: Ansprache „Sie“ statt „du“.
 - 29.12.2026: Neues Logo H1 „Schwung endet im Punkt“ gewählt (Runde 1: neun Konzepte, Runde 2: fünf Varianten von H). Am 29.12.2026 vorgezogen eingebaut: Kopf- und Fußzeile (`assets/logo.svg`), Favicon, App-Symbol.
+- 30.12.2026: Design-Referenzen Ui (shadcn/ui) und ottonova, Notizen in `referenzen/notizen.md`.
+- 30.12.2026: TheraNow ist für Patient:innen kostenlos.
+- 30.12.2026: Zum Start nur privat Versicherte und Selbstzahler; gesetzlich Versicherte später. Die Startseite darf „gesetzlich & privat“ nicht mehr behaupten.
 - 30.12.2026: Heilpraktiker-Erlaubnis (Physiotherapie) laut Person vorhanden. Behandlung ohne Verordnung darf erwähnt werden, aber nur als Angabe der jeweiligen Praxis, nicht als Zusage für alle Termine.
 - Früher festgelegt: nur Nicht-Google-Schriften, selbst gehostet.
 

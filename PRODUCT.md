@@ -8,7 +8,7 @@ web
 
 ## Users
 
-**Patient:innen** mit einer Verordnung für Physiotherapie, die schnell einen freien Termin brauchen. Die meisten kommen nicht über Google, sondern weil ihre Praxis oder ihre Ärztin bzw. ihr Arzt TheraNow empfohlen oder verlinkt hat. Sie wissen also schon ungefähr, worum es geht, und wollen ohne Umweg zur Suche und zur Buchung. Oft am Handy, oft zwischendurch.
+**Patient:innen**, zum Start nur privat Versicherte und Selbstzahler (Entscheidung 30.12.2026; gesetzlich Versicherte später), die schnell einen freien Termin brauchen. Die meisten kommen nicht über Google, sondern weil ihre Praxis oder ihre Ärztin bzw. ihr Arzt TheraNow empfohlen oder verlinkt hat. Sie wissen also schon ungefähr, worum es geht, und wollen ohne Umweg zur Suche und zur Buchung. Oft am Handy, oft zwischendurch.
 
 **Praxen** (Physiotherapie), die kurzfristig frei gewordene oder offene Termine füllen wollen, ohne Telefon-Hin-und-Her. Sie registrieren sich selbst, werden von TheraNow geprüft und stellen dann freie Termine ein.
 
@@ -36,6 +36,8 @@ Ein Marktplatz nur für freie, kurzfristige Therapietermine: keine Praxissoftwar
 - Start: Physiotherapie und verwandte Leistungen (Krankengymnastik, Manuelle Therapie, Lymphdrainage, Massage, Elektrotherapie, Wärmetherapie, Kinesiotaping). Offen für Praxen in ganz Deutschland.
 - Umkreissuche über eine PLZ-Tabelle (GeoNames, CC BY 4.0, Quelle im Impressum). Stadtteile werden nicht erkannt.
 - Statische Seiten (Vite), Daten und Anmeldung über Supabase in Frankfurt. Hosting bei einem Anbieter mit Sitz in der EU.
+- Für Patient:innen kostenlos (Entscheidung 30.12.2026).
+- Behandlung ohne ärztliche Verordnung ist möglich, wo die Praxis eine Heilpraktiker-Erlaubnis (Physiotherapie) hat (laut Betreiber vorhanden, 30.12.2026). Auf der Seite als Angabe der Praxis formulieren, nicht als pauschale Zusage.
 - Offen: Preismodell für Praxen; Bestätigungs- und Erinnerungsmails (brauchen eigenes SMTP).
 
 ## Brand Commitments
