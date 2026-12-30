@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TheraNow – Deine Therapie. Dein Termin.</title>
+  <meta name="description" content="Finde schnell freie Physiotherapie-Termine in deiner Nähe – mit TheraNow.">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/site.css">
+  <style>
+    /* =========================================================================
+       TheraNow – Landingpage
+       -------------------------------------------------------------------------
+       Inhalt (CSS)
+         1.  Design-Tokens
+         2.  Basis / Reset
+         3.  Layout-Container
+         4.  Header / Navigation
+         5.  Hero – Text
+         6.  Hero – Visual & Karten
+         7.  Trust-Leiste
+         8.  Section (generisch) + Überschriften
+         9.  Features
+        10.  Steps ("So funktioniert's")
+        11.  Provider-CTA ("Für Praxen")
+        12.  Footer (Styles in assets/site.css)
+        13.  Responsive
+       ========================================================================= */
+
+
+    /* 1. Design-Tokens ------------------------------------------------------- */
+    :root {
+      --ink: var(--text);
+      --green: var(--primary);
+      --dark: var(--primary-dark);
+      --mint: var(--accent);
+      --cream: #f7faf8;
+      /* Nur Startseite: Illustration und dunkler Schritte-Block */
+      --hero-from: #ccefe5;
+      --hero-to: #eff9f5;
+      --sand: #f2ebe0;
+      --star: #db9d40;
+      --on-dark-accent: #77dbc4;
+      --on-dark-muted: #b9ccc7;
+      --line: var(--border);
+      --white: var(--surface);
+      --shadow: 0 24px 70px rgba(23, 48, 44, .12);
+    }
+
+
+    /* 2. Basis / Reset ----------------------------------------------------- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+
+    /* 3. Layout-Container ------------------------------------------------- */
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin: auto;
+    }
+
+
+    /* 4. Header / Navigation -------------------------------------------- */
+    header {
+      height: 78px;
+      border-bottom: 1px solid rgba(220, 232, 229, .85);
+      background: rgba(247, 250, 248, .88);
+      backdrop-filter: blur(14px);
+      position: relative;
+      z-index: 2;
+    }
+
+    .nav {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 14px;
+      font-weight: 750;
+      color: var(--text-secondary);
+    }
+
+    .nav-links a:hover {
+      color: var(--green);
+    }
+
+    .nav-cta {
+      padding: 11px 17px;
+      border-radius: 11px;
+      background: var(--green);
+      color: #fff !important;
+      box-shadow: 0 8px 18px rgba(15, 143, 120, .18);
+    }
+
+
+    /* 5. Hero – Text --------------------------------------------------- */
+    .hero {
+      padding: 82px 0 85px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.02fr .98fr;
+      gap: 68px;
+      align-items: center;
+    }
+
+
+
+    h1 {
+      font-size: clamp(40px, 4.8vw, 62px);
+      line-height: 1.04;
+      letter-spacing: -.02em;
+      margin: 0 0 22px;
+      max-width: 650px;
+    }
+
+    h1 span {
+      color: var(--green);
+    }
+
+    .hero-copy {
+      max-width: 550px;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-top: 31px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 13px;
+      padding: 15px 21px;
+      background: var(--green);
+      color: #fff;
+      font-weight: 850;
+      box-shadow: 0 13px 28px rgba(15, 143, 120, .23);
+      transition: .2s;
+    }
+
+    .button:hover {
+      background: var(--dark);
+      transform: translateY(-2px);
+    }
+
+    .button.secondary {
+      background: transparent;
+      color: var(--ink);
+      box-shadow: none;
+      border: 1px solid var(--line);
+    }
+
+    .button.secondary:hover {
+      background: #fff;
+      color: var(--green);
+    }
+
+    .hero-note {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 20px;
+    }
+
+
+    /* 6. Hero – Visual & Karten ------------------------------------- */
+    .visual {
+      min-height: 425px;
+      border-radius: 32px;
+      background: linear-gradient(145deg, var(--hero-from), var(--hero-to));
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .visual:before,
+    .visual:after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .38);
+    }
+
+    .visual:before {
+      width: 280px;
+      height: 280px;
+      top: -90px;
+      right: -45px;
+    }
+
+    .visual:after {
+      width: 180px;
+      height: 180px;
+      bottom: -60px;
+      left: -35px;
+    }
+
+    .card {
+      position: absolute;
+      z-index: 1;
+      background: var(--white);
+      border: 1px solid rgba(220, 232, 229, .8);
+      border-radius: 20px;
+      box-shadow: 0 18px 45px rgba(23, 48, 44, .14);
+    }
+
+    .main-card {
+      width: 76%;
+      left: 12%;
+      top: 72px;
+      padding: 23px;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 750;
+    }
+
+    .check {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--mint);
+      color: var(--green);
+      font-weight: 900;
+    }
+
+    .clinic {
+      display: flex;
+      gap: 13px;
+      align-items: center;
+      margin: 23px 0;
+    }
+
+    .clinic-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--sand);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+    }
+
+    .clinic strong {
+      display: block;
+      font-size: 16px;
+    }
+
+    .clinic small {
+      color: var(--muted);
+    }
+
+    .appointment {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 14px;
+      border-radius: 12px;
+      background: var(--mint);
+      color: var(--dark);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .appointment b {
+      font-size: 16px;
+    }
+
+    .mini-card {
+      right: 5%;
+      bottom: 42px;
+      width: 42%;
+      padding: 16px;
+    }
+
+    .mini-card p {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 7px;
+    }
+
+    .stars {
+      color: var(--star);
+      letter-spacing: 2px;
+    }
+
+    .stars strong {
+      color: var(--ink);
+      letter-spacing: 0;
+    }
+
+
+    /* 7. Trust-Leiste --------------------------------------------- */
+    .trust {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 20px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .trust-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .trust strong {
+      color: var(--ink);
+      font-size: 14px;
+    }
+
+
+    /* 8. Section (generisch) + Überschriften -------------------- */
+    .section {
+      padding: 82px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      max-width: 610px;
+      margin: 0 auto 43px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(30px, 4vw, 44px);
+      letter-spacing: -.01em;
+      line-height: 1.05;
+      margin-bottom: 13px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+
+    /* 9. Features --------------------------------------------- */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .feature {
+      padding-top: 22px;
+      border-top: 2px solid var(--line);
+    }
+
+    .feature h3 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .feature-icon {
+      width: 22px;
+      height: 22px;
+      flex: 0 0 auto;
+      color: var(--green);
+    }
+
+    .feature p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+
+    /* 10. Steps ("So funktioniert's") ---------------------- */
+    .steps {
+      background: var(--ink);
+      color: #fff;
+      border-radius: 28px;
+      padding: 48px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 34px;
+    }
+
+    .step-number {
+      color: var(--on-dark-accent);
+      font-size: 14px;
+      font-weight: 850;
+    }
+
+    .step h3 {
+      font-size: 19px;
+      margin: 9px 0 7px;
+    }
+
+    .step p {
+      color: var(--on-dark-muted);
+      font-size: 14px;
+    }
+
+
+    /* 11. Provider-CTA ("Für Praxen") ------------------- */
+    .provider {
+      padding: 65px 0 80px;
+    }
+
+    .provider-box {
+      border-radius: 26px;
+      background: var(--mint);
+      padding: 42px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 35px;
+    }
+
+    .provider-box h2 {
+      font-size: 30px;
+      letter-spacing: -.01em;
+      margin-bottom: 8px;
+    }
+
+    .provider-box p {
+      color: var(--muted);
+      max-width: 600px;
+    }
+
+    .provider-box .button {
+      flex-shrink: 0;
+    }
+
+
+    /* 13. Responsive ----------------------------- */
+    @media (max-width: 800px) {
+      .hero {
+        padding: 56px 0 64px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 45px;
+      }
+
+      .visual {
+        min-height: 390px;
+      }
+
+      .features,
+      .steps {
+        grid-template-columns: 1fr;
+      }
+
+      .steps {
+        padding: 32px;
+      }
+
+      .provider-box {
+        display: block;
+        padding: 32px;
+      }
+
+      .provider-box .button {
+        margin-top: 22px;
+      }
+
+      .trust-row {
+        flex-wrap: wrap;
+      }
+
+      .nav-links a:not(.nav-cta) {
+        display: none;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .container {
+        width: min(100% - 28px, 1120px);
+      }
+
+      h1 {
+        letter-spacing: -.02em;
+      }
+
+      .hero-actions {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .visual {
+        min-height: 350px;
+      }
+
+      .main-card {
+        width: 86%;
+        left: 7%;
+        top: 45px;
+        padding: 18px;
+      }
+
+      .mini-card {
+        right: 4%;
+        bottom: 25px;
+        width: 53%;
+      }
+
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ====================================================================
+       4. Header / Navigation
+       ==================================================================== -->
+  <header>
+    <div class="container nav">
+      <a class="logo" href="index.html">
+        <img src="assets/logo.svg" alt="TheraNow" width="163" height="34">
+      </a>
+      <nav class="nav-links" aria-label="Hauptnavigation">
+        <a href="#so-funktionierts">So funktioniert's</a>
+        <a href="#fuer-praxen">Für Praxen</a>
+        <a class="nav-cta" href="patient/termin-suche.html">Termin finden</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ================================================================
+         5.–6. Hero (Text + Visual)
+         ================================================================ -->
+    <section class="hero">
+      <div class="container hero-grid">
+
+        <!-- Hero – Text -->
+        <div>
+          <h1>Deine Therapie.<br><span>Dein Termin.</span></h1>
+          <p class="hero-copy">
+            Finde schnell freie Physiotherapie-Termine in deiner Nähe – unkompliziert,
+            transparent und passend zu deinem Alltag.
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="patient/termin-suche.html">
+              Freien Termin finden <span aria-hidden="true">&nbsp;→</span>
+            </a>
+            <a class="button secondary" href="#so-funktionierts">Mehr erfahren</a>
+          </div>
+          <p class="hero-note">
+            ✓ Verifizierte Praxen &nbsp;·&nbsp; ✓ Kurzfristig buchbar &nbsp;·&nbsp; ✓ Einfach online
+          </p>
+        </div>
+
+        <!-- Hero – Visual & Karten -->
+        <div class="visual" aria-label="Beispiel einer Terminbestätigung">
+          <div class="card main-card">
+            <div class="card-top">
+              <span>Dein nächster Termin</span>
+              <span class="check">✓</span>
+            </div>
+            <div class="clinic">
+              <div class="clinic-icon">✚</div>
+              <div>
+                <strong>Physio am Park</strong>
+                <small>Physiotherapie · 1,2 km</small>
+              </div>
+            </div>
+            <div class="appointment">
+              <span>Heute, 16:30 Uhr</span>
+              <b>Gebucht</b>
+            </div>
+          </div>
+          <div class="card mini-card">
+            <p>Patienten bewerten uns</p>
+            <div class="stars">★★★★★ <strong>4,9</strong></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================================================================
+         7. Trust-Leiste
+         ================================================================ -->
+    <section class="trust">
+      <div class="container trust-row">
+        <span>Einfach den passenden Termin finden</span>
+        <strong>Für gesetzlich &amp; privat Versicherte</strong>
+        <span>In deiner Nähe</span>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         9. Value Proposition / Features
+         ================================================================ -->
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Weniger suchen.<br>Mehr Zeit für dich.</h2>
+          <p>
+            TheraNow bringt dich mit passenden Physiotherapiepraxen zusammen –
+            ohne lange Telefonate und Warteschleifen.
+          </p>
+        </div>
+        <div class="features">
+          <article class="feature">
+            <h3><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Passende Termine</h3>
+            <p>Finde freie Termine nach Behandlung, Ort, Datum und Tageszeit.</p>
+          </article>
+          <article class="feature">
+            <h3><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>Vertrauensvolle Praxen</h3>
+            <p>Wir zeigen dir geprüfte Praxen mit transparenten Informationen.</p>
+          </article>
+          <article class="feature">
+            <h3><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="m9 15 2 2 4-4"/></svg>Direkt online buchen</h3>
+            <p>Buche deinen Wunschtermin in wenigen Schritten – jederzeit.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         10. How it works ("So funktioniert's")
+         ================================================================ -->
+    <section class="section" id="so-funktionierts">
+      <div class="container">
+        <div class="section-heading">
+          <h2>In drei Schritten zum Termin</h2>
+          <p>So einfach kann der Weg zu deiner Behandlung sein.</p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <span class="step-number">01</span>
+            <h3>Was brauchst du?</h3>
+            <p>Wähle die gewünschte Behandlung und deinen Ort.</p>
+          </div>
+          <div class="step">
+            <span class="step-number">02</span>
+            <h3>Was passt zu dir?</h3>
+            <p>Vergleiche verfügbare Termine und passende Praxen.</p>
+          </div>
+          <div class="step">
+            <span class="step-number">03</span>
+            <h3>Termin sichern</h3>
+            <p>Buche online und erhalte sofort deine Bestätigung.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         11. Provider-CTA ("Für Praxen")
+         ================================================================ -->
+    <section class="provider" id="fuer-praxen">
+      <div class="container">
+        <div class="provider-box">
+          <div>
+            <h2>Du führst eine Praxis?</h2>
+            <p>Erreiche neue Patientinnen und Patienten und verwalte deine freien Termine digital.</p>
+          </div>
+          <a class="button" href="praxis/register.html">Praxis registrieren&nbsp; →</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ====================================================================
+       12. Footer
+       ==================================================================== -->
+  <footer class="site-footer site-footer--full">
+    <div class="container site-footer-grid">
+      <div class="site-footer-brand">
+        <a class="logo" href="index.html"><img src="assets/logo.svg" alt="TheraNow" width="163" height="34"></a>
+        <p>Freie Therapietermine finden und direkt online buchen.</p>
+      </div>
+      <nav class="site-footer-col" aria-labelledby="footer-patienten">
+        <h2 id="footer-patienten">Patienten</h2>
+        <ul>
+          <li><a href="patient/termin-suche.html">Termine finden</a></li>
+          <li><a href="patient/patient-login.html">Login</a></li>
+        </ul>
+      </nav>
+      <nav class="site-footer-col" aria-labelledby="footer-praxen">
+        <h2 id="footer-praxen">Praxen</h2>
+        <ul>
+          <li><a href="praxis/register.html">Praxis registrieren</a></li>
+          <li><a href="praxis/praxis-login.html">Praxis-Login</a></li>
+        </ul>
+      </nav>
+      <nav class="site-footer-col" aria-labelledby="footer-rechtliches">
+        <h2 id="footer-rechtliches">Rechtliches</h2>
+        <ul>
+          <li><a href="rechtliches/impressum.html">Impressum</a></li>
+          <li><a href="rechtliches/datenschutz.html">Datenschutz</a></li>
+          <li><a href="rechtliches/agb.html">AGB</a></li>
+          <li><a href="rechtliches/agb-praxen.html">AGB für Praxen</a></li>
+          <li><a href="rechtliches/stornierung.html">Stornierung</a></li>
+          <li><a href="rechtliches/barrierefreiheit.html">Barrierefreiheit</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container site-footer-bottom">
+      © <span id="year">2026</span> TheraNow
+    </div>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
