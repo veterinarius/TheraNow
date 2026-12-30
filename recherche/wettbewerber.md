@@ -57,6 +57,22 @@ Unter den Ergebnissen sind kaum Anbieter derselben Leistung. Es dominieren Docto
 
 **Nachtrag (ChatGPT-Antwort):** ChatGPT nennt neben Doctolib auch **Jameda** als Weg zu Physiotherapie-Terminen. Jameda ist vor allem ein Arzt-Verzeichnis mit Bewertungen und Buchung; nicht weiter ausgewertet.
 
+## Nachtrag 30.12.2026: Anbieter aus der ChatGPT-Antwort
+
+| Seite | Seitentitel | Meta-Beschreibung | H1 / H2 | Textumfang | FAQ | strukturierte Daten |
+|---|---|---|---|---|---|---|
+| [TerminZauber](https://terminzauber.de/) | „TerminZauber - Freie Termine. Sofort gefunden.“ | „Finde kurzfristig verfügbare Physiotherapie-Termine in deiner Nähe“ | H1 „TerminZauber“, H2 „Physiotherapie-Termin sofort finden“; H3: Termin in deiner Nähe finden · Schnell. Klar. Verbindlich. · Für Physiotherapie-Praxen | ca. 130 Wörter | nein | keine |
+| [Praxx.me Express](https://express.praxx.me/) | „Praxx.me Express“ | keine | H1 „Praxx.me Express“, danach nur Praxisnamen | ca. 225 Wörter | nein | keine |
+
+**TerminZauber ist der direkteste Wettbewerber.** Dasselbe Versprechen wie TheraNow: kurzfristig freie und abgesagte Physiotherapie-Termine in der Nähe finden, direkt online buchen; Praxen füllen Lücken und gewinnen Patient:innen. Dazu Standortfreigabe und Speichern als App für Benachrichtigungen. Die Seite ist sehr knapp: keine Erklärung, wer die Praxen sind oder ob sie geprüft werden, keine Kosten, keine FAQ, keine strukturierten Daten, „du“, Emojis. Betreiberin nennt sich in der Fußzeile mit Vornamen.
+
+**Praxx.me** ist eine Praxis-Software mit öffentlichem Buchungsportal „Express“ (Buchung ohne Registrierung). Die Liste besteht auffällig oft aus **Privatpraxen**, dazu Heilpraktiker, Podologie, Funktionstraining. Keine Suche nach freien Zeiten über alle Praxen, man wählt zuerst die Praxis.
+
+**Was das für TheraNow heißt:**
+- Die Idee „freie Physio-Termine verschiedener Praxen direkt buchen“ ist nicht mehr allein. Abgrenzung gegenüber TerminZauber über das, was dort fehlt und bei TheraNow stimmt: **Praxen werden vor der Freischaltung geprüft**, **klar für Privatversicherte und Selbstzahler**, **Preis und Dauer am Termin**, **klare Absageregel (6 Stunden)**, **kostenlos für Patient:innen** offen gesagt, „Sie“-Ansprache.
+- Praxx.me zeigt: Privatpraxen sind digital buchbar und eine erreichbare Zielgruppe für die Seite „Für Praxen“.
+- Keine Formulierungen übernehmen, auch nicht „abgesagte Termine werden sichtbar“; die Sache eigenständig beschreiben.
+
 **Muster der starken Seiten:**
 1. Die Suche oder der Buchungsknopf ist das Erste, was man sieht.
 2. Kosten für Patient:innen werden offen und früh beantwortet.

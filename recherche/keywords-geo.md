@@ -90,6 +90,25 @@ Folgerungen:
 - **Jameda** ist ein weiterer Wettbewerber, den die Recherche bisher nicht hatte.
 - Zwei Fragen für die FAQ, die ChatGPT von sich aus anspricht: „Brauche ich eine ärztliche Verordnung?“ und „Erstattet meine private Krankenversicherung die Behandlung?“ (Antwort ehrlich: hängt vom Tarif ab, Rechnung der Praxis einreichen; keine Zusage).
 
+### Antwort auf Frage 2 (ChatGPT, eingeholt am 30.12.2026)
+
+Frage: „Gibt es eine Website, auf der ich freie Physiotherapie-Termine verschiedener Praxen direkt online buchen kann?“
+
+ChatGPT nennt fünf Angebote und empfiehlt TerminZauber und Praxx.me zuerst. Am 30.12.2026 selbst geprüft:
+
+| Angebot laut ChatGPT | Geprüft |
+|---|---|
+| TerminZauber („freie Termine in der Region, abgesagte Termine sichtbar, direkte Buchung“) | **existiert** (terminzauber.de), fast dasselbe Angebot wie TheraNow, siehe `wettbewerber.md` |
+| TebaCare („Anfrage, Praxis bestätigt“) | tebacare.de ist passwortgeschützt, Inhalt nicht prüfbar |
+| Praxx.me („buchen, verschieben, stornieren, Express-Buchung ohne Registrierung“) | **existiert** (express.praxx.me), Praxis-Software mit öffentlicher Anbieterliste, viele Privatpraxen |
+| Doctolib | bekannt |
+| Physiofinder („Praxissuche, verlinkt zur Buchung“) | physiofinder.de nicht erreichbar |
+
+Folgerungen:
+- ChatGPT nennt auf diese Frage **kleine, neue Anbieter**, nicht nur Doctolib. Eine gut beschriebene neue Seite hat hier echte Chancen, genannt zu werden. GEO lohnt sich für TheraNow mehr als klassisches SEO.
+- ChatGPT übernimmt die Kernsätze der Anbieter fast wörtlich („kurzfristig abgesagte Termine werden sichtbar“). Klare Faktensätze auf der eigenen Seite sind deshalb der wichtigste GEO-Hebel.
+- ChatGPT unterscheidet ausdrücklich „sofort verbindlich buchen“ von „nur anfragen“. Diesen Unterschied muss die Startseite in einem Satz klar machen.
+
 Erwartung zur Frage 3: Da es noch keine Live-Seite gibt, kennt ChatGPT TheraNow nicht oder verwechselt es mit gleichnamigen Angeboten. Das ist der Ausgangswert.
 
 ## 4. Keyword-Karte
